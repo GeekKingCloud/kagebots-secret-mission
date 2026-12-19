@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "path_base": "assets/",
-  "status": "13-module pilot, not installed into level geometry",
+  "status": "v2 native architecture",
   "assets": [
     {
       "id": "pilot-roof-center",
-      "path": "world/terrain/polish-pilot/roof-center.png",
+      "path": "world/v2/pilot-roof-center.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -20,13 +20,14 @@
       ],
       "alpha": "binary",
       "repeat": "x",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "4f92f111803b5bcdf774e8daddbf69a88914a29975021f3ab18a3114042bc949",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "9e78e4f3c18340c6f300916105d9e934110e80b1eb57d9061b3e641140cc02d5",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-roof-left",
-      "path": "world/terrain/polish-pilot/roof-left.png",
+      "path": "world/v2/pilot-roof-left.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -41,13 +42,14 @@
       ],
       "alpha": "binary",
       "repeat": "x",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "a9b7bf963afbefc91a6114e40020e9f0e2dd9d59b4f1eeb9fd219856c7398232",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "e1ec1564626d76d216e5864932ff67fad54f8852d2c85153efcd7a0c5eea92eb",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-roof-right",
-      "path": "world/terrain/polish-pilot/roof-right.png",
+      "path": "world/v2/pilot-roof-right.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -62,13 +64,14 @@
       ],
       "alpha": "binary",
       "repeat": "x",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "bceafc323096ea465dbf4ac9791238c92f40210580e27ba7962f249005867805",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "e78d8e90c9af73bda4ac334dfcf28d9501632b047648b95e696d545c45ab858f",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-beam-left",
-      "path": "world/terrain/polish-pilot/beam-left.png",
+      "path": "world/v2/pilot-beam-left.png",
       "width": 16,
       "height": 8,
       "anchor": [
@@ -83,13 +86,14 @@
       ],
       "alpha": "binary",
       "repeat": "x",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "aa2fa2d989419c0dc6018429565908fc3dbf525b2247b5c0dbddc9006d009c4f",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "f77455014feff378b876e0157c8d36bb301815d5a3977c8ed67e3c7492b76194",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-beam-center",
-      "path": "world/terrain/polish-pilot/beam-center.png",
+      "path": "world/v2/pilot-beam-center.png",
       "width": 16,
       "height": 8,
       "anchor": [
@@ -104,13 +108,14 @@
       ],
       "alpha": "binary",
       "repeat": "x",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "7b27626415e37cb4b440509ad6bbab51fd13e7464025a414bb35d115e83a4344",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "153709cefb444360ea80663258059ac1d62aafec773cbad64598a34bc4ab9a67",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-beam-right",
-      "path": "world/terrain/polish-pilot/beam-right.png",
+      "path": "world/v2/pilot-beam-right.png",
       "width": 16,
       "height": 8,
       "anchor": [
@@ -125,13 +130,14 @@
       ],
       "alpha": "binary",
       "repeat": "x",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "8b826a1adc0c1a68a28e66ed7bac5423bfc2362597b999ef88fdf461d72f300b",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "cb8c47eb3cd879dfd9e887cfd466a2200d680bcb3b437045fcafa2af6727f127",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-facade-fill",
-      "path": "world/terrain/polish-pilot/facade-fill.png",
+      "path": "world/v2/pilot-facade-fill.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -146,13 +152,14 @@
       ],
       "alpha": "binary",
       "repeat": "xy",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "160d6ee873922b535c24dad1a96d62a07d1df6f2e9cfd9beba55d5adf6332ffd",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "417324b9ac953031c47eeec16c7772ee56674223c1129ad67055cb2f50a15d6d",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-facade-left",
-      "path": "world/terrain/polish-pilot/facade-left.png",
+      "path": "world/v2/pilot-facade-left.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -167,13 +174,14 @@
       ],
       "alpha": "binary",
       "repeat": "xy",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "f962f06ccb208702cc8471e67dfec7d036e73d5f8992d0999e0fe7931b34fc98",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "e3b4596e4d9a8338311ef3083b37571c9eb6856f53442e461e64a33802e05581",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-facade-right",
-      "path": "world/terrain/polish-pilot/facade-right.png",
+      "path": "world/v2/pilot-facade-right.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -188,13 +196,14 @@
       ],
       "alpha": "binary",
       "repeat": "xy",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "bf8ac54589b513663a43e7b9419a0d411897e2c004e3c5957faac73a52248d4e",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "272c1a8b6c3158a6afb8d391cb4520939cd141cd5973ffcb8f464f7fbacfaa96",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-facade-band",
-      "path": "world/terrain/polish-pilot/facade-band.png",
+      "path": "world/v2/pilot-facade-band.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -209,13 +218,14 @@
       ],
       "alpha": "binary",
       "repeat": "xy",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "525edbe6a97159276f402584e0ce375507323c8f520c314f75554741d3ae7444",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "9bc245e16826d4ba76e2665d1ee745283ab77be5738aec3b62f4b7851677924b",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-stone-fill",
-      "path": "world/terrain/polish-pilot/stone-fill.png",
+      "path": "world/v2/pilot-stone-fill.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -230,13 +240,14 @@
       ],
       "alpha": "binary",
       "repeat": "xy",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "f0acba36fc803d1c45edce12d9da7bb80119ae26e8bed846baf59da5fe03540e",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "882898c3a7bbd6804a76e9ae2dc945ddc49f10c355451594d275b3dd54b19e5a",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-stone-top",
-      "path": "world/terrain/polish-pilot/stone-top.png",
+      "path": "world/v2/pilot-stone-top.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -251,13 +262,14 @@
       ],
       "alpha": "binary",
       "repeat": "xy",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "bde0d1c96df0b65af051ce4ae7944c40f67acb3a0c83f038ae1546196e880b9f",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "10a0547922c66bd7c1b2fd5ccedc6f42962741bed2aedc135821bd9c603d720e",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     },
     {
       "id": "pilot-stone-corner",
-      "path": "world/terrain/polish-pilot/stone-corner.png",
+      "path": "world/v2/pilot-stone-corner.png",
       "width": 16,
       "height": 16,
       "anchor": [
@@ -272,9 +284,10 @@
       ],
       "alpha": "binary",
       "repeat": "xy",
-      "role": "bounded architectural module pilot; runtime-owned collision and placement",
-      "sha256": "31c3e8b61392ca82778002363834a14ce81e191753edfa3b8cd6ebc2415e1212",
-      "provenance": "Native donor material samples from world/source/temple-facade.png plus authored course, joint and edge clusters; no whole-scene rescaling."
+      "role": "v2 native architecture",
+      "sha256": "10a0547922c66bd7c1b2fd5ccedc6f42962741bed2aedc135821bd9c603d720e",
+      "provenance": "Original v2 pixel art",
+      "display_scale": 1
     }
   ]
 }

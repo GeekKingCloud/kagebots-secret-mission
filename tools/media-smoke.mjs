@@ -36,14 +36,14 @@ try {
  await cdp('Runtime.enable');await cdp('Page.enable');await cdp('Network.enable');
  await cdp('Emulation.setDeviceMetricsOverride',{width:1100,height:850,deviceScaleFactor:1,mobile:false});
  await cdp('Page.navigate',{url:base+'/tests/media.html'});await waitFor('!!window.media');
- assert.equal(await evaluate('[...media.assets.groups.values()].reduce((n,g)=>n+g.size,0)'),44);
+ assert.equal(await evaluate('[...media.assets.groups.values()].reduce((n,g)=>n+g.size,0)'),66);
  for(const scene of ['title','home','map','map-complete','rooftop','arena','world2']){
   const calls=await evaluate(`media.render(${JSON.stringify(scene)},2.2)`);trace.push({scene,drawIDs:[...new Set(calls.map(c=>`${c.group}/${c.id}`))]});await screenshot(`${scene}.png`);
  }
  const layers=await evaluate("media.render('rooftop',0).filter(c=>['sky','moon','far-mountains','distant-temples','far-clouds','near-clouds'].includes(c.id))");
  const shifted=await evaluate("media.render('rooftop',2,{x:130,y:-180}).filter(c=>['sky','moon','far-mountains','distant-temples','far-clouds','near-clouds'].includes(c.id))");
  assert.equal(new Set(layers.map(x=>x.id)).size,6);assert.notDeepEqual(layers,shifted);
- const near=shifted.find(l=>l.id==='near-clouds'),far=shifted.find(l=>l.id==='far-clouds');assert.equal(near.alpha,.22);assert.notEqual(near.x,far.x);
+ const near=shifted.find(l=>l.id==='near-clouds'),far=shifted.find(l=>l.id==='far-clouds');assert.equal(near.alpha,1);assert.notEqual(near.x,far.x);
  trace.push({check:'six independent PNG layers, camera X/Y and unequal cloud drift',before:layers,after:shifted});await screenshot('rooftop-camera.png');
  const f1=await evaluate("media.render('arena',0);document.querySelector('canvas').toDataURL()"),f2=await evaluate("media.render('arena',.25);document.querySelector('canvas').toDataURL()");assert.notEqual(f1,f2,'actual portal frames change');
  // Inspect real shipping layout before any touch scroll workaround.
@@ -54,7 +54,7 @@ try {
   trace.push({check:`mobile ${name} no-scroll viewport + touch buttons`,layout});
   assert(layout.canvas.y>=0&&layout.canvas.bottom<=height,`${name} entire game viewport visible`);
   for(const b of layout.buttons)assert(b.y>=0&&b.bottom<=height&&b.x>=0&&b.right<=width&&b.h>=38,`${name} ${b.key} visible and usable`);
-  for(const action of ['jump','attack']){
+  for(const action of ['jump','attack','slide']){
    const b=layout.buttons.find(b=>b.key===action);await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.w/2,y:b.y+b.h/2,id:1}]});
    assert((await evaluate('media.input()')).held.includes(action));await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert(!(await evaluate('media.input()')).held.includes(action));
    assert.equal(await evaluate('scrollY'),0,'game actions must not need scrolling');
@@ -96,6 +96,6 @@ try {
  await writeFile(join(output,'audio-lifecycle.webm'),Buffer.from(capture,'base64'),{mode:0o600});
  const proof=await evaluate('({maxMusic:audioProbe.max,played:[...new Set(audioProbe.played)],state:media.state()})');assert.equal(proof.maxMusic,1);assert.equal(proof.played.length,29);assert(!proof.state.error);trace.push({check:'native audio lifecycle + all 29 delivered PCM sources',...proof});
  await evaluate('media.stop()');assert.deepEqual(exceptions,[]);assert.deepEqual(networkMisses,[]);
- await writeFile(join(output,'evidence.json'),JSON.stringify({passed:true,trace,exceptions,networkMisses},null,2),{mode:0o600});console.log(`PASS: 44 real PNGs, scene composites, parallax, no-scroll mobile touch, 29 real PCM decodes/sources, gesture, loop/one-shot, transitions, mute/pause/visibility, no duplicate music. ${output}`);
+ await writeFile(join(output,'evidence.json'),JSON.stringify({passed:true,trace,exceptions,networkMisses},null,2),{mode:0o600});console.log(`PASS: 66 real PNGs, scene composites, parallax, no-scroll mobile touch, 29 real PCM decodes/sources, gesture, loop/one-shot, transitions, mute/pause/visibility, no duplicate music. ${output}`);
 }catch(error){await writeFile(join(output,'evidence.json'),JSON.stringify({passed:false,error:error.message,trace,exceptions,networkMisses},null,2),{mode:0o600});throw error;}
 finally{ws?.close();chrome.kill('SIGTERM');await new Promise(r=>chrome.exitCode!==null?r():chrome.once('exit',r));await new Promise(r=>server.close(r));await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});await writeFile(join(output,'cleanup.json'),JSON.stringify({pid:chrome.pid,exitCode:chrome.exitCode,serverClosed:!server.listening,removedProfile:profile}),{mode:0o600});}

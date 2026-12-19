@@ -9,7 +9,7 @@ import {SceneDirector, VIEW} from '../../scenes.mjs';
 const level=validateLevel(JSON.parse(readFileSync(new URL('../../levels/stage3.json',import.meta.url))));
 const physical=solids(level);
 function geometryChecks() {
-  const worldKeys=new Set(['sky','moon','far-mountains','distant-temples','far-clouds','near-clouds','roof-left','roof-center','roof-right','roof-ridge','wall','wood-beam','eave','stone','spikes-top','spikes-side','lantern','home-interior','table-candle','overworld','boss-arena','portal-animation']);
+  const worldKeys=new Set(JSON.parse(readFileSync(new URL('../../assets/world/manifest.json',import.meta.url))).assets.map(a=>a.id));
   for(const key of [...level.surfaces.map(s=>s.art),...level.walls.map(w=>w.art),...level.hazards.filter(h=>h.art).map(h=>h.art),...level.background.map(b=>b.asset),...level.decor.map(d=>d.asset)])assert(worldKeys.has(key),`asset outside contract: ${key}`);
   const inside=(a,b)=>a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h;
   const support=(x,y)=>physical.some(s=>x>=s.x&&x<=s.x+s.w&&Math.abs(s.y-y)<.01);
@@ -27,7 +27,7 @@ function geometryChecks() {
   }
   for(const e of [...level.enemies,level.boss]) {
     assert(!physical.some(s=>overlap(enemyBox(e),s)),`${e.id}: initial solid overlap`);
-    if(['zombie','bear','masked-mutant-boss'].includes(e.type)) {
+    if(['zombie','bear','lancer','masked-mutant-boss'].includes(e.type)) {
       const half=ENEMY_TYPES[e.type].w/2;
       const min=e.arena?e.arena.x+half:e.patrol.min;
       const max=e.arena?e.arena.x+e.arena.w-half:e.patrol.max;
@@ -40,12 +40,12 @@ function geometryChecks() {
       assert(e.patrol.min-ENEMY_TYPES.spider.h>=w.y&&e.patrol.max<=w.y+w.h,'spider patrol outside wall');
     }
   }
-  assert.deepEqual(new Set(level.enemies.map(e=>e.type)),new Set(['zombie','bear','ghost','spider']));
+  assert.deepEqual(new Set(level.enemies.map(e=>e.type)),new Set(['zombie','bear','ghost','spider','lancer','bell']));
   assert(level.exit.requiresBoss&&inside(level.boss.arena,level.camera));
   assert.equal(level.boss.y,level.boss.arena.y+level.boss.arena.h);
   const clouds=level.background.filter(b=>b.asset.endsWith('clouds'));
   assert.deepEqual(clouds.map(c=>c.asset),['near-clouds']);assert(clouds[0].driftX!==0);
-  assert.deepEqual(new Set(level.background.map(b=>b.asset)),new Set(['sky','moon','far-mountains','distant-temples','near-clouds']));
+  assert.deepEqual(new Set(level.background.map(b=>b.asset)),new Set(['ash-sky','ash-moon','far-mountains','distant-temples','near-clouds']));
   assert.deepEqual(VIEW,{w:640,h:360});
   console.log('PASS geometry: supported patrols/spawns, separate aligned roof/wall solids, hazards, roster, camera and single drifting cloud band');
 }
@@ -102,7 +102,7 @@ function gap(edge,landing,y) {
 }
 function tower(x,y) {
   until(`contact tower ${x}`,()=>g.p.wall===1,{right:true,climb:true},900);
-  until(`climb tower ${x} to ${y}`,()=>g.p.y<=y+26,n=>({right:true,climb:true,attackPressed:n%12===0}),1200);
+  until(`climb tower ${x} to ${y}`,()=>g.p.y<=y+26,n=>({right:true,climb:true,attackPressed:x!==1460&&n%12===0}),1200);
   tick({right:true,jump:true,jumpPressed:true});
   until(`crest tower ${x}`,()=>g.p.on&&g.p.x>x+20&&Math.abs(g.p.y-y)<1,
     n=>({right:true,jump:true,jumpPressed:n===30}),300);
@@ -164,29 +164,36 @@ function fight(id,{finish=true,laser=false}={}) {
 }
 
 fight('gate-scout');
-gap(760,880,260);move(960);fight('court-warden',{laser:true});
-tower(1560,-160);move(1660);fight('bell-scout');
-gap(2020,2140,-200);fight('first-spirit',{finish:false});
-gap(2780,2900,-160);spike(3170,3226);fight('ridge-scout');
-gap(3500,3620,0);move(3700);fight('lower-warden');
-tower(4260,-500);assert(!g.enemies.find(e=>e.id==='venom-sentry').alive,'wall sword defeats sentry');move(4370);fight('tower-warden');
-gap(4800,4940,-540);fight('cloud-spirit',{finish:false});
-gap(5460,5580,-400);spike(5770,5826);
-tick({right:true,jump:true,jumpPressed:true});
-until('red-eaves offset bay transfer',()=>g.p.on&&g.p.x>5908&&g.p.y===-400,
-  ()=>({right:g.p.x<5909,jump:true}),180);
-settle();fight('eave-scout');
-tower(6100,-900);assert(!g.enemies.find(e=>e.id==='moon-sentry').alive,'wall sword defeats sentry');move(6210);
-gap(6660,6800,-900);fight('summit-warden');
-gap(7420,7540,-720);move(7565);fight('descent-scout');
-gap(7920,8040,-540);fight('last-spirit',{finish:false});
-gap(8460,8580,-360);fight('last-warden');
-gap(9160,9280,-500);move(9420);
+function dashGap(edge) {
+  move(edge-24);tick({right:true,dashPressed:true});assert(g.p.dash>0);
+  until('dash clears the trench',()=>g.p.on&&!g.p.dash&&g.p.x>edge+120,{right:true},80);
+}
+function bell(id){
+  const e=g.enemies.find(e=>e.id===id);
+  move(e.homeX-92);
+  until('jump slash '+id,()=>!e.alive,n=>({
+    right:g.p.x<e.x-50,jump:true,jumpPressed:g.p.on,attackPressed:n%12===0
+  }),360);
+  settle();
+}
+dashGap(648);move(860);fight('court-warden',{laser:true});
+tower(1460,-64);move(1560);fight('bell-scout',{finish:false});
+gap(2064,2224,0);fight('first-spirit',{finish:false});
+move(2810);spike(2872,2928);fight('ridge-scout',{finish:false});
+dashGap(3400);move(3610);bell('lower-warden');
+tower(4136,-380);assert(!g.enemies.find(e=>e.id==='venom-sentry').alive,'wall sword defeats sentry');move(4230);fight('tower-warden');
+gap(4776,4904,-420);fight('cloud-spirit',{finish:false});
+move(5480);spike(5592,5664);bell('eave-scout');
+tower(6032,-908);assert(!g.enemies.find(e=>e.id==='moon-sentry').alive,'wall sword defeats sentry');move(6130);fight('summit-warden',{finish:false});
+gap(6792,6952,-800);fight('descent-scout');
+move(7420);fight('last-spirit',{finish:false});
+move(7960);fight('last-warden');
+gap(8472,8624,-500);move(8704);
 console.log('ARRIVED',JSON.stringify(snapshot()));
 
 // The final exit is deliberately accessible as space, but not as victory.
 // Run to it with the living boss, then come back to fight: no forced death flag.
-move(9700);assert(g.bossActive);assert.equal(director.state,'boss');
+move(8860);assert(g.bossActive);assert.equal(director.state,'boss');
 until('read boss slash',()=>enemyStates.get(g.boss.id).has('slash'),{},240);
 until('read boss burst',()=>enemyStates.get(g.boss.id).has('burst'),{},360);
 until('burst recovery',()=>g.boss.state==='recover',{},120);
@@ -219,12 +226,12 @@ assert.equal(recovery.p.ammo,3);
 for(let fall=1;fall<=4;fall++) {
   const hp=recovery.p.hp;let recovered=false;
   for(let n=0;n<600;n++) {
-    recovery.update({left:recovery.p.x>9220},STEP);
+    recovery.update({left:recovery.p.x>8550},STEP);
     if(recovery.p.hp<hp||recovery.retries){recovered=true;break;}
   }
   assert(recovered,`bounded recovery fall ${fall} failed`);
   if(fall<4) {
-    assert.equal(recovery.p.hp,4-fall);assert.equal(recovery.p.x,9420);assert.equal(recovery.p.y,-500);
+    assert.equal(recovery.p.hp,4-fall);assert.equal(recovery.p.x,8704);assert.equal(recovery.p.y,-500);
     assert.equal(recovery.checkpointId,'mask-rest');assert.equal(recovery.p.ammo,3);
     assert(recovery.enemies.every(e=>!e.alive));assert(recovery.bossActive);
   }

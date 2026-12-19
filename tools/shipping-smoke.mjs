@@ -56,8 +56,9 @@ try {
    const clip=await evaluate('probe.endRecord()');await writeFile(join(output,'stage1-combat.webm'),Buffer.from(clip,'base64'),{mode:0o600});
    trace.push({check:'normal-speed combat segment',proof:await evaluate('probe.proof()')});
   }else if(id==='stage3'){
-   await evaluate(`probe.run(${JSON.stringify(inputs.slice(0,8400))})`);await evaluate('probe.record()');
-   await evaluate(`probe.run(${JSON.stringify(inputs.slice(8400))},{paced:true})`);
+   const arena=shots.find(s=>s.id===id&&s.name==='arena').index;
+   await evaluate(`probe.run(${JSON.stringify(inputs.slice(0,arena))})`);await evaluate('probe.record()');
+   await evaluate(`probe.run(${JSON.stringify(inputs.slice(arena))},{paced:true})`);
    await writeFile(join(output,'boss-patterns.webm'),Buffer.from(await evaluate('probe.endRecord()'),'base64'),{mode:0o600});
   }else await evaluate(`probe.run(${JSON.stringify(inputs)})`);
   const result=await evaluate('probe.proof()');assert.equal(result.state.scene,'map');assert.equal(result.state.p.hp,4);assert(result.state.completed.includes(id));trace.push({id,result});

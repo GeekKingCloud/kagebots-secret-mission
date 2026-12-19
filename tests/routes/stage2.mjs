@@ -38,7 +38,7 @@ for(const spawn of [level.spawn,...level.checkpoints.map(cp=>cp.spawn)]) {
 for(const e of level.enemies) {
   const size=ENEMY_TYPES[e.type];
   assert(!terrain.some(s=>overlap(enemyBox(e),s)),`enemy starts in solid: ${e.id}`);
-  if(e.type==='zombie') for(let x=e.patrol.min;x<=e.patrol.max;x++) {
+  if(e.type==='zombie'||e.type==='lancer') for(let x=e.patrol.min;x<=e.patrol.max;x++) {
     assert(supported(x,e.y,size.w),`unsupported patrol ${e.id} at ${x}`);
     assert(clear(bodyBox({x,y:e.y},size)),`patrol obstruction ${e.id}`);
   }
@@ -58,9 +58,9 @@ for(const name of ['primer','venom','belfry','crown']) {
   assert.equal(seal.x+seal.w,left.x);
   assert(seal.y<=left.y && seal.y+seal.h>=left.y+left.h,'no continuous outer climb bypass');
 }
-const worldKeys=new Set(['sky','moon','far-mountains','distant-temples','far-clouds','near-clouds','roof-left','roof-center','roof-right','roof-ridge','wall','wood-beam','eave','stone','spikes-top','spikes-side','lantern','home-interior','table-candle','overworld','boss-arena','portal-animation']);
+const worldKeys=new Set(JSON.parse(readFileSync(new URL('../../assets/world/manifest.json',import.meta.url))).assets.map(a=>a.id));
 for(const key of [...supports.map(s=>s.art),...spikes.map(h=>h.art),...level.background.map(b=>b.asset),...level.decor.map(d=>d.asset)]) assert(worldKeys.has(key),`contract art key ${key}`);
-assert.deepEqual(level.background.map(b=>b.asset),['sky','moon','far-mountains','distant-temples','near-clouds']);
+assert.deepEqual(level.background.map(b=>b.asset),['jade-sky','moon','far-mountains','distant-temples','near-clouds']);
 assert(level.background.at(-1).driftX!==0,'retained upper clouds still drift');
 console.log('PASS schema, geometry, full patrol support, safe spawns, contract keys');
 
@@ -120,7 +120,8 @@ function crossTo(side,flip=false) {
   until('buffered wallkick',()=>g.p.kick>0,{jump:true,right:side===1,left:side===-1},30);
   assert(g.p.kick>0,'real wallkick');
   until(`regrab ${side}`,()=>g.p.wall===side,n=>({jump:true,right:side===1,left:side===-1,jumpPressed:flip && n===30}),180);
-  assert(Math.abs(g.p.x-start.x)>135,'real airborne crossing, not same-wall climb');
+  const width = start.x<960 ? 128 : start.x<2304 ? 144 : flip ? 208 : 160;
+  assert(Math.abs(g.p.x-start.x)>=width-18-1.1,'full airborne crossing between wall faces');
   crossings.push({from:wall,to:side,flip,start,end:{x:g.p.x,y:g.p.y,tick:ticks}});
 }
 function finishZombie(id,laser=false) {
@@ -185,7 +186,14 @@ exitShaft('primer',584,-120);
 finishZombie('first-bell-watch');
 recoveryPrefix=ticks;
 gap(960,1080);
-enterShaft(1564,-120);
+function dashGap(edge){
+  walkTo(edge-18);
+  tick({right:true,dashPressed:true});
+  assert(g.p.dash>0);
+  until('reach opposite bank',()=>!g.p.dash&&g.p.x>=edge+120&&g.p.on,{right:true},90);
+}
+dashGap(1344);
+enterShaft(1948,-120);
 const spider=g.enemies.find(e=>e.id==='venom-instructor');
 climbTo(spider.y+24);
 tick({left:true,climb:true,laserPressed:true});
@@ -199,10 +207,11 @@ climbTo(-390);
 crossTo(1);
 climbTo(-560);
 crossTo(-1);
-exitShaft('venom',1564,-760);
+exitShaft('venom',1948,-760);
 finishZombie('mid-bell-watch');
-gap(1920,2040);
-enterShaft(2572,-760);
+gap(2304,2424);
+dashGap(2656);
+enterShaft(3308,-760);
 crossTo(-1,true);
 climbTo(-1030);
 crossTo(1,true);
@@ -212,9 +221,13 @@ climbTo(-1370);
 crossTo(1,true);
 climbTo(-1540);
 crossTo(-1,true);
-exitShaft('belfry',2572,-1600,90,42);
-gap(2880,3000);
-enterShaft(3484,-1600);
+exitShaft('belfry',3308,-1600,90,42);
+gap(3616,3736);
+const fox=g.enemies.find(e=>e.type==='lancer');
+until('reach the spear',()=>fox.x-g.p.x<74,{right:true});
+until('interrupt the spear',()=>!fox.alive,n=>({attackPressed:n%12===0}),240);
+dashGap(4096);
+enterShaft(4700,-1600);
 crossTo(-1);
 climbTo(-1870);
 crossTo(1);
@@ -231,7 +244,7 @@ climbTo(-2210);
 crossTo(1);
 climbTo(-2380);
 crossTo(-1);
-exitShaft('crown',3484,-2640);
+exitShaft('crown',4700,-2640);
 finishZombie('summit-watch');
 until('exit',()=>g.won,{right:true},240);
 assert(g.won,'reachable exit');

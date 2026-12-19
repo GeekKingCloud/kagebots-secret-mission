@@ -26,14 +26,14 @@ function geometry() {
     const box=bodyBox(spawn,BODY);
     assert(!blocks.some(s=>overlap(box,s)),'spawn not inside solid');
     assert(!level.hazards.some(h=>overlap(box,h)),'spawn hazard-free');
-    for(const e of level.enemies.filter(e=>['zombie','bear'].includes(e.type))) {
+    for(const e of level.enemies.filter(e=>['zombie','bear','lancer'].includes(e.type))) {
       if(Math.abs(e.y-spawn.y)<60)
         assert(spawn.x<e.patrol.min-ENEMY_TYPES[e.type].reach-BODY.w/2 || spawn.x>e.patrol.max+ENEMY_TYPES[e.type].reach+BODY.w/2,'spawn outside patrol strike envelope');
     }
   }
   for(const e of level.enemies) {
     assert(!blocks.some(s=>overlap(enemyBox(e),s)),`${e.id}: spawn clear`);
-    if(['zombie','bear'].includes(e.type))
+    if(['zombie','bear','lancer'].includes(e.type))
       for(let x=e.patrol.min;x<=e.patrol.max;x++) assert(support(x,e.y,ENEMY_TYPES[e.type].w),`${e.id}: unsupported patrol at ${x}`);
     if(e.type==='ghost') {
       // Current AI commits a 380px/s dive for .48s. Include an extra fixed tick,
@@ -51,7 +51,7 @@ function geometry() {
   assert.deepEqual(new Set(level.background.map(b=>b.asset)),new Set(['sky','moon','far-mountains','distant-temples','near-clouds']));
   const clouds=level.background.filter(b=>b.asset.endsWith('clouds'));
   assert.deepEqual(clouds.map(b=>b.asset),['near-clouds']);assert(clouds[0].driftX!==0);
-  const worldKeys=new Set('sky moon far-mountains distant-temples far-clouds near-clouds roof-left roof-center roof-right roof-ridge wall wood-beam eave stone spikes-top spikes-side lantern home-interior table-candle overworld boss-arena portal-animation'.split(' '));
+  const worldKeys=new Set(JSON.parse(readFileSync(new URL('../../assets/world/manifest.json',import.meta.url))).assets.map(a=>a.id));
   for(const key of [...level.surfaces,...level.walls,...level.hazards].map(o=>o.art).filter(Boolean).concat(level.background.map(o=>o.asset),level.decor.map(o=>o.asset))) assert(worldKeys.has(key),`unknown asset ${key}`);
   assert.equal(level.boss,null);assert.equal(level.exit.requiresBoss,false);assert.equal(level.music,'stage1-approved');
   assert.deepEqual(VIEW,{w:640,h:360});
@@ -82,7 +82,7 @@ function makeRoute(label) {
       states.get(e.id).add(e.state);
       if(!e.alive)continue;
       if(blocks.some(s=>overlap(enemyBox(e),s))) obstruction(`live ${e.id} overlaps solid`);
-      if(['zombie','bear'].includes(e.type) && !support(e.x,e.y,ENEMY_TYPES[e.type].w)) obstruction(`${e.id} unsupported in simulation`);
+      if(['zombie','bear','lancer'].includes(e.type) && !support(e.x,e.y,ENEMY_TYPES[e.type].w)) obstruction(`${e.id} unsupported in simulation`);
     }
     cameraMin=Math.min(cameraMin,camera.y);cameraMax=Math.max(cameraMax,camera.y);
   }
@@ -181,28 +181,32 @@ export const inputs=r.inputs;
 r.tick({left:true,laserPressed:true});r.wait(40);
 r.moveTo(400);
 r.telegraph(g.enemies[0]);r.fight(g.enemies[0]);
-r.moveTo(1010);r.jumpTo(1230,260);
+r.moveTo(1010);r.jumpTo(1230,300);
 r.fight(g.enemies[1],true);
-r.moveTo(2560);r.jumpTo(2890,160);
+r.moveTo(1760);
+r.tick({right:true,dashPressed:true});
+r.until('dash the canal',()=>!g.p.dash&&g.p.on&&g.p.x>1896,{right:true});
+r.moveTo(2004);r.jumpTo(2320,124);
 r.telegraph(g.enemies[2]);r.fight(g.enemies[2],true);
-r.moveTo(3800);r.jumpTo(4080,120);
-r.fight(g.enemies[3]);
-r.moveTo(4680);
+r.moveTo(2850);r.fight(g.enemies[3]);
+r.moveTo(3400);
 r.until('ghost acquisition in open courtyard',()=>g.enemies[4].state==='windup',{right:true},360);
 const ghostBody=enemyBox(g.enemies[4]),ghostCamera=r.director.camera;
 assert(ghostBody.y>=ghostCamera.y && ghostBody.x>=ghostCamera.x && ghostBody.x+ghostBody.w<=ghostCamera.x+VIEW.w,'ghost telegraph body inside native camera');
 r.until('ghost commits visible dive',()=>g.enemies[4].state==='attack',{},240);
 r.ranged(g.enemies[4]);
-r.moveTo(5410);r.jumpTo(5580,200);r.fight(g.enemies[5]);
-r.moveTo(5990);
+r.moveTo(3910);r.jumpTo(4100,228);r.fight(g.enemies[5]);
+r.moveTo(4540);
 const spike=level.hazards.find(h=>h.type==='spikes'),cam=r.director.camera;
 assert(spike.x>=cam.x && spike.x+spike.w<=cam.x+VIEW.w && spike.y>=cam.y && spike.y+spike.h<=cam.y+VIEW.h-8,'whole spike collision/art rectangle visible before takeoff');
-r.jumpTo(6260,120);r.fight(g.enemies[6],true);
-r.moveTo(7160);
+r.tick({right:true,dashPressed:true});
+r.until('dash lands before spikes',()=>!g.p.dash&&g.p.on&&g.p.x>4672,{right:true});
+r.moveTo(4735);r.jumpTo(4870,228);r.ranged(g.enemies[6]);
+r.moveTo(5070);
 r.until('spider telegraph from safe courtyard',()=>g.enemies[7].state==='windup',{right:true},360);
-r.jumpTo(7350,160);r.ranged(g.enemies[7]);
-r.moveTo(7470);r.jumpTo(7760,40);
-r.moveTo(8040);r.fight(g.enemies[8]);
+r.jumpTo(5190,156);r.ranged(g.enemies[7]);
+r.moveTo(5220);r.jumpTo(5490,64);
+r.fight(g.enemies[8]);
 r.until('enter departure gate',()=>g.won,{right:true},600);
 assert(g.won,'reachable exit');assert.equal(g.retries,0);assert.equal(g.enemies.filter(e=>e.alive).length,0);
 assert.equal(r.summary().minHP,4,'all encounters and hazards have a demonstrated damage-free route');

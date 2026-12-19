@@ -35,7 +35,11 @@ export function moveBody(p, size, level, dx, dy) {
 export function wallContact(p, size, level) {
   const b = bodyBox(p, size);
   for (const w of level.walls) {
-    if (!w.climbable || b.y >= w.y+w.h || b.y+b.h <= w.y+1) continue;
+    if (!w.climbable || b.y >= w.y+w.h) continue;
+    // A flush roof cap continues the grip to the lip. Overhangs and
+    // standalone platforms remain ungrippable.
+    if (p.y <= w.y+1 && !level.surfaces.some(s=>s.kind==='solid' && s.art?.startsWith('roof-') &&
+        s.x===w.x && s.w===w.w && s.y+s.h===w.y && p.y>s.y)) continue;
     if (Math.abs(b.x+b.w-w.x) < 1.1) return 1;
     if (Math.abs(b.x-w.x-w.w) < 1.1) return -1;
   }

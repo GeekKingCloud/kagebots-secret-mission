@@ -1,17 +1,17 @@
 {
   "version": 1,
   "id": "stage3",
-  "title": "Stage 3 — The Mask Above the Bells",
+  "title": "Ashen Gate",
   "bounds": {
     "x": 0,
     "y": -1240,
-    "w": 10800,
+    "w": 9584,
     "h": 2140
   },
   "camera": {
     "x": 0,
     "y": -1240,
-    "w": 10800,
+    "w": 9584,
     "h": 1980
   },
   "spawn": {
@@ -20,1103 +20,163 @@
     "face": 1
   },
   "surfaces": [
-    {
-      "id": "arrival-roof-left",
-      "x": 0,
-      "y": 300,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "arrival-roof-center",
-      "x": 32,
-      "y": 300,
-      "w": 696,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "arrival-roof-right",
-      "x": 728,
-      "y": 300,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "bear-court-roof-left",
-      "x": 880,
-      "y": 260,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "bear-court-roof-center",
-      "x": 912,
-      "y": 260,
-      "w": 616,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "bear-court-roof-right",
-      "x": 1528,
-      "y": 260,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "bell-tower-roof-left",
-      "x": 1560,
-      "y": -160,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "bell-tower-roof-center",
-      "x": 1592,
-      "y": -160,
-      "w": 396,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "bell-tower-roof-right",
-      "x": 1988,
-      "y": -160,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "ghost-court-roof-left",
-      "x": 2140,
-      "y": -200,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "ghost-court-roof-center",
-      "x": 2172,
-      "y": -200,
-      "w": 576,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "ghost-court-roof-right",
-      "x": 2748,
-      "y": -200,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "broken-ridge-roof-left",
-      "x": 2900,
-      "y": -160,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "broken-ridge-roof-center",
-      "x": 2932,
-      "y": -160,
-      "w": 536,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "broken-ridge-roof-right",
-      "x": 3468,
-      "y": -160,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "lower-bell-roof-left",
-      "x": 3620,
-      "y": 0,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "lower-bell-roof-center",
-      "x": 3652,
-      "y": 0,
-      "w": 576,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "lower-bell-roof-right",
-      "x": 4228,
-      "y": 0,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "venom-tower-roof-left",
-      "x": 4260,
-      "y": -500,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "venom-tower-roof-center",
-      "x": 4292,
-      "y": -500,
-      "w": 476,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "venom-tower-roof-right",
-      "x": 4768,
-      "y": -500,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "cloud-gallery-roof-left",
-      "x": 4940,
-      "y": -524,
-      "w": 32,
-      "h": 8,
-      "kind": "oneWay",
-      "art": "wood-beam"
-    },
-    {
-      "id": "cloud-gallery-roof-center",
-      "x": 4972,
-      "y": -540,
-      "w": 456,
-      "h": 8,
-      "kind": "oneWay",
-      "art": "wood-beam"
-    },
-    {
-      "id": "cloud-gallery-roof-right",
-      "x": 5428,
-      "y": -556,
-      "w": 32,
-      "h": 8,
-      "kind": "oneWay",
-      "art": "wood-beam"
-    },
-    {
-      "id": "red-eaves-roof-left",
-      "x": 5580,
-      "y": -400,
-      "w": 276,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "red-eaves-roof-center",
-      "x": 5856,
-      "y": -384,
-      "w": 32,
-      "h": 8,
-      "kind": "oneWay",
-      "art": "wood-beam"
-    },
-    {
-      "id": "red-eaves-roof-right",
-      "x": 5888,
-      "y": -400,
-      "w": 212,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "moon-tower-roof-left",
-      "x": 6100,
-      "y": -900,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "moon-tower-roof-center",
-      "x": 6132,
-      "y": -900,
-      "w": 496,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "moon-tower-roof-right",
-      "x": 6628,
-      "y": -900,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "summit-duel-roof-left",
-      "x": 6800,
-      "y": -900,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "summit-duel-roof-center",
-      "x": 6832,
-      "y": -900,
-      "w": 556,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "summit-duel-roof-right",
-      "x": 7388,
-      "y": -900,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "bell-descent-roof-left",
-      "x": 7540,
-      "y": -720,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "bell-descent-roof-center",
-      "x": 7572,
-      "y": -720,
-      "w": 316,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "bell-descent-roof-right",
-      "x": 7888,
-      "y": -720,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "spirit-descent-roof-left",
-      "x": 8040,
-      "y": -540,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "spirit-descent-roof-center",
-      "x": 8072,
-      "y": -540,
-      "w": 356,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "spirit-descent-roof-right",
-      "x": 8428,
-      "y": -540,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "last-guard-roof-left",
-      "x": 8580,
-      "y": -360,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "last-guard-roof-center",
-      "x": 8612,
-      "y": -360,
-      "w": 516,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "last-guard-roof-right",
-      "x": 9128,
-      "y": -360,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "mask-hall-roof-left",
-      "x": 9280,
-      "y": -500,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-left"
-    },
-    {
-      "id": "mask-hall-roof-center",
-      "x": 9312,
-      "y": -500,
-      "w": 1456,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-center"
-    },
-    {
-      "id": "mask-hall-roof-right",
-      "x": 10768,
-      "y": -500,
-      "w": 32,
-      "h": 16,
-      "kind": "solid",
-      "art": "roof-right"
-    },
-    {
-      "id": "venom-rest-beam",
-      "x": 4100,
-      "y": -175,
-      "w": 160,
-      "h": 8,
-      "kind": "oneWay",
-      "art": "wood-beam"
-    },
-    {
-      "id": "moon-rest-beam",
-      "x": 5940,
-      "y": -575,
-      "w": 160,
-      "h": 8,
-      "kind": "oneWay",
-      "art": "wood-beam"
-    }
+    {"id":"arrival","x":0,"y":300,"w":648,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"court","x":768,"y":300,"w":692,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"watch","x":1460,"y":-64,"w":604,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"lower-rest","x":1364,"y":72,"w":96,"h":8,"kind":"oneWay","art":"eave"},
+    {"id":"storm","x":2224,"y":0,"w":560,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"ridge","x":2784,"y":44,"w":616,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"low-lintel","x":3360,"y":-52,"w":200,"h":32,"kind":"solid","art":"stone"},
+    {"id":"lower-bell","x":3520,"y":44,"w":616,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"tower","x":4136,"y":-380,"w":640,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"tower-landing","x":4032,"y":-74,"w":104,"h":8,"kind":"oneWay","art":"eave"},
+    {"id":"gallery","x":4904,"y":-420,"w":552,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"red-eaves","x":5456,"y":-336,"w":576,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"summit","x":6032,"y":-908,"w":760,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"high-rest","x":5952,"y":-530,"w":80,"h":8,"kind":"oneWay","art":"eave"},
+    {"id":"descent","x":6952,"y":-800,"w":424,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"spirit","x":7376,"y":-712,"w":536,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"last-guard","x":7912,"y":-592,"w":560,"h":16,"kind":"solid","art":"roof-center"},
+    {"id":"mask-hall","x":8624,"y":-500,"w":960,"h":16,"kind":"solid","art":"roof-center"}
   ],
   "walls": [
-    {"id":"cloud-gallery-left-post","x":5004,"y":-532,"w":16,"h":40,"climbable":true,"art":"wall"},
-    {"id":"cloud-gallery-right-post","x":5380,"y":-532,"w":16,"h":40,"climbable":true,"art":"wall"},
-    {"id":"red-eaves-east-wall","x":5888,"y":-384,"w":212,"h":240,"climbable":true,"art":"wall"},
-    {"id":"bell-foot-buttress","x":1544,"y":160,"w":16,"h":100,"climbable":true,"art":"stone"},
-    {"id":"venom-foot-buttress","x":4244,"y":-112,"w":16,"h":112,"climbable":true,"art":"stone"},
-    {"id":"moon-foot-buttress","x":6084,"y":-512,"w":16,"h":112,"climbable":true,"art":"stone"},
-    {
-      "id": "arrival-wall",
-      "x": 0,
-      "y": 316,
-      "w": 760,
-      "h": 384,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "bear-court-wall",
-      "x": 880,
-      "y": 276,
-      "w": 680,
-      "h": 424,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "bell-tower-wall",
-      "x": 1560,
-      "y": -144,
-      "w": 460,
-      "h": 844,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "ghost-court-wall",
-      "x": 2140,
-      "y": -184,
-      "w": 640,
-      "h": 884,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "broken-ridge-wall",
-      "x": 2900,
-      "y": -144,
-      "w": 600,
-      "h": 844,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "lower-bell-wall",
-      "x": 3620,
-      "y": 16,
-      "w": 640,
-      "h": 684,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "venom-tower-wall",
-      "x": 4260,
-      "y": -484,
-      "w": 540,
-      "h": 1184,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "cloud-gallery-wall",
-      "x": 5004,
-      "y": -492,
-      "w": 392,
-      "h": 160,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "red-eaves-wall",
-      "x": 5580,
-      "y": -384,
-      "w": 276,
-      "h": 144,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "moon-tower-wall",
-      "x": 6100,
-      "y": -884,
-      "w": 560,
-      "h": 1584,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "summit-duel-wall",
-      "x": 6800,
-      "y": -884,
-      "w": 620,
-      "h": 1584,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "bell-descent-wall",
-      "x": 7540,
-      "y": -704,
-      "w": 380,
-      "h": 112,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "spirit-descent-wall",
-      "x": 8040,
-      "y": -524,
-      "w": 420,
-      "h": 64,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "last-guard-wall",
-      "x": 8580,
-      "y": -344,
-      "w": 580,
-      "h": 192,
-      "climbable": true,
-      "art": "wall"
-    },
-    {
-      "id": "mask-hall-wall",
-      "x": 9280,
-      "y": -484,
-      "w": 1520,
-      "h": 1184,
-      "climbable": true,
-      "art": "wall"
-    }
+    {"id":"arrival-wall","x":0,"y":316,"w":648,"h":584,"climbable":true,"art":"wall"},
+    {"id":"court-wall","x":768,"y":316,"w":692,"h":584,"climbable":true,"art":"wall"},
+    {"id":"watch-wall","x":1460,"y":-48,"w":604,"h":948,"climbable":true,"art":"wall"},
+    {"id":"storm-wall","x":2224,"y":16,"w":560,"h":884,"climbable":true,"art":"wall"},
+    {"id":"ridge-wall","x":2784,"y":60,"w":616,"h":840,"climbable":true,"art":"wall"},
+    {"id":"lintel-edge","x":3360,"y":-20,"w":200,"h":12,"climbable":false,"art":"stone"},
+    {"id":"lower-bell-wall","x":3520,"y":60,"w":616,"h":840,"climbable":true,"art":"wall"},
+    {"id":"tower-wall","x":4136,"y":-364,"w":640,"h":1264,"climbable":true,"art":"wall"},
+    {"id":"gallery-wall","x":4904,"y":-404,"w":552,"h":1304,"climbable":true,"art":"wall"},
+    {"id":"red-eaves-wall","x":5456,"y":-320,"w":576,"h":1220,"climbable":true,"art":"wall"},
+    {"id":"summit-wall","x":6032,"y":-892,"w":760,"h":1792,"climbable":true,"art":"wall"},
+    {"id":"descent-wall","x":6952,"y":-784,"w":424,"h":1684,"climbable":true,"art":"wall"},
+    {"id":"spirit-wall","x":7376,"y":-696,"w":536,"h":1596,"climbable":true,"art":"wall"},
+    {"id":"last-guard-wall","x":7912,"y":-576,"w":560,"h":1476,"climbable":true,"art":"wall"},
+    {"id":"mask-hall-wall","x":8624,"y":-484,"w":960,"h":1384,"climbable":true,"art":"wall"}
   ],
   "hazards": [
-    {
-      "id": "arrival-pit",
-      "x": 760,
-      "y": 520,
-      "w": 120,
-      "h": 380,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "bell-tower-pit",
-      "x": 2020,
-      "y": 60,
-      "w": 120,
-      "h": 840,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "ghost-court-pit",
-      "x": 2780,
-      "y": 60,
-      "w": 120,
-      "h": 840,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "broken-ridge-pit",
-      "x": 3500,
-      "y": 220,
-      "w": 120,
-      "h": 680,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "venom-tower-pit",
-      "x": 4800,
-      "y": -280,
-      "w": 140,
-      "h": 1180,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "cloud-gallery-pit",
-      "x": 5460,
-      "y": -180,
-      "w": 120,
-      "h": 1080,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "moon-tower-pit",
-      "x": 6660,
-      "y": -680,
-      "w": 140,
-      "h": 1580,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "summit-duel-pit",
-      "x": 7420,
-      "y": -500,
-      "w": 120,
-      "h": 1400,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "bell-descent-pit",
-      "x": 7920,
-      "y": -320,
-      "w": 120,
-      "h": 1220,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "spirit-descent-pit",
-      "x": 8460,
-      "y": -140,
-      "w": 120,
-      "h": 1040,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "last-guard-pit",
-      "x": 9160,
-      "y": -140,
-      "w": 120,
-      "h": 1040,
-      "type": "pit",
-      "damage": 1
-    },
-    {
-      "id": "ridge-spikes",
-      "x": 3170,
-      "y": -176,
-      "w": 56,
-      "h": 16,
-      "type": "spikes",
-      "damage": 1,
-      "art": "spikes-top"
-    },
-    {
-      "id": "eave-spikes",
-      "x": 5770,
-      "y": -416,
-      "w": 56,
-      "h": 16,
-      "type": "spikes",
-      "damage": 1,
-      "art": "spikes-top"
-    }
+    {"id":"first","x":648,"y":464,"w":120,"h":116,"type":"pit","damage":1},
+    {"id":"watch-gap","x":2064,"y":164,"w":160,"h":116,"type":"pit","damage":1},
+    {"id":"ridge-teeth","x":2872,"y":28,"w":56,"h":16,"type":"spikes","damage":1,"art":"spikes-top"},
+    {"id":"dash-cut","x":3400,"y":208,"w":120,"h":116,"type":"pit","damage":1},
+    {"id":"gallery-cut","x":4776,"y":-216,"w":128,"h":116,"type":"pit","damage":1},
+    {"id":"eave-teeth","x":5592,"y":-352,"w":72,"h":16,"type":"spikes","damage":1,"art":"spikes-top"},
+    {"id":"flight","x":6792,"y":-636,"w":160,"h":116,"type":"pit","damage":1},
+    {"id":"last-leap","x":8472,"y":-336,"w":152,"h":116,"type":"pit","damage":1}
   ],
   "enemies": [
-    {
-      "id": "gate-scout",
-      "type": "zombie",
-      "x": 440,
-      "y": 300,
-      "face": -1,
-      "patrol": {
-        "min": 380,
-        "max": 560
-      }
-    },
-    {
-      "id": "court-warden",
-      "type": "bear",
-      "x": 1280,
-      "y": 260,
-      "face": -1,
-      "patrol": {
-        "min": 1210,
-        "max": 1390
-      }
-    },
-    {
-      "id": "bell-scout",
-      "type": "zombie",
-      "x": 1850,
-      "y": -160,
-      "face": -1,
-      "patrol": {
-        "min": 1790,
-        "max": 1900
-      }
-    },
-    {
-      "id": "first-spirit",
-      "type": "ghost",
-      "x": 2470,
-      "y": -396,
-      "face": -1,
-      "patrol": {
-        "min": 2440,
-        "max": 2500
-      }
-    },
-    {
-      "id": "ridge-scout",
-      "type": "zombie",
-      "x": 3390,
-      "y": -160,
-      "face": -1,
-      "patrol": {
-        "min": 3340,
-        "max": 3440
-      }
-    },
-    {
-      "id": "lower-warden",
-      "type": "bear",
-      "x": 4010,
-      "y": 0,
-      "face": -1,
-      "patrol": {
-        "min": 3940,
-        "max": 4080
-      }
-    },
-    {
-      "id": "venom-sentry",
-      "type": "spider",
-      "x": 4242,
-      "y": -255,
-      "face": -1,
-      "patrol": {
-        "min": -295,
-        "max": -240
-      },
-      "wallId": "venom-tower-wall"
-    },
-    {
-      "id": "tower-warden",
-      "type": "bear",
-      "x": 4610,
-      "y": -500,
-      "face": -1,
-      "patrol": {
-        "min": 4540,
-        "max": 4640
-      }
-    },
-    {
-      "id": "cloud-spirit",
-      "type": "ghost",
-      "x": 5200,
-      "y": -736,
-      "face": -1,
-      "patrol": {
-        "min": 5180,
-        "max": 5220
-      }
-    },
-    {
-      "id": "eave-scout",
-      "type": "zombie",
-      "x": 5990,
-      "y": -400,
-      "face": -1,
-      "patrol": {
-        "min": 5940,
-        "max": 6030
-      }
-    },
-    {
-      "id": "moon-sentry",
-      "type": "spider",
-      "x": 6082,
-      "y": -655,
-      "face": -1,
-      "patrol": {
-        "min": -695,
-        "max": -640
-      },
-      "wallId": "moon-tower-wall"
-    },
-    {
-      "id": "summit-warden",
-      "type": "bear",
-      "x": 7150,
-      "y": -900,
-      "face": -1,
-      "patrol": {
-        "min": 7080,
-        "max": 7230
-      }
-    },
-    {
-      "id": "descent-scout",
-      "type": "zombie",
-      "x": 7710,
-      "y": -720,
-      "face": -1,
-      "patrol": {
-        "min": 7670,
-        "max": 7730
-      }
-    },
-    {
-      "id": "last-spirit",
-      "type": "ghost",
-      "x": 8250,
-      "y": -736,
-      "face": -1,
-      "patrol": {
-        "min": 8230,
-        "max": 8270
-      }
-    },
-    {
-      "id": "last-warden",
-      "type": "bear",
-      "x": 8900,
-      "y": -360,
-      "face": -1,
-      "patrol": {
-        "min": 8840,
-        "max": 8970
-      }
-    }
+    {"id":"gate-scout","type":"zombie","x":400,"y":300,"face":-1,"patrol":{"min":340,"max":470}},
+    {"id":"court-warden","type":"bear","x":1210,"y":300,"face":-1,"patrol":{"min":1160,"max":1290}},
+    {"id":"bell-scout","type":"lancer","x":1776,"y":-64,"face":-1,"patrol":{"min":1730,"max":1850}},
+    {"id":"first-spirit","type":"ghost","x":2480,"y":-196,"face":-1,"patrol":{"min":2460,"max":2520}},
+    {"id":"ridge-scout","type":"lancer","x":3184,"y":44,"face":-1,"patrol":{"min":3140,"max":3260}},
+    {"id":"lower-warden","type":"bell","x":3850,"y":-48,"face":-1,"patrol":{"min":3790,"max":3910}},
+    {"id":"venom-sentry","type":"spider","x":4122,"y":-200,"face":-1,"patrol":{"min":-218,"max":-180},"wallId":"tower-wall"},
+    {"id":"tower-warden","type":"bear","x":4500,"y":-380,"face":-1,"patrol":{"min":4460,"max":4560}},
+    {"id":"cloud-spirit","type":"ghost","x":5164,"y":-616,"face":-1,"patrol":{"min":5130,"max":5190}},
+    {"id":"eave-scout","type":"bell","x":5840,"y":-424,"face":-1,"patrol":{"min":5800,"max":5896}},
+    {"id":"moon-sentry","type":"spider","x":6018,"y":-654,"face":-1,"patrol":{"min":-684,"max":-634},"wallId":"summit-wall"},
+    {"id":"summit-warden","type":"lancer","x":6460,"y":-908,"face":-1,"patrol":{"min":6390,"max":6530}},
+    {"id":"descent-scout","type":"zombie","x":7220,"y":-800,"face":-1,"patrol":{"min":7190,"max":7280}},
+    {"id":"last-spirit","type":"ghost","x":7648,"y":-908,"face":-1,"patrol":{"min":7620,"max":7700}},
+    {"id":"last-warden","type":"bear","x":8210,"y":-592,"face":-1,"patrol":{"min":8180,"max":8270}}
   ],
   "checkpoints": [
-    {
-      "id": "court-rest",
-      "x": 936,
-      "y": 196,
-      "w": 48,
-      "h": 64,
-      "spawn": {
-        "x": 960,
-        "y": 260,
-        "face": 1
-      }
-    },
-    {
-      "id": "bell-rest",
-      "x": 1636,
-      "y": -224,
-      "w": 48,
-      "h": 64,
-      "spawn": {
-        "x": 1660,
-        "y": -160,
-        "face": 1
-      }
-    },
-    {
-      "id": "lower-rest",
-      "x": 3676,
-      "y": -64,
-      "w": 48,
-      "h": 64,
-      "spawn": {
-        "x": 3700,
-        "y": 0,
-        "face": 1
-      }
-    },
-    {
-      "id": "tower-rest",
-      "x": 4346,
-      "y": -564,
-      "w": 48,
-      "h": 64,
-      "spawn": {
-        "x": 4370,
-        "y": -500,
-        "face": 1
-      }
-    },
-    {
-      "id": "moon-rest",
-      "x": 6186,
-      "y": -964,
-      "w": 48,
-      "h": 64,
-      "spawn": {
-        "x": 6210,
-        "y": -900,
-        "face": 1
-      }
-    },
-    {
-      "id": "descent-rest",
-      "x": 7541,
-      "y": -784,
-      "w": 48,
-      "h": 64,
-      "spawn": {
-        "x": 7565,
-        "y": -720,
-        "face": 1
-      }
-    },
-    {
-      "id": "mask-rest",
-      "x": 9396,
-      "y": -564,
-      "w": 48,
-      "h": 64,
-      "spawn": {
-        "x": 9420,
-        "y": -500,
-        "face": 1
-      }
-    }
+    {"id":"court-rest","x":812,"y":212,"w":96,"h":88,"spawn":{"x":860,"y":300,"face":1}},
+    {"id":"bell-rest","x":1888,"y":-152,"w":96,"h":88,"spawn":{"x":1936,"y":-64,"face":1}},
+    {"id":"lower-rest-cp","x":3562,"y":-44,"w":96,"h":88,"spawn":{"x":3610,"y":44,"face":1}},
+    {"id":"tower-rest","x":4592,"y":-468,"w":96,"h":88,"spawn":{"x":4640,"y":-380,"face":1}},
+    {"id":"moon-rest","x":6592,"y":-996,"w":96,"h":88,"spawn":{"x":6640,"y":-908,"face":1}},
+    {"id":"mask-rest","x":8656,"y":-588,"w":96,"h":88,"spawn":{"x":8704,"y":-500,"face":1}}
   ],
   "boss": {
     "id": "masked-shadow",
     "type": "masked-mutant-boss",
-    "x": 9990,
+    "x": 9210,
     "y": -500,
     "face": -1,
     "arena": {
-      "x": 9600,
+      "x": 8792,
       "y": -820,
-      "w": 840,
+      "w": 680,
       "h": 320
     },
     "trigger": {
-      "x": 9640,
-      "y": -650,
-      "w": 880,
-      "h": 150
+      "x": 8800,
+      "y": -760,
+      "w": 784,
+      "h": 260
     }
   },
   "exit": {
-    "x": 10520,
+    "x": 9464,
     "y": -580,
     "w": 64,
     "h": 80,
     "requiresBoss": true
   },
   "background": [
-    {
-      "asset": "sky",
-      "factorX": 0,
-      "factorY": 0,
-      "driftX": 0,
-      "x": 0,
-      "y": 0,
-      "repeatX": true
-    },
-    {
-      "asset": "moon",
-      "factorX": 0.025,
-      "factorY": 0.015,
-      "driftX": 0,
-      "x": 430,
-      "y": 24,
-      "repeatX": false
-    },
-    {
-      "asset": "far-mountains",
-      "factorX": 0.09,
-      "factorY": 0.025,
-      "driftX": 0,
-      "x": 0,
-      "y": 170,
-      "repeatX": true
-    },
-    {
-      "asset": "distant-temples",
-      "factorX": 0.19,
-      "factorY": 0.04,
-      "driftX": 0,
-      "x": 0,
-      "y": 156,
-      "repeatX": true
-    },
-    {
-      "asset": "near-clouds",
-      "factorX": 0.32,
-      "factorY": 0.06,
-      "driftX": -11,
-      "x": 0,
-      "y": 112,
-      "repeatX": true
-    }
+    {"asset":"ash-sky","factorX":0,"factorY":0,"driftX":0,"x":0,"y":0,"repeatX":true},
+    {"asset":"ash-moon","factorX":0.018,"factorY":0.008,"driftX":0,"x":148,"y":-29,"repeatX":false},
+    {"asset":"far-mountains","factorX":0.075,"factorY":0.013,"driftX":0,"x":0,"y":67,"repeatX":true},
+    {"asset":"distant-temples","factorX":0.2,"factorY":0.02,"driftX":0,"x":0,"y":18,"repeatX":true},
+    {"asset":"near-clouds","factorX":0.11,"factorY":0.02,"driftX":-11,"x":0,"y":-38,"repeatX":true}
   ],
   "decor": [
-    {
-      "asset": "lantern",
-      "x": 56,
-      "y": 252
-    },
-    {
-      "asset": "lantern",
-      "x": 936,
-      "y": 212
-    },
-    {
-      "asset": "lantern",
-      "x": 1616,
-      "y": -208
-    },
-    {
-      "asset": "lantern",
-      "x": 2196,
-      "y": -248
-    },
-    {
-      "asset": "lantern",
-      "x": 2956,
-      "y": -208
-    },
-    {
-      "asset": "lantern",
-      "x": 3676,
-      "y": -48
-    },
-    {
-      "asset": "lantern",
-      "x": 4316,
-      "y": -548
-    },
-    {
-      "asset": "lantern",
-      "x": 4996,
-      "y": -588
-    },
-    {
-      "asset": "lantern",
-      "x": 5636,
-      "y": -448
-    },
-    {
-      "asset": "lantern",
-      "x": 6156,
-      "y": -948
-    },
-    {
-      "asset": "lantern",
-      "x": 6856,
-      "y": -948
-    },
-    {
-      "asset": "lantern",
-      "x": 7596,
-      "y": -768
-    },
-    {
-      "asset": "lantern",
-      "x": 8096,
-      "y": -588
-    },
-    {
-      "asset": "lantern",
-      "x": 8636,
-      "y": -408
-    },
-    {
-      "asset": "lantern",
-      "x": 9336,
-      "y": -548
-    },
-    {
-      "asset": "boss-arena",
-      "x": 10000,
-      "y": -500
-    }
+    {"asset":"lantern","x":40,"y":312},
+    {"asset":"lantern","x":344,"y":312},
+    {"asset":"maple","x":0,"y":300},
+    {"asset":"torii","x":400,"y":300},
+    {"asset":"dash-mark","x":604,"y":300},
+    {"asset":"lantern","x":808,"y":312},
+    {"asset":"lantern","x":1112,"y":312},
+    {"asset":"lantern","x":1416,"y":312},
+    {"asset":"torii","x":1170,"y":300},
+    {"asset":"kick-mark","x":1420,"y":300},
+    {"asset":"lantern","x":1500,"y":-52},
+    {"asset":"lantern","x":1804,"y":-52},
+    {"asset":"maple","x":1530,"y":-64},
+    {"asset":"lantern","x":2264,"y":12},
+    {"asset":"lantern","x":2568,"y":12},
+    {"asset":"maple","x":2672,"y":0},
+    {"asset":"lantern","x":2824,"y":56},
+    {"asset":"lantern","x":3128,"y":56},
+    {"asset":"torii","x":3200,"y":44},
+    {"asset":"dash-mark","x":3360,"y":44},
+    {"asset":"lantern","x":3560,"y":56},
+    {"asset":"lantern","x":3864,"y":56},
+    {"asset":"maple","x":3584,"y":44},
+    {"asset":"kick-mark","x":4100,"y":44},
+    {"asset":"lantern","x":4176,"y":-368},
+    {"asset":"lantern","x":4480,"y":-368},
+    {"asset":"maple","x":4210,"y":-380},
+    {"asset":"torii","x":4520,"y":-380},
+    {"asset":"lantern","x":4944,"y":-408},
+    {"asset":"lantern","x":5248,"y":-408},
+    {"asset":"lantern","x":5496,"y":-324},
+    {"asset":"lantern","x":5800,"y":-324},
+    {"asset":"maple","x":5500,"y":-336},
+    {"asset":"kick-mark","x":5990,"y":-336},
+    {"asset":"lantern","x":6072,"y":-896},
+    {"asset":"lantern","x":6376,"y":-896},
+    {"asset":"lantern","x":6680,"y":-896},
+    {"asset":"maple","x":6130,"y":-908},
+    {"asset":"torii","x":6500,"y":-908},
+    {"asset":"lantern","x":6992,"y":-788},
+    {"asset":"lantern","x":7296,"y":-788},
+    {"asset":"maple","x":7060,"y":-800},
+    {"asset":"lantern","x":7416,"y":-700},
+    {"asset":"lantern","x":7720,"y":-700},
+    {"asset":"maple","x":7820,"y":-712},
+    {"asset":"lantern","x":7952,"y":-580},
+    {"asset":"lantern","x":8256,"y":-580},
+    {"asset":"torii","x":8224,"y":-592},
+    {"asset":"lantern","x":8664,"y":-488},
+    {"asset":"lantern","x":8968,"y":-488},
+    {"asset":"lantern","x":9272,"y":-488},
+    {"asset":"maple","x":8670,"y":-500}
   ],
   "music": "stage3"
 }

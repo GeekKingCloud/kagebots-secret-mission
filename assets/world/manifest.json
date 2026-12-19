@@ -7,7 +7,7 @@
     360
   ],
   "pixel_sampling": "nearest-neighbor only",
-  "provider": "PixelLab",
+  "provider": "Original v2 pixel art and retained PixelLab scene assets",
   "required_ids": [
     "sky",
     "moon",
@@ -31,26 +31,278 @@
     "overworld",
     "boss-arena",
     "portal-animation",
-    "pilot-roof-left", "pilot-roof-center", "pilot-roof-right",
-    "pilot-beam-left", "pilot-beam-center", "pilot-beam-right",
-    "pilot-facade-fill", "pilot-facade-left", "pilot-facade-right", "pilot-facade-band",
-    "pilot-stone-fill", "pilot-stone-top", "pilot-stone-corner"
+    "pilot-roof-left",
+    "pilot-roof-center",
+    "pilot-roof-right",
+    "pilot-beam-left",
+    "pilot-beam-center",
+    "pilot-beam-right",
+    "pilot-facade-fill",
+    "pilot-facade-left",
+    "pilot-facade-right",
+    "pilot-facade-band",
+    "pilot-stone-fill",
+    "pilot-stone-top",
+    "pilot-stone-corner",
+    "jade-sky",
+    "ash-sky",
+    "ash-moon",
+    "torii",
+    "blossom",
+    "maple",
+    "bamboo",
+    "dash-mark",
+    "kick-mark"
   ],
   "missing_required_ids": [],
   "assets": [
-    {"id":"pilot-roof-left","path":"world/terrain/polish-pilot/roof-left.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-roof-center","path":"world/terrain/polish-pilot/roof-center.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-roof-right","path":"world/terrain/polish-pilot/roof-right.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-beam-left","path":"world/terrain/polish-pilot/beam-left.png","width":16,"height":8,"anchor":[0,0],"opaque_bbox":[0,0,16,8]},
-    {"id":"pilot-beam-center","path":"world/terrain/polish-pilot/beam-center.png","width":16,"height":8,"anchor":[0,0],"opaque_bbox":[0,0,16,8]},
-    {"id":"pilot-beam-right","path":"world/terrain/polish-pilot/beam-right.png","width":16,"height":8,"anchor":[0,0],"opaque_bbox":[0,0,16,8]},
-    {"id":"pilot-facade-fill","path":"world/terrain/polish-pilot/facade-fill.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-facade-left","path":"world/terrain/polish-pilot/facade-left.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-facade-right","path":"world/terrain/polish-pilot/facade-right.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-facade-band","path":"world/terrain/polish-pilot/facade-band.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-stone-fill","path":"world/terrain/polish-pilot/stone-fill.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-stone-top","path":"world/terrain/polish-pilot/stone-top.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
-    {"id":"pilot-stone-corner","path":"world/terrain/polish-pilot/stone-corner.png","width":16,"height":16,"anchor":[0,0],"opaque_bbox":[0,0,16,16]},
+    {
+      "id": "pilot-roof-left",
+      "path": "world/v2/pilot-roof-left.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "e1ec1564626d76d216e5864932ff67fad54f8852d2c85153efcd7a0c5eea92eb",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-roof-center",
+      "path": "world/v2/pilot-roof-center.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "9e78e4f3c18340c6f300916105d9e934110e80b1eb57d9061b3e641140cc02d5",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-roof-right",
+      "path": "world/v2/pilot-roof-right.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "e78d8e90c9af73bda4ac334dfcf28d9501632b047648b95e696d545c45ab858f",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-beam-left",
+      "path": "world/v2/pilot-beam-left.png",
+      "width": 16,
+      "height": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        8
+      ],
+      "sha256": "f77455014feff378b876e0157c8d36bb301815d5a3977c8ed67e3c7492b76194",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-beam-center",
+      "path": "world/v2/pilot-beam-center.png",
+      "width": 16,
+      "height": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        8
+      ],
+      "sha256": "153709cefb444360ea80663258059ac1d62aafec773cbad64598a34bc4ab9a67",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-beam-right",
+      "path": "world/v2/pilot-beam-right.png",
+      "width": 16,
+      "height": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        8
+      ],
+      "sha256": "cb8c47eb3cd879dfd9e887cfd466a2200d680bcb3b437045fcafa2af6727f127",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-facade-fill",
+      "path": "world/v2/pilot-facade-fill.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "417324b9ac953031c47eeec16c7772ee56674223c1129ad67055cb2f50a15d6d",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-facade-left",
+      "path": "world/v2/pilot-facade-left.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "e3b4596e4d9a8338311ef3083b37571c9eb6856f53442e461e64a33802e05581",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-facade-right",
+      "path": "world/v2/pilot-facade-right.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "272c1a8b6c3158a6afb8d391cb4520939cd141cd5973ffcb8f464f7fbacfaa96",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-facade-band",
+      "path": "world/v2/pilot-facade-band.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "9bc245e16826d4ba76e2665d1ee745283ab77be5738aec3b62f4b7851677924b",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-stone-fill",
+      "path": "world/v2/pilot-stone-fill.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "882898c3a7bbd6804a76e9ae2dc945ddc49f10c355451594d275b3dd54b19e5a",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-stone-top",
+      "path": "world/v2/pilot-stone-top.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "10a0547922c66bd7c1b2fd5ccedc6f42962741bed2aedc135821bd9c603d720e",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "pilot-stone-corner",
+      "path": "world/v2/pilot-stone-corner.png",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "sha256": "10a0547922c66bd7c1b2fd5ccedc6f42962741bed2aedc135821bd9c603d720e",
+      "provenance": "Original v2 pixel art"
+    },
     {
       "id": "roof-left",
       "path": "world/terrain/roof-left.png",
@@ -325,37 +577,22 @@
     },
     {
       "id": "shoji-window",
-      "path": "world/terrain/shoji-window.png",
-      "file": "terrain/shoji-window.png",
-      "size": [
-        51,
-        42
-      ],
+      "path": "world/v2/shoji-window.png",
+      "width": 64,
+      "height": 48,
       "anchor": [
         0,
         0
       ],
-      "repeat": null,
-      "source_rect": [
-        93,
-        153,
-        144,
-        195
-      ],
-      "frames": 1,
-      "fps": 0,
-      "loop": false,
-      "alpha": "binary",
-      "role": "decoration; collision remains engine-owned",
-      "width": 51,
-      "height": 42,
-      "sha256": "0bc1916ec76cf1f60d79f1f17b347af01b8646f22e8c338cfdc5fcc1284b8743",
+      "display_scale": 1,
       "opaque_bbox": [
         0,
         0,
-        51,
-        42
-      ]
+        64,
+        48
+      ],
+      "sha256": "335d52b332dcf02b7f959f32c0094321a2df169f3ef29deebfb348747e0d9ad8",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "temple-facade",
@@ -386,87 +623,60 @@
     },
     {
       "id": "sky",
-      "path": "world/parallax/sky.png",
+      "path": "world/v2/sky.png",
       "width": 160,
       "height": 90,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
+      "display_scale": 4,
       "opaque_bbox": [
         0,
         0,
         160,
         90
       ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "parallax_factor": 0,
-      "drift_px_per_second": 0,
-      "logical_origin": [
-        0,
-        0
-      ],
-      "display_scale": 4,
-      "repeat_x": false,
-      "notes": "Generated starfield only. Camera-fixed full viewport, native 160x90 at 4x NN.",
-      "sha256": "45d951611d24fca872be570ada67724332aad192be8d0437ac9a7eaa40a3ac81"
+      "sha256": "ccb18d2f0ed1376146c291b47c94940730b8c7cacb96d8b1d42baa60874be2fa",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "moon",
-      "path": "world/parallax/moon.png",
-      "width": 64,
-      "height": 64,
+      "path": "world/v2/moon.png",
+      "width": 256,
+      "height": 256,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        4,
-        4,
-        60,
-        60
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "parallax_factor": 0.025,
-      "drift_px_per_second": 0,
-      "logical_origin": [
-        432,
-        28
-      ],
       "display_scale": 1,
-      "repeat_x": false,
-      "notes": "Independent moon; separate from sky and cloud bands.",
-      "sha256": "fce331025b0c276c6154a3fae6e20b8c5ea29b0f2671ab884000fdab0d6e3d3c"
+      "opaque_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sha256": "fa2394aef999ed78088a0ffdda8c2ad4fc10b633ec413c7fe5b0d1416f978819",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "far-mountains",
-      "path": "world/parallax/far-mountains.png",
-      "width": 640,
-      "height": 96,
+      "path": "world/v2/far-mountains.png",
+      "width": 1024,
+      "height": 360,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
+      "display_scale": 1,
       "opaque_bbox": [
         0,
-        16,
-        640,
-        96
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "parallax_factor": 0.12,
-      "drift_px_per_second": 0,
-      "logical_origin": [
         0,
-        118
+        1024,
+        360
       ],
-      "display_scale": 2,
-      "repeat_x": true,
-      "notes": "Only bottom-connected ridge retained; 511 detached cloud/detail pixels removed. Native strip plus mirrored continuation for exact wrap; dark blue palette grade.",
-      "sha256": "0d3ffddd93cd9536f4a79d79bfbb0fd004c7c2e91869ed513c5f47603bb738c2"
+      "sha256": "5109ab5c0da9af4b2886abb052d780b6602f9920d9fa944c629f4b5eed9cdb91",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "far-clouds",
@@ -498,59 +708,41 @@
     },
     {
       "id": "near-clouds",
-      "path": "world/parallax/near-clouds.png",
-      "width": 320,
-      "height": 80,
+      "path": "world/v2/near-clouds.png",
+      "width": 960,
+      "height": 220,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
+      "display_scale": 1,
       "opaque_bbox": [
-        38,
-        20,
-        287,
-        64
+        0,
+        0,
+        960,
+        220
       ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "parallax_factor": 0.2,
-      "drift_px_per_second": 7.0,
-      "logical_origin": [
-        -84,
-        82
-      ],
-      "display_scale": 2,
-      "repeat_x": true,
-      "notes": "Native transparent cloud shapes with clear left/right padding. Translate/repeat the whole strip; do not invent clouds in renderer.",
-      "sha256": "052911d009ece7705f5b78321967150a161d06e42066e509fe8e6ba77f80714c"
+      "sha256": "f02a67503f871a52d178a2c8538d76d0c317cf910508eb4e9b6ea7855d4de4b1",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "distant-temples",
-      "path": "world/parallax/distant-temples.png",
-      "width": 640,
-      "height": 128,
+      "path": "world/v2/distant-temples.png",
+      "width": 1280,
+      "height": 360,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
+      "display_scale": 1,
       "opaque_bbox": [
-        24,
         0,
-        624,
-        128
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "parallax_factor": 0.3,
-      "drift_px_per_second": 0,
-      "logical_origin": [
         0,
-        86
+        1280,
+        360
       ],
-      "display_scale": 2,
-      "repeat_x": true,
-      "notes": "Real generated pagoda cluster, with smaller mirrored continuation and palette grade. Transparent margins allow wrap; foreground covers bases.",
-      "sha256": "6947db1688f021d97f62df608729c39837f6a1e0d288db8d280cfe2bdfe578e0"
+      "sha256": "cd3acc8474de06c1b26d1221bdf55e52745580e4e337bd89cb621c5450c2b066",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "home-interior",
@@ -617,24 +809,22 @@
     },
     {
       "id": "boss-arena",
-      "path": "world/scenes/boss-arena.png",
-      "width": 320,
-      "height": 180,
+      "path": "world/v2/boss-arena.png",
+      "width": 640,
+      "height": 360,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
+      "display_scale": 1,
       "opaque_bbox": [
         0,
         0,
-        320,
-        180
+        640,
+        360
       ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "display_scale": 2,
-      "notes": "Baked decorative arena backdrop, intentionally not a gameplay parallax layer. Floor is perspective scenery: collision floor must remain level.",
-      "sha256": "e829ca536d913b8037a343b646d67024a2536f0230d4a2f23a57934896f961e9"
+      "sha256": "4d7acec98897b6e69ce5bcc6c272967143650e0d28897b184ecfbffe42a812b9",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "portal",
@@ -843,63 +1033,231 @@
     },
     {
       "id": "spikes-top",
-      "path": "world/terrain/spikes-top.png",
-      "width": 64,
-      "height": 32,
+      "path": "world/v2/spikes-top.png",
+      "width": 48,
+      "height": 16,
       "anchor": [
         0,
-        30
+        0
       ],
-      "alpha": "binary",
+      "display_scale": 1,
       "opaque_bbox": [
-        12,
-        4,
-        52,
-        28
+        0,
+        0,
+        48,
+        16
       ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "notes": "Generated upward spike trap; collision tips must use sprite alpha, not the full canvas.",
-      "sha256": "1a65d351a04d164943e70917d66a098e6ff34ff27fb4d6ecc1e1edf252bbbc41"
+      "sha256": "1631afb90a0a39053d98bf7dc5bd5796422b87328a4f1be7fc0fa94aba7377cf",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "spikes-side",
-      "path": "world/terrain/spikes-side.png",
-      "width": 32,
-      "height": 64,
+      "path": "world/v2/spikes-side.png",
+      "width": 16,
+      "height": 48,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
+      "display_scale": 1,
       "opaque_bbox": [
-        4,
-        12,
-        28,
-        52
+        0,
+        0,
+        16,
+        48
       ],
-      "provenance": "90 degree rotation of generated upward spike trap; points right",
-      "notes": "For left-facing spikes use horizontal flip; visual dimensions are 32x64.",
-      "sha256": "e7b6ed2a4b8324c9ee8f770f7a315274b71e0132f3bbd6d1d7d43acd56903329"
+      "sha256": "7d6d94a65b7216c6479a90d8a5b8afbff97733a05a91b8d9e064ec9b32994319",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "lantern",
-      "path": "world/terrain/lantern.png",
-      "width": 32,
-      "height": 64,
+      "path": "world/v2/lantern.png",
+      "width": 64,
+      "height": 80,
       "anchor": [
-        16,
+        32,
         0
       ],
-      "alpha": "binary",
+      "display_scale": 1,
       "opaque_bbox": [
-        8,
         0,
-        26,
-        58
+        0,
+        64,
+        80
       ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "notes": "Generated paper lantern with hanging cord; warm amber detail.",
-      "sha256": "2ac2fae7076cc1dbd6471f29f0d94d9f451745d446dbaea8c47d9fdcd89cf256"
+      "sha256": "0de3c4eb687adfacd18dffd11343534c7e1a24e39461148d1476c2bca53c8460",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "jade-sky",
+      "path": "world/v2/jade-sky.png",
+      "width": 160,
+      "height": 90,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 4,
+      "opaque_bbox": [
+        0,
+        0,
+        160,
+        90
+      ],
+      "sha256": "849932d5b936b1ee48ebf0e4745046590987d3ef128a26727c2677d829b09228",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "ash-sky",
+      "path": "world/v2/ash-sky.png",
+      "width": 160,
+      "height": 90,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 4,
+      "opaque_bbox": [
+        0,
+        0,
+        160,
+        90
+      ],
+      "sha256": "5468cc53bade736f804400d1cc06c00759c9f9524cc99ead6355eca9ee786bd8",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "ash-moon",
+      "path": "world/v2/ash-moon.png",
+      "width": 256,
+      "height": 256,
+      "anchor": [
+        0,
+        0
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sha256": "046160a40132ddf727e73aa669c827339bf9bb75781c98bed4aece89a09e3869",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "torii",
+      "path": "world/v2/torii.png",
+      "width": 202,
+      "height": 176,
+      "anchor": [
+        101,
+        176
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        202,
+        176
+      ],
+      "sha256": "249e59d4a91a0b8a72e4d105474e83bebf20db5785dd98d3dc58769f26d66434",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "blossom",
+      "path": "world/v2/blossom.png",
+      "width": 280,
+      "height": 228,
+      "anchor": [
+        108,
+        228
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        280,
+        228
+      ],
+      "sha256": "60bffccb4fc5645b62ab071e0710887ff67f2d32973ce348f38e20941080d34d",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "maple",
+      "path": "world/v2/maple.png",
+      "width": 280,
+      "height": 228,
+      "anchor": [
+        108,
+        228
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        280,
+        228
+      ],
+      "sha256": "d6925f2021e2980dab08ea1b9eac711a6261bbf9b4c4fb7be9e5cb65994d2715",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "bamboo",
+      "path": "world/v2/bamboo.png",
+      "width": 80,
+      "height": 176,
+      "anchor": [
+        40,
+        176
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        80,
+        176
+      ],
+      "sha256": "bbaf2f8ecfc4190180327cdacde218b7a8ca461a03688f83f3a635abed6f755a",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "dash-mark",
+      "path": "world/v2/dash-mark.png",
+      "width": 32,
+      "height": 56,
+      "anchor": [
+        16,
+        56
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        32,
+        56
+      ],
+      "sha256": "ae881c43a4e3a64f5e99f808cf7c8b16c42a5c503fee84353758d19095467c9e",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "kick-mark",
+      "path": "world/v2/kick-mark.png",
+      "width": 32,
+      "height": 56,
+      "anchor": [
+        16,
+        56
+      ],
+      "display_scale": 1,
+      "opaque_bbox": [
+        0,
+        0,
+        32,
+        56
+      ],
+      "sha256": "b0fa29e8fd6358d090538394392bf3d615139c5eb0cbd77e879ec4cbbe5ad51c",
+      "provenance": "Original v2 pixel art"
     }
   ],
   "parallax_draw_order": [
@@ -909,15 +1267,5 @@
     "far-clouds",
     "distant-temples",
     "near-clouds"
-  ],
-  "limitations": [
-    "Portal animation is a subtle loop, not an opening cinematic.",
-    "Scene backdrops are baked cutscene/map/arena images; six gameplay parallax layers remain independent.",
-    "Collision, UI layout and browser integration are parent-owned and untested here."
-  ],
-  "architectural_pilot": {
-    "manifest": "world/terrain/polish-pilot/modules.json",
-    "module_count": 13,
-    "status": "separate pilot inventory; not production placement or runtime integration"
-  }
+  ]
 }

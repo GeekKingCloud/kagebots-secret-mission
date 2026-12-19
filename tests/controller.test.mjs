@@ -65,3 +65,10 @@ test('down slides, releasing brakes, and a wall kick still preserves the flip',(
   tick(p,{slide:true,jump:true,jumpPressed:true},1,room);
   assert(p.vx<0&&p.vy<0&&p.kick);assert.equal(p.airJumps,1);
 });
+test('climbing continues over a flush roof course and stops at its lip',()=>{
+  const level={surfaces:[{x:200,y:80,w:64,h:16,kind:'solid',art:'roof-center'}],
+    walls:[{x:200,y:96,w:64,h:200,climbable:true}]};
+  const p=new PlayerController({x:191,y:142,face:1});
+  tick(p,{right:true,climb:true},80,level);
+  assert(p.on&&p.y===80&&p.x>210);
+});

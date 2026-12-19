@@ -4,7 +4,7 @@ import {Renderer} from '../renderer.mjs';
 import {readFile} from 'node:fs/promises';
 import {loadLevel} from '../level-schema.mjs';
 test('production level paths resolve the three genuine authored levels',async()=>{
- const counts=[9,8,15];
+ const counts=[9,10,15];
  for(let n=1;n<=3;n++){
   const level=await loadLevel(`levels/stage${n}.json`,async url=>({ok:true,json:async()=>JSON.parse(await readFile(new URL(`../${url}`,import.meta.url)))}));
   assert.equal(level.id,`stage${n}`);assert.equal(level.enemies.length,counts[n-1]);

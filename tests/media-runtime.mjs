@@ -14,8 +14,8 @@ document.querySelector('#status').textContent='TEST ONLY · DELIVERED PNG + PCM 
 const canvas=document.querySelector('canvas'),assets=new AssetLibrary(),audio=new AudioEngine(),d=new SceneDirector(),input=new BrowserInput();
 const visibility=bindAudioVisibility(audio,()=>{d.paused=true;});
 for(const group of ['world','ui'])await assets.loadGroup(group,`../assets/${group}/manifest.json`);
-const manifest=await(await fetch('../assets/world/manifest.json')).json();
-const background=manifest.parallax_draw_order.map(id=>{const a=manifest.assets.find(a=>a.id===id);return {asset:id,x:a.logical_origin[0],y:a.logical_origin[1],factorX:a.parallax_factor,factorY:a.parallax_factor,driftX:a.drift_px_per_second,repeatX:a.repeat_x};});
+const {background}=await(await fetch('../levels/stage1.json')).json();
+background.splice(3,0,{asset:'far-clouds',x:0,y:42,factorX:.05,factorY:.05,driftX:3,repeatX:true});
 const game={time:0,bossActive:false,boss:{alive:false},level:{background,surfaces:[{art:'roof-center',x:0,y:280,w:352,h:300},{art:'roof-center',x:432,y:212,w:420,h:380}],walls:[{art:'wall',x:432,y:228,w:48,h:364}],hazards:[{art:'spikes-top',x:526,y:192,w:64,h:20}],decor:[{asset:'lantern',x:307,y:280}],exit:{x:772,y:148,w:64,h:64,requiresBoss:true}}};
 const renderer=new Renderer(canvas,assets),draw=assets.draw.bind(assets);let calls=[];
 assets.draw=(ctx,group,id,animation,x,y,options)=>{calls.push({group,id,animation,x,y,time:options.time,alpha:options.alpha,scale:options.scale??assets.get(group,id).scale??1});draw(ctx,group,id,animation,x,y,options);};
