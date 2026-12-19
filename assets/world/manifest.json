@@ -746,24 +746,16 @@
     },
     {
       "id": "home-interior",
-      "path": "world/scenes/home-interior.png",
-      "width": 320,
-      "height": 180,
+      "path": "world/v2/home-interior.png",
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        0,
-        0,
-        320,
-        180
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "display_scale": 2,
-      "notes": "Baked cutscene room only, not a gameplay parallax replacement. Pseudo-writing removed from scroll using adjacent generated paper pixels.",
-      "sha256": "c36e3b511ccbe2f3828e96e8e8544612e7e05554f999fb5e33503e613b4588bd"
+      "width": 640,
+      "height": 360,
+      "display_scale": 1,
+      "provenance": "V2 original map and palette pass over the original home interior.",
+      "sha256": "f14d763e748c4e0638243e61a1898287f71190e20b59b15fef2ee343ab0973bd"
     },
     {
       "id": "table-candle",
@@ -788,24 +780,16 @@
     },
     {
       "id": "overworld",
-      "path": "world/scenes/overworld.png",
-      "width": 320,
-      "height": 180,
+      "path": "world/v2/overworld.png",
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        0,
-        0,
-        320,
-        180
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "display_scale": 2,
-      "notes": "Generated bird-eye province map. Suggested node coordinates are separately supplied; labels rendered at runtime.",
-      "sha256": "e3284a070d02f5692f0b9e8f1189320df428b2b94694e0de8fc38e71ef642016"
+      "width": 640,
+      "height": 360,
+      "display_scale": 1,
+      "provenance": "V2 original map and palette pass over the original home interior.",
+      "sha256": "709533140f703d657dff45841050ee22973567409fec4a5b4ea8f43b2932c590"
     },
     {
       "id": "boss-arena",

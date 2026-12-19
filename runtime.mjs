@@ -38,7 +38,7 @@ function menuUI(){
   overlay.classList.toggle('title-menu',director.state==='title');
   overlay.classList.toggle('scene-menu',director.state!=='title');
   title.textContent=director.paused?'Mission paused':director.state==='title'?'Kagebot’s Secret Mission':director.state==='map'?'Choose your route':'World 2 — Coming soon';
-  message.textContent=director.state==='title'?'Play in your browser. No install required.':director.state==='map'?`${director.selection===0?'Home':director.selection===4?'Portal':`Stage ${director.selection}`} · ${director.unlocked(['home','stage1','stage2','stage3','portal'][director.selection])?'Available':'Locked'}`:'Keyboard, touch and standard controller supported.';
+  message.textContent=director.state==='title'?'A cry for help. Three districts to cross before dawn.':director.state==='map'?`${director.selection===0?'Home':director.selection===4?'Portal':`Stage ${director.selection}`} · ${director.unlocked(['home','stage1','stage2','stage3','portal'][director.selection])?'Available':'Locked'}`:'Keyboard, touch and standard controller supported.';
   start.textContent=director.paused?'RESUME':director.state==='title'?'BEGIN MISSION':director.state==='map'?'PLAY SELECTED':'RETURN TO MAP';
   pause.textContent=director.paused?'RESUME':'PAUSE';
 }

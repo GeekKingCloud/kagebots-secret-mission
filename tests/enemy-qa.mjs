@@ -19,7 +19,7 @@ export async function inspect(game,{paced=false,only=null}={}){
    level.enemies=[];level.boss={...base.boss,x:430,y:300,face:-1,arena:{x:0,y:0,w:900,h:420},trigger:{x:0,y:-100,w:900,h:700}};
   }
   const d=new SceneDirector();d.setLevel(level);const seen=new Set();let last=performance.now(),acc=0;
-  const render=()=>{game.renderer.draw(d);game.renderer.text('FOCUSED QA FIXTURE — NOT CAMPAIGN',12,354,10,'#ffe1a0');};
+  const render=()=>{game.renderer.draw(d);game.renderer.text('FOCUSED QA FIXTURE — NOT CAMPAIGN',12,354,10,2);};
   for(let n=0;n<(paced?420:220);n++){
    if(paced){while(acc<STEP){const now=await new Promise(requestAnimationFrame);acc+=Math.min(.05,(now-last)/1000);last=now;}acc-=STEP;}
    const input=type==='spider'?{right:true,climb:true,jump:n<18,jumpPressed:n===0,attackPressed:n===100,laserPressed:n===150}:{};

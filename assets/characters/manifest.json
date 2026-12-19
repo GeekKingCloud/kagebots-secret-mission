@@ -2,7 +2,7 @@
   "version": 1,
   "assets": {
     "kagebot": {
-      "src": "kagebot/polish-pilot/atlas.png",
+      "src": "v2/kagebot.png",
       "width": 1536,
       "height": 1152,
       "frameWidth": 192,
@@ -19,9 +19,6 @@
           ],
           "fps": 1,
           "loop": true,
-          "sourceFrameCount": 1,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "run-low": {
@@ -37,9 +34,6 @@
           ],
           "fps": 20,
           "loop": true,
-          "sourceFrameCount": 8,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "jump-rise": {
@@ -48,9 +42,6 @@
           ],
           "fps": 1,
           "loop": false,
-          "sourceFrameCount": 1,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "fall": {
@@ -59,9 +50,6 @@
           ],
           "fps": 1,
           "loop": false,
-          "sourceFrameCount": 1,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "frontflip": {
@@ -77,9 +65,6 @@
           ],
           "fps": 19.047619047619047,
           "loop": false,
-          "sourceFrameCount": 8,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "wall-hold": {
@@ -88,9 +73,6 @@
           ],
           "fps": 1,
           "loop": true,
-          "sourceFrameCount": 1,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "wall-climb": {
@@ -102,9 +84,6 @@
           ],
           "fps": 14,
           "loop": true,
-          "sourceFrameCount": 4,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "wall-jump": {
@@ -113,9 +92,6 @@
           ],
           "fps": 1,
           "loop": false,
-          "sourceFrameCount": 1,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "dash": {
@@ -126,9 +102,6 @@
           ],
           "fps": 15,
           "loop": true,
-          "sourceFrameCount": 3,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "sword-1": {
@@ -192,9 +165,6 @@
             21.428571428571427,
             104.99999999999999
           ],
-          "sourceFrameCount": 7,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40,
           "reachDepiction": "Constant 40-column physical blade plus visibly separate baked generated cyan air-cut swipe during active poses only",
           "swipeBakedIntoFrames": true,
@@ -290,9 +260,6 @@
             23.571428571428573,
             110
           ],
-          "sourceFrameCount": 7,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40,
           "reachDepiction": "Constant 40-column physical blade plus visibly separate baked generated cyan air-cut swipe during active poses only",
           "swipeBakedIntoFrames": true,
@@ -388,9 +355,6 @@
             27.857142857142858,
             180
           ],
-          "sourceFrameCount": 7,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40,
           "reachDepiction": "Constant 40-column physical blade plus visibly separate baked generated cyan air-cut swipe during active poses only",
           "swipeBakedIntoFrames": true,
@@ -433,9 +397,6 @@
           ],
           "fps": 24,
           "loop": false,
-          "sourceFrameCount": 3,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "hurt": {
@@ -447,9 +408,6 @@
           ],
           "fps": 24,
           "loop": false,
-          "sourceFrameCount": 4,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "finisher": {
@@ -461,9 +419,6 @@
           ],
           "fps": 24,
           "loop": false,
-          "sourceFrameCount": 4,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "meditate": {
@@ -472,9 +427,6 @@
           ],
           "fps": 1,
           "loop": true,
-          "sourceFrameCount": 1,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "startled": {
@@ -490,9 +442,6 @@
           ],
           "fps": 20,
           "loop": false,
-          "sourceFrameCount": 8,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         },
         "drone-depart": {
@@ -503,9 +452,6 @@
           ],
           "fps": 10,
           "loop": true,
-          "sourceFrameCount": 3,
-          "provenance": "Shared preserved generated-derived lean model; native cluster redraws and separately articulated authored poses. No new generation and no whole-frame scaling.",
-          "model": "kagebot/polish-pilot/model/model.json",
           "physicalBladeColumns": 40
         }
       },
@@ -513,800 +459,800 @@
         {
           "frame": 0,
           "bounds": [
-            49,
-            56,
-            75,
+            35,
+            52,
+            80,
             105
           ],
-          "opaquePixels": 541,
-          "sha256": "346e51e7436c5cb5dbbcb9c89c1b4c4002663bb464bfd11e9124209e3cad6066"
+          "opaquePixels": 1183,
+          "sha256": "033ac1acd4fea2ccd989d4987d39165397be96ab4f11e6595d136834daede509"
         },
         {
           "frame": 1,
           "bounds": [
-            46,
-            65,
-            85,
-            102
+            31,
+            61,
+            86,
+            105
           ],
-          "opaquePixels": 533,
-          "sha256": "e941ced5c674df14d933040c7344dfafd396af5a264b401478120ed94a4cffd4"
+          "opaquePixels": 1116,
+          "sha256": "3bcb35b1aacb4ce1a6d98e0dc1479577f6942445873f2e63ca3f5d3242c80bdc"
         },
         {
           "frame": 2,
           "bounds": [
-            44,
-            65,
-            85,
+            31,
+            59,
+            86,
             103
           ],
-          "opaquePixels": 533,
-          "sha256": "d89a95bbafaebed2d41577c1097d6d218afaf61346a4f12468eff7fa744c7dcb"
+          "opaquePixels": 1161,
+          "sha256": "ec1c085b49b4baf924536fe929d5f9070823169fc709b937909699b8c2c2119c"
         },
         {
           "frame": 3,
           "bounds": [
-            48,
-            65,
-            85,
-            104
+            31,
+            57,
+            86,
+            102
           ],
-          "opaquePixels": 524,
-          "sha256": "01da50788e039de3dd4b0f6e346f4ccca7f52e5e6bdcc735d091ebabf65cf354"
+          "opaquePixels": 1245,
+          "sha256": "f606a85a6f1feef7e848b846ee9e3cfe27e0c77bde957abd330ef835b5cde3b9"
         },
         {
           "frame": 4,
           "bounds": [
-            50,
-            65,
-            85,
-            102
+            31,
+            59,
+            86,
+            105
           ],
-          "opaquePixels": 449,
-          "sha256": "cb53d2a520dc6d91f7385ee2aefdf27fb8c09f93adb72fbe56143a2d7cd638e2"
+          "opaquePixels": 1229,
+          "sha256": "c0b2719b65a7c7f6d7d3e315e3d3594fc1b51c1ff24c0b8b74568a73d8ae3e9f"
         },
         {
           "frame": 5,
           "bounds": [
-            49,
-            65,
-            85,
-            102
+            31,
+            61,
+            86,
+            105
           ],
-          "opaquePixels": 508,
-          "sha256": "0532beecda69d384575c2baaa8df339f950f3cea9a07617d788d58ba910a1e25"
+          "opaquePixels": 1147,
+          "sha256": "69e6e7c1b09472f86192ab602bf47635738aa2cd67c700b6e15fbddf5c09556f"
         },
         {
           "frame": 6,
           "bounds": [
-            47,
-            65,
-            85,
+            31,
+            59,
+            86,
             103
           ],
-          "opaquePixels": 509,
-          "sha256": "cc175941168cd713075b1e19a0a3a6489b8eb03ba4ee4b23002995c4b0de5b1e"
+          "opaquePixels": 1166,
+          "sha256": "5c59c26ee059e5ca6ee96910a7f693e52a8c353de777ee53e2d0d743a1b3fa1a"
         },
         {
           "frame": 7,
           "bounds": [
-            50,
-            65,
-            85,
-            104
+            31,
+            57,
+            86,
+            102
           ],
-          "opaquePixels": 494,
-          "sha256": "dab0bdffbd08998edfe4878e1b8ce182ad9de61b8ed80689f1139d1ff8d7cc5d"
+          "opaquePixels": 1219,
+          "sha256": "2663245b6b23eed9e54de73b0fe313f036d6453dc48c3178740c3241989b7618"
         },
         {
           "frame": 8,
           "bounds": [
-            50,
-            65,
-            85,
-            102
+            31,
+            59,
+            86,
+            105
           ],
-          "opaquePixels": 473,
-          "sha256": "7c0b8315d6e0af20d347aa52e17cc6ba8653878bd86dbb97b49ff970b5c925bb"
+          "opaquePixels": 1189,
+          "sha256": "546735366e9251ce441abf417e6221a272adb060a3074c4ccdf0b0b9b9708ac0"
         },
         {
           "frame": 9,
           "bounds": [
-            51,
-            58,
-            78,
-            104
+            37,
+            52,
+            82,
+            100
           ],
-          "opaquePixels": 488,
-          "sha256": "93638a922e3719745ad09d0f63e24c86f4faf9fe6558169d87256d8c8641d219"
+          "opaquePixels": 1114,
+          "sha256": "9dd03f9ada2eb64d98b7fba88ba111a63e8c808c7662fc5dde91961bb7c52925"
         },
         {
           "frame": 10,
           "bounds": [
-            49,
-            55,
-            79,
-            102
+            35,
+            52,
+            80,
+            104
           ],
-          "opaquePixels": 554,
-          "sha256": "f8722b47807c675b30040d3c98a75b7e324ad81c38d72f11286aca422feca3f6"
+          "opaquePixels": 1213,
+          "sha256": "87c9b243d71f2edbc617611f8c0a36b31359896d02ce0b735e9aecdf30a88fc9"
         },
         {
           "frame": 11,
           "bounds": [
-            50,
-            60,
-            77,
-            109
+            43,
+            61,
+            83,
+            96
           ],
-          "opaquePixels": 526,
-          "sha256": "fa7433964c6d5ebd50953c9db5a0e434b91033e38d4015a02b6a9027a19ff834"
+          "opaquePixels": 763,
+          "sha256": "3b5da3d2b46033d7dd336ec2534851dfa32b820f137d48168668cd53fc590a23"
         },
         {
           "frame": 12,
           "bounds": [
-            44,
-            69,
+            49,
+            60,
             87,
-            98
+            96
           ],
-          "opaquePixels": 435,
-          "sha256": "3af603009713536d9c519487e1f9720be399a582a57fe879220e00b1e10b5ff5"
+          "opaquePixels": 772,
+          "sha256": "4fcc784063a6db7a11af6b5a02073435cfc98207340dbe382e9855b1c777a571"
         },
         {
           "frame": 13,
           "bounds": [
-            39,
-            67,
-            84,
-            92
+            50,
+            59,
+            85,
+            100
           ],
-          "opaquePixels": 432,
-          "sha256": "9d705af3d3b1fac8440378cf9321b5a149fa360b3de43987eb9b4c18e1aeedac"
+          "opaquePixels": 775,
+          "sha256": "ee48ced3cca32905e1806595e50b6bdab93cbc7dc067bb3dca1dbc9c7c03af13"
         },
         {
           "frame": 14,
           "bounds": [
-            54,
-            52,
-            78,
-            100
+            50,
+            68,
+            86,
+            104
           ],
-          "opaquePixels": 434,
-          "sha256": "10ae9b450110c96381a8d6b4f0c4da9c9244191671d3b14ae7d3828d4dc70caa"
+          "opaquePixels": 772,
+          "sha256": "0d44a9b0fb183514eb73f5811b6e061de01603a8cbb3408b3978cc0edef2cae5"
         },
         {
           "frame": 15,
           "bounds": [
-            49,
-            57,
-            84,
-            93
+            46,
+            67,
+            86,
+            102
           ],
-          "opaquePixels": 427,
-          "sha256": "64d01475ce7125e312c3a7afba9fcecef3e72bda4495fe126913bdc06e2b661d"
+          "opaquePixels": 770,
+          "sha256": "1719a2313f25673d97bfd5a1fcceb05486be8604de4247c8bf7dd2e80d6cc533"
         },
         {
           "frame": 16,
           "bounds": [
-            43,
-            70,
-            91,
-            95
+            42,
+            67,
+            78,
+            104
           ],
-          "opaquePixels": 421,
-          "sha256": "a87854abdbd900e2f108fce19916bfcf3efc6dbd43f840a8e27d92c51a64310f"
+          "opaquePixels": 767,
+          "sha256": "d576627d96ae5ee389ac802f1913a3747defb686a1cd1668d7b20621b6df01dd"
         },
         {
           "frame": 17,
           "bounds": [
-            47,
-            62,
-            81,
-            105
+            44,
+            63,
+            79,
+            103
           ],
-          "opaquePixels": 569,
-          "sha256": "c281d17cb9b4a2fed6993a0222ff7e5d5f23cf28a491148fb228d45da01e8641"
+          "opaquePixels": 756,
+          "sha256": "745cc0638d53028a32c21491e21ec0f82323f3b9f024a6ba89f60c078b10d1d7"
         },
         {
           "frame": 18,
           "bounds": [
-            52,
-            56,
-            76,
-            105
+            42,
+            59,
+            79,
+            95
           ],
-          "opaquePixels": 537,
-          "sha256": "f21d2236198ca8b73fa440a31fd3ba53274bd280d756c2d38aa90e9cc8bcce53"
+          "opaquePixels": 760,
+          "sha256": "b80294f88019067395caa8d7af524e9b5b1aff0f13c57f61dc387393d1291fbc"
         },
         {
           "frame": 19,
           "bounds": [
-            47,
-            56,
-            78,
-            104
+            44,
+            52,
+            80,
+            101
           ],
-          "opaquePixels": 484,
-          "sha256": "0dc4af53ef19b0a32a2a1b7f40eac6665cbf6bfe005c7198ff0e33f12e5a4de3"
+          "opaquePixels": 964,
+          "sha256": "f4b1c5e9cde56217642e92a6f290b9dd1687156cb463038b8e92be0d7e270945"
         },
         {
           "frame": 20,
           "bounds": [
-            47,
-            56,
-            78,
-            104
+            44,
+            52,
+            80,
+            101
           ],
-          "opaquePixels": 484,
-          "sha256": "0dc4af53ef19b0a32a2a1b7f40eac6665cbf6bfe005c7198ff0e33f12e5a4de3"
+          "opaquePixels": 964,
+          "sha256": "f4b1c5e9cde56217642e92a6f290b9dd1687156cb463038b8e92be0d7e270945"
         },
         {
           "frame": 21,
           "bounds": [
-            47,
-            56,
-            78,
-            104
+            44,
+            52,
+            80,
+            105
           ],
-          "opaquePixels": 474,
-          "sha256": "b8658cc7edecc8291389adb26204c14dc9ccde43274be793a067b502f0acb6f5"
+          "opaquePixels": 1005,
+          "sha256": "0927bff48198f49e7a609a771b5e11d681b27854805b3a248a28ab4facb055ea"
         },
         {
           "frame": 22,
           "bounds": [
-            47,
-            56,
-            78,
-            104
+            44,
+            52,
+            80,
+            101
           ],
-          "opaquePixels": 512,
-          "sha256": "c43d58d8d43f05495f0491ae56f50b589d8e2b8af81c5ca1c0812dc7f5faa4d3"
+          "opaquePixels": 967,
+          "sha256": "e1c1be5be2e366add658a5cd38aa99cd53c7ad9a2a0e26c9a4781c17aceb2e93"
         },
         {
           "frame": 23,
           "bounds": [
-            47,
-            56,
-            78,
-            104
+            44,
+            52,
+            80,
+            99
           ],
-          "opaquePixels": 516,
-          "sha256": "5111937d353bc5ea1e37ca81683efb026a9e6b015b7351cd65b1d0b8cad19622"
+          "opaquePixels": 950,
+          "sha256": "498931b843955c36be601302cd675953dfaeb8a3c849d52f69b058ed1b3c2d1c"
         },
         {
           "frame": 24,
           "bounds": [
-            45,
-            63,
-            80,
-            102
+            37,
+            52,
+            82,
+            100
           ],
-          "opaquePixels": 495,
-          "sha256": "0158781276c4b7649dbe460aaf7a737c9fe32a8e534a1d749c07f63d26eb8dcd"
+          "opaquePixels": 1114,
+          "sha256": "9dd03f9ada2eb64d98b7fba88ba111a63e8c808c7662fc5dde91961bb7c52925"
         },
         {
           "frame": 25,
           "bounds": [
-            43,
-            67,
-            85,
-            103
+            8,
+            69,
+            90,
+            105
           ],
-          "opaquePixels": 525,
-          "sha256": "aabdb9351b1c460eb05c1bd57d35128faff7f9381b119b91d553f919cb0bb862"
+          "opaquePixels": 1198,
+          "sha256": "c89ffa35a88c3feac5592bc2faf2fba5ced5a68cd7b44396db72b2f7c05024f6"
         },
         {
           "frame": 26,
           "bounds": [
-            41,
-            67,
-            85,
-            104
+            8,
+            69,
+            90,
+            105
           ],
-          "opaquePixels": 513,
-          "sha256": "9a5393887500bed737827b2cf3f21db12195dbba6dd1894598896987f4281355"
+          "opaquePixels": 1235,
+          "sha256": "9de4838097d25409ea4277c1fb854353c766b25d05c4e9cbbbdd17a5fe386587"
         },
         {
           "frame": 27,
           "bounds": [
-            42,
-            67,
-            85,
-            103
+            8,
+            69,
+            90,
+            105
           ],
-          "opaquePixels": 509,
-          "sha256": "58fe5b9439d9f02aa12a6de7f51f0f3b6dd08457987a9556f4aeb1242b8d7176"
+          "opaquePixels": 1204,
+          "sha256": "c99222aee3b955b591e8e91d72ad3bdb080d9c5b873e23a2f0c3ecee6459fe20"
         },
         {
           "frame": 28,
           "bounds": [
-            45,
-            26,
-            90,
-            104
+            35,
+            37,
+            83,
+            105
           ],
-          "opaquePixels": 696,
-          "sha256": "ffc894f2f314850b6fbf9592e3ffdd08ad3c6c4b19b27456ae048b23b6cb6b46"
+          "opaquePixels": 1171,
+          "sha256": "6187ecad58d8137c21a0708c7e492de3ca004b040589662fc2fe72e5bd9f0308"
         },
         {
           "frame": 29,
           "bounds": [
-            46,
-            48,
-            139,
-            104
+            39,
+            55,
+            140,
+            105
           ],
-          "opaquePixels": 1535,
-          "sha256": "53d731a751ab7e65d5ccebeb1aebe6c4476d3a8aa3699cb287245e0e2a34d560"
+          "opaquePixels": 2463,
+          "sha256": "0bf1344d3133dc967c9744cd36229a1f66e13a450fbd6662098c478293071d14"
         },
         {
           "frame": 30,
           "bounds": [
-            47,
-            63,
-            139,
-            104
+            39,
+            55,
+            140,
+            105
           ],
-          "opaquePixels": 1487,
-          "sha256": "f0e76ba63207346b424e084dc526dbefe149ea9e351686cbab838a7b98400d40"
+          "opaquePixels": 2477,
+          "sha256": "486958ddf7f775460a6c8e53f079b574af51f0586d042d1d076a917f4abc6ec4"
         },
         {
           "frame": 31,
           "bounds": [
-            48,
-            64,
-            139,
-            104
+            39,
+            55,
+            140,
+            105
           ],
-          "opaquePixels": 1448,
-          "sha256": "e3b5da68e95c2636a9940516e2ec94130e1076a99568200dba5b87939f970d77"
+          "opaquePixels": 2488,
+          "sha256": "c8ab693cfbe7e1d4afb63f05834ce5a878addf28d489c4d8dce3a139ebc87c28"
         },
         {
           "frame": 32,
           "bounds": [
-            48,
-            63,
-            139,
-            104
+            39,
+            55,
+            140,
+            105
           ],
-          "opaquePixels": 1475,
-          "sha256": "05295c2b8bc4454b88942cae4fa0bfb28caf49f1f6a47b6089c424ba010bc7f7"
+          "opaquePixels": 2498,
+          "sha256": "26ff7809cae11f77329857327c82eb852d2207a77079ce22412e5f7382cd7206"
         },
         {
           "frame": 33,
           "bounds": [
-            49,
-            64,
-            139,
-            104
+            39,
+            55,
+            140,
+            105
           ],
-          "opaquePixels": 1471,
-          "sha256": "100b10c199a08c61952e1af6015a482210afad1621ed1d6d04541e7842a2a461"
+          "opaquePixels": 2463,
+          "sha256": "cd9ffc17e1b10111722370c7fc8f39c972df569f0b854b9889f6760693abfa3c"
         },
         {
           "frame": 34,
           "bounds": [
-            49,
-            60,
-            124,
-            104
+            35,
+            52,
+            114,
+            105
           ],
-          "opaquePixels": 699,
-          "sha256": "5c2edabd952dff5798fa08ef340518a7e1259cbff9a65953d8926b56494b019f"
+          "opaquePixels": 1318,
+          "sha256": "e3cd726b2b4fdaa9e481747f01dc64f68a52cea7e30053106725bc0d0814c664"
         },
         {
           "frame": 35,
           "bounds": [
-            45,
-            63,
-            124,
-            104
+            35,
+            52,
+            97,
+            105
           ],
-          "opaquePixels": 750,
-          "sha256": "4341ff4f6010e7ddef39763df51232500a52ba7b3343d2fb1fd1d6510b22d141"
+          "opaquePixels": 1215,
+          "sha256": "43cc4de71fb9f18765e4d028ae2449875f07f6b00498042fc33d9cea5b874ddf"
         },
         {
           "frame": 36,
           "bounds": [
-            45,
-            63,
-            147,
-            104
+            39,
+            55,
+            148,
+            105
           ],
-          "opaquePixels": 1535,
-          "sha256": "f930b2b78b157e1d34ea101a44d1aef5ebec16754f1721598e0d6a389d3e8949"
+          "opaquePixels": 2643,
+          "sha256": "743f9dc86ff5d9fd49373bedc0b1781289a767b4a9c90b1c987b97d8f5907c17"
         },
         {
           "frame": 37,
           "bounds": [
-            45,
-            63,
-            147,
-            104
+            39,
+            55,
+            148,
+            105
           ],
-          "opaquePixels": 1533,
-          "sha256": "fbb81194dcc886e2b9e436072a0ac2f1f1c45038ebd441ea03b9b90ea4862a0e"
+          "opaquePixels": 2674,
+          "sha256": "864d334e274ec95c0f7a4648e44c58cb6e789304b89af425aa034cccda84cb32"
         },
         {
           "frame": 38,
           "bounds": [
-            46,
-            64,
-            147,
-            104
+            39,
+            55,
+            148,
+            105
           ],
-          "opaquePixels": 1511,
-          "sha256": "12f2bf9cee2c3bac0028419ec0471c7f918896315cf5c3153445f0952a27d70c"
+          "opaquePixels": 2613,
+          "sha256": "7e546306be78389aaae980385e9cbc3582d4629b8a9215555a01b59b68374bd2"
         },
         {
           "frame": 39,
           "bounds": [
-            46,
-            53,
-            147,
-            104
+            39,
+            55,
+            148,
+            105
           ],
-          "opaquePixels": 1561,
-          "sha256": "d90738031da4f4add52c55de085655a60a5650b2c1df4eb2a9e66c2384cf6413"
+          "opaquePixels": 2645,
+          "sha256": "4e051803c292d43e1a60476d04ad7aa55a17240a02c6de1143671df727b1a5fa"
         },
         {
           "frame": 40,
           "bounds": [
-            46,
-            40,
-            147,
-            104
+            39,
+            55,
+            148,
+            105
           ],
-          "opaquePixels": 1557,
-          "sha256": "626e7babc27d6babb9ffb6ce99925a9ed44049b205ac57443e41fcd42fe87fbe"
+          "opaquePixels": 2619,
+          "sha256": "d3b318c3fe1012b92bc369f1eb8761aff2003872b52459e2b51a07d33f252eab"
         },
         {
           "frame": 41,
           "bounds": [
-            47,
-            30,
-            100,
-            104
+            35,
+            48,
+            89,
+            105
           ],
-          "opaquePixels": 699,
-          "sha256": "add7225a32362325dd6bb9fab914eabd1409c3ab9a3c93115a3b440e6cee58fc"
+          "opaquePixels": 1335,
+          "sha256": "88d8117945594f52d456830668797c9d851048957e57af0f9a3aba097c17bac2"
         },
         {
           "frame": 42,
           "bounds": [
-            52,
-            25,
-            84,
-            104
+            35,
+            35,
+            83,
+            105
           ],
-          "opaquePixels": 638,
-          "sha256": "530ed69db674700cdfca335f1f645e2776749975e746477c2af2a0f6a6ea77a5"
+          "opaquePixels": 1168,
+          "sha256": "8a82ac1047de3e2e7e77dcb0bef94a751f63a836f8ebf5cf8176ececd3292fdd"
         },
         {
           "frame": 43,
           "bounds": [
-            52,
-            40,
-            159,
-            104
+            39,
+            55,
+            160,
+            105
           ],
-          "opaquePixels": 1502,
-          "sha256": "af87c2d3eae086b1f6881086e5ec7fdfea243ca6303b958bcb32c95bbb22f7b5"
+          "opaquePixels": 2874,
+          "sha256": "37c4e58b25e0fddd940297d919d23979fa44fa74c359d045c0d95e4e11256e19"
         },
         {
           "frame": 44,
           "bounds": [
-            52,
-            60,
-            159,
-            104
+            39,
+            55,
+            160,
+            105
           ],
-          "opaquePixels": 1508,
-          "sha256": "52aaea3981b3d02683fd5a3b695457f473bedb5d7e4f5b891bbbf6ab9d223942"
+          "opaquePixels": 2943,
+          "sha256": "e6b7bd92bf36eec1b0be582e913b49b96438dcd10658bdb3f23ee2acf749fb9e"
         },
         {
           "frame": 45,
           "bounds": [
-            53,
-            64,
-            159,
-            104
+            39,
+            55,
+            160,
+            105
           ],
-          "opaquePixels": 1516,
-          "sha256": "05a081305cea317a92c66a42f9bac0c8257e8ff19bbb5b174b3690d2bebc41e6"
+          "opaquePixels": 2903,
+          "sha256": "6362de750a140b4e2a31c45f13c12399e1ccd15b500cf209354086a1c2937257"
         },
         {
           "frame": 46,
           "bounds": [
-            53,
-            63,
-            159,
-            104
+            39,
+            55,
+            160,
+            105
           ],
-          "opaquePixels": 1503,
-          "sha256": "109f2dc291faec43c2934a8ff8a26565d71dfca59b209eb8ca67b5a7d0db85cb"
+          "opaquePixels": 2912,
+          "sha256": "d1a9429bfa9159de499ef696d5fa3678c080e6f2af1c4cb64b3edbfbcb0f3e7d"
         },
         {
           "frame": 47,
           "bounds": [
-            53,
-            64,
-            159,
-            107
+            39,
+            55,
+            160,
+            105
           ],
-          "opaquePixels": 1543,
-          "sha256": "d45a111b35e70f1c6ba9fc271f631d22bb5fde0c7ecebc190e5c41ef276452b4"
+          "opaquePixels": 2913,
+          "sha256": "8ec99dbcdcfb75aa50b38201cf4ec53a30857dd789ebffda1c475d4f51edea50"
         },
         {
           "frame": 48,
           "bounds": [
-            54,
-            66,
-            130,
-            104
+            35,
+            52,
+            114,
+            105
           ],
-          "opaquePixels": 705,
-          "sha256": "cb62e60ecb31eb7815cf98835eed748e438256bdc7f4bd53ced0c8b464d82d06"
+          "opaquePixels": 1316,
+          "sha256": "b5b1ded3ddb8d557fc10e7c126c9d444ae4fd1b21bc55abe823e38befd14291b"
         },
         {
           "frame": 49,
           "bounds": [
-            50,
-            57,
-            83,
-            106
+            32,
+            52,
+            94,
+            105
           ],
-          "opaquePixels": 573,
-          "sha256": "285ebb790b53bdd18e7a7f9360cb76784dabbe5a8becf044bd421d2a5b4b96f8"
+          "opaquePixels": 1381,
+          "sha256": "c6156ed777f7860e520a3e46717160e8fe98235080fc8ec23a4be700e8a71233"
         },
         {
           "frame": 50,
           "bounds": [
+            32,
             52,
-            58,
-            90,
-            107
+            94,
+            105
           ],
-          "opaquePixels": 593,
-          "sha256": "e9f61311c12d0d168d1a9626dc293e6818b551a88791dc1dde2fc00a9776dd8b"
+          "opaquePixels": 1401,
+          "sha256": "fe29b0b5f823a46fa73a2284e7f5c584adb4b72c89f99ea5a77b1ab4740751c2"
         },
         {
           "frame": 51,
           "bounds": [
-            49,
-            56,
-            83,
+            32,
+            52,
+            94,
             105
           ],
-          "opaquePixels": 541,
-          "sha256": "a7e780efadb983f190221f91805006a3eb7c84059b41535289043286d860865b"
+          "opaquePixels": 1394,
+          "sha256": "3ade82f4bc3e93df7fcd7d49b501858d5d21fe19f9f42f4bac2192f37fe931cf"
         },
         {
           "frame": 52,
           "bounds": [
-            32,
-            58,
-            73,
-            104
+            27,
+            52,
+            77,
+            105
           ],
-          "opaquePixels": 611,
-          "sha256": "6f0cb4f39979b7c5560a32b12ab177c7d5236bac78b3c8274367a3150d347810"
+          "opaquePixels": 1179,
+          "sha256": "f1bf2c2c80b356475bbcf4134e52cb47e7ad21af228bc4c708d370340825261c"
         },
         {
           "frame": 53,
           "bounds": [
-            31,
-            59,
-            73,
-            104
+            27,
+            52,
+            77,
+            105
           ],
-          "opaquePixels": 613,
-          "sha256": "960f7b506304002e34b14f7e9613507453afb0046fd2e791312e614ff241a65f"
+          "opaquePixels": 1190,
+          "sha256": "e942a63e8a7a82d415e302112af323979bfd634f01e769007e5353c5544265c3"
         },
         {
           "frame": 54,
           "bounds": [
-            37,
-            57,
-            73,
-            104
+            27,
+            52,
+            77,
+            105
           ],
-          "opaquePixels": 598,
-          "sha256": "c73d66d11995c404242ca2b0339b32bf6025fc21d93c86004296685a2deebf0b"
+          "opaquePixels": 1203,
+          "sha256": "d260cc95b18a1643331a02a110a6ee7ee63c9ad0cf00eac460b8e9f244251cee"
         },
         {
           "frame": 55,
           "bounds": [
-            44,
-            57,
-            75,
-            104
+            27,
+            52,
+            77,
+            105
           ],
-          "opaquePixels": 579,
-          "sha256": "b579f5f9b30b13145bc255490668cabeadbaac58be71aae6e491018535ec48ff"
+          "opaquePixels": 1185,
+          "sha256": "867b41c9180a6c69f097b5385bcf08fe59b7d3506922e2d28e8e21060a06d078"
         },
         {
           "frame": 56,
           "bounds": [
-            44,
-            21,
-            79,
-            104
+            41,
+            52,
+            160,
+            105
           ],
-          "opaquePixels": 689,
-          "sha256": "b2fa5d353721dea24f37a7453529909805d341d3e4aee87d9deb1f9a19431cec"
+          "opaquePixels": 2946,
+          "sha256": "3ba646ea295f357bc3e3863d7189f04f991cd8ff853214238985202290c5a9d0"
         },
         {
           "frame": 57,
           "bounds": [
-            53,
-            67,
-            129,
-            104
+            41,
+            52,
+            160,
+            105
           ],
-          "opaquePixels": 692,
-          "sha256": "54fb069161f4223347b9551c450256aa9b9e33a1d20df89b48b3cd23578e4795"
+          "opaquePixels": 2965,
+          "sha256": "c8c33cb2ecbe69c7ef45aa8e19915bc6e52947df429a70cec4167c501e2f02f3"
         },
         {
           "frame": 58,
           "bounds": [
+            41,
             52,
-            66,
-            131,
-            104
+            160,
+            105
           ],
-          "opaquePixels": 693,
-          "sha256": "7182a49adc8676c3a6f336b182e8b01cc816cc043fed2b8de346df118e580760"
+          "opaquePixels": 2965,
+          "sha256": "fb9c931791810f3def2fb426dddf61ac263647f772739ade6224533b4527a1ff"
         },
         {
           "frame": 59,
           "bounds": [
-            38,
-            47,
-            115,
-            104
+            41,
+            52,
+            160,
+            105
           ],
-          "opaquePixels": 738,
-          "sha256": "5014bba793a3e5e1eafb47cedbe650540b41b3f46f57e4723ece4cfb0cf6aa9d"
+          "opaquePixels": 2943,
+          "sha256": "bd7409f79e4d3292d0e02f590d16ed719bcc47f042dba8e1fbe1f98bbe7dca08"
         },
         {
           "frame": 60,
           "bounds": [
-            31,
-            67,
-            74,
-            103
+            35,
+            64,
+            77,
+            105
           ],
-          "opaquePixels": 511,
-          "sha256": "e2627e10b2300c412f66f999e3d0d286c06f065e47ca794bc183506a612bf719"
+          "opaquePixels": 962,
+          "sha256": "9ac768c5452f04c80b44400267e94b176f1334a4dcf49d186be337df4b2ca702"
         },
         {
           "frame": 61,
           "bounds": [
-            47,
-            56,
-            73,
-            105
+            35,
+            62,
+            80,
+            106
           ],
-          "opaquePixels": 548,
-          "sha256": "662d42bbc8074b4cd61cabc3ba487150caf7a6b55494d253721611bf8683652b"
+          "opaquePixels": 1036,
+          "sha256": "dfaa47b8e7b5d68c4c13df613d4c93d4f4ca43e06ace37e16db52115476da68c"
         },
         {
           "frame": 62,
           "bounds": [
-            46,
-            56,
-            78,
+            35,
+            60,
+            80,
             105
           ],
-          "opaquePixels": 554,
-          "sha256": "9b48aded163dd819d0f92f2ab939afe2bf32a803f991915b4406e8546eeeb445"
+          "opaquePixels": 1064,
+          "sha256": "14fa9fb76280c312d0602f917b26d14ef0da745ed1e16f4062c782c61498d852"
         },
         {
           "frame": 63,
           "bounds": [
-            45,
-            56,
-            75,
+            35,
+            58,
+            80,
             105
           ],
-          "opaquePixels": 580,
-          "sha256": "78e9c8a1beaccf95f45e5401e4927295c0d345123da1e0a435316189431199e2"
+          "opaquePixels": 1107,
+          "sha256": "b4440f47d3532471848cd4a88ae9051dac589f9f482eb6230b787891b00cbfc3"
         },
         {
           "frame": 64,
           "bounds": [
-            45,
+            35,
             56,
-            73,
+            80,
             105
           ],
-          "opaquePixels": 572,
-          "sha256": "cdf77b07b5793ccf0dcc225eb94361b86b6b068f75f6c3f47760a4d28d09e50a"
+          "opaquePixels": 1149,
+          "sha256": "da8fc1eb897a70cc597563139c7437eab544e4c27d3c96b49fe775a5632a93de"
         },
         {
           "frame": 65,
           "bounds": [
-            46,
-            56,
-            74,
+            35,
+            54,
+            80,
             105
           ],
-          "opaquePixels": 549,
-          "sha256": "3f26ede654add2c8f73458ace0eb008cf60d7180d59fe841106be08e360dde49"
+          "opaquePixels": 1181,
+          "sha256": "8b549af11e43cf92ee6defe682433ed0fa76331497187e4f48f45c2e65f44359"
         },
         {
           "frame": 66,
           "bounds": [
-            47,
-            56,
-            76,
+            35,
+            52,
+            80,
             105
           ],
-          "opaquePixels": 537,
-          "sha256": "ea816320c97ce7e883e26235323b4e193c54bc52b4e0436c4f2ed583f65f0a73"
+          "opaquePixels": 1197,
+          "sha256": "81735f3407aa7a332dd83e0a99365e9ff81fa36f8ae6c3c591f9fdf10ed236a4"
         },
         {
           "frame": 67,
           "bounds": [
-            48,
-            56,
-            79,
+            35,
+            52,
+            80,
             105
           ],
-          "opaquePixels": 552,
-          "sha256": "5c994e0455a465bb507327560cc6ddcd9a326b53e775a9575485ae07d5bf9976"
+          "opaquePixels": 1186,
+          "sha256": "851c131638247293297288368f1d9c611d81d6751a6b826297774d92d4b7f001"
         },
         {
           "frame": 68,
           "bounds": [
-            49,
-            56,
-            78,
+            35,
+            52,
+            80,
             105
           ],
-          "opaquePixels": 559,
-          "sha256": "ec54ded2db741cd2e5060bd68c7e5fb50ed12667ec09f5ba16a632a922708bf9"
+          "opaquePixels": 1181,
+          "sha256": "942ebe647961a22fd63ed113e36aedc02e752067b9710588651a2c1db553ac9a"
         },
         {
           "frame": 69,
           "bounds": [
-            49,
-            54,
-            75,
-            102
+            35,
+            52,
+            80,
+            104
           ],
-          "opaquePixels": 498,
-          "sha256": "8c4fd126175e5c605160ec975358794a579edc440466b8bcd27f3db88bda6459"
+          "opaquePixels": 1035,
+          "sha256": "a92977c15b4a1281785df57895d8312052b34b446db8227cec33d46c10e74104"
         },
         {
           "frame": 70,
           "bounds": [
-            49,
-            54,
-            75,
-            102
+            35,
+            52,
+            80,
+            104
           ],
-          "opaquePixels": 506,
-          "sha256": "2e771aaae5b69aec9a1cac91cb086e3bbe27db6f8cf3c20b9ee6dcfff1a3000f"
+          "opaquePixels": 1051,
+          "sha256": "cc59ac57bcab22858c9f59a379198d439cf1547069e4a3b6b8f1d0adc94078d8"
         },
         {
           "frame": 71,
           "bounds": [
-            49,
-            54,
-            76,
-            102
+            35,
+            52,
+            80,
+            104
           ],
-          "opaquePixels": 517,
-          "sha256": "9684dff3f277e5516924331873a11f02ec449e50ed1d6fb8b514fd19f71bab02"
+          "opaquePixels": 1047,
+          "sha256": "ca41a4cb45cec874070275073ec6d9f56e1fadd34660beca605d82b1f2115bb5"
         }
       ],
-      "pilotStatus": "FULL CORRECTED SOURCE SET: 18 actions / 72 physical cells use the shared lean model. Canonical runtime assembly and final assembled review remain separate."
+      "provenance": "Original v2 pixel poses. One hood, visor, segmented armour, double-tailed scarf and 40 px katana."
     },
     "robot-butler": {
-      "src": "robot-butler/atlas.png",
+      "src": "v2/robot-butler.png",
       "width": 768,
       "height": 96,
       "frameWidth": 96,
@@ -1349,7 +1295,7 @@
             80
           ],
           "opaquePixels": 662,
-          "sha256": "86a72ae48232dcfa25d3de94a1c576129a1b0fbc1a49329668d8380685e9bcf8"
+          "sha256": "456422f212b43055cc6d08565078b55ede5dada504cb26ea003dbf71a164524e"
         },
         {
           "frame": 1,
@@ -1360,7 +1306,7 @@
             80
           ],
           "opaquePixels": 662,
-          "sha256": "aa7a737a605fd1fd3d39ff6037b8ce0e3b19a4ac480c9eb5904495bb18fc7278"
+          "sha256": "a7cf48b2f7ce255e2b91b2189b1df6d35a1bab3a06fc103e114ebce135b904be"
         },
         {
           "frame": 2,
@@ -1371,7 +1317,7 @@
             80
           ],
           "opaquePixels": 681,
-          "sha256": "7b24d5533b16060312a79411e868f51dd2d31293f982311a9f40957e3c8ad37c"
+          "sha256": "c9607ec29337da01a16b6bca6b11872d3cf8f47df71e8d09aad2ba6737be00ed"
         },
         {
           "frame": 3,
@@ -1382,7 +1328,7 @@
             80
           ],
           "opaquePixels": 730,
-          "sha256": "89c005c666a928cbccd7f3a6f9c5b533fe0c488e6ae3a70e337621daadb37610"
+          "sha256": "d4d2e9a103dd5e7f1a4973b05782a6037a5c9e40b1c83f6de92515332f6f9f5e"
         },
         {
           "frame": 4,
@@ -1393,12 +1339,13 @@
             80
           ],
           "opaquePixels": 747,
-          "sha256": "31d7619fbfeef0d0129077deb959025121fad83351381f66fde03385ea2b7ace"
+          "sha256": "e09c51f9fcbbe7547e066df19f077fd4c75b23b5bcdeb64b9dd57e599089bca3"
         }
-      ]
+      ],
+      "provenance": "V2 native palette and rim light pass from robot-butler/atlas.png."
     },
     "jetpack-drone": {
-      "src": "jetpack-drone/atlas.png",
+      "src": "v2/jetpack-drone.png",
       "width": 768,
       "height": 96,
       "frameWidth": 96,
@@ -1441,7 +1388,7 @@
             69
           ],
           "opaquePixels": 744,
-          "sha256": "9a8ea8d2d658590576e0bb984d8db0cb378b92750e463f5bb2147e71c3449a53"
+          "sha256": "fa374646e00506fd24c280a83d781899bc470f24aace80f860c6920c51d7e65d"
         },
         {
           "frame": 1,
@@ -1452,7 +1399,7 @@
             74
           ],
           "opaquePixels": 814,
-          "sha256": "89a6a87667eff62f77c99108b9644682ad4b29a10b66c1b40f8f416b0703d351"
+          "sha256": "be5d7325885ef4433ae20cac2a39b0daa0db632f0721b3940465a6d3b11bb6d4"
         },
         {
           "frame": 2,
@@ -1463,7 +1410,7 @@
             79
           ],
           "opaquePixels": 884,
-          "sha256": "e6a7ab829ee9d2f9019fbfc8ac13f90fef234f6cbbd547f7b2e3444a70ea92ee"
+          "sha256": "1fc78e46b3f6217990b82de190efee9bb9f1cb7b6d62e8049bf5dbce5ac2a192"
         },
         {
           "frame": 3,
@@ -1474,7 +1421,7 @@
             84
           ],
           "opaquePixels": 954,
-          "sha256": "1acbe4e0f8e194bf9cbe9456642786b0f25d04194f18b04ea00a18348248de8f"
+          "sha256": "eb717b8d93f425a7c34154dd38e997f8282b494a36582089523664aa4c0d83f2"
         },
         {
           "frame": 4,
@@ -1485,12 +1432,13 @@
             79
           ],
           "opaquePixels": 884,
-          "sha256": "e6a7ab829ee9d2f9019fbfc8ac13f90fef234f6cbbd547f7b2e3444a70ea92ee"
+          "sha256": "1fc78e46b3f6217990b82de190efee9bb9f1cb7b6d62e8049bf5dbce5ac2a192"
         }
-      ]
+      ],
+      "provenance": "V2 native palette and rim light pass from jetpack-drone/atlas.png."
     },
     "zombie": {
-      "src": "zombie/atlas.png",
+      "src": "v2/zombie.png",
       "frameWidth": 96,
       "frameHeight": 64,
       "columns": 8,
@@ -1519,7 +1467,7 @@
             "zombie/idle/02.png",
             "zombie/idle/03.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             32,
@@ -1850,7 +1798,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from zombie/atlas.png.",
       "width": 768,
       "height": 320,
       "frameCount": 35,
@@ -1915,7 +1863,7 @@
       }
     },
     "bear": {
-      "src": "bear/atlas.png",
+      "src": "v2/bear.png",
       "frameWidth": 160,
       "frameHeight": 96,
       "columns": 8,
@@ -1946,7 +1894,7 @@
             "bear/idle/03.png",
             "bear/idle/04.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             48,
@@ -2339,7 +2287,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from bear/atlas.png.",
       "width": 1280,
       "height": 576,
       "frameCount": 41,
@@ -2412,7 +2360,7 @@
       }
     },
     "ghost": {
-      "src": "ghost/atlas.png",
+      "src": "v2/ghost.png",
       "frameWidth": 96,
       "frameHeight": 64,
       "columns": 8,
@@ -2760,7 +2708,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from ghost/atlas.png.",
       "width": 768,
       "height": 320,
       "frameCount": 36,
@@ -2855,7 +2803,7 @@
       }
     },
     "spider": {
-      "src": "spider/atlas.png",
+      "src": "v2/spider.png",
       "frameWidth": 96,
       "frameHeight": 64,
       "columns": 8,
@@ -2884,7 +2832,7 @@
             "spider/wall-idle/02.png",
             "spider/wall-idle/03.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             32,
@@ -3251,7 +3199,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from spider/atlas.png.",
       "width": 768,
       "height": 320,
       "frameCount": 40,
@@ -3367,7 +3315,7 @@
       }
     },
     "masked-mutant-boss": {
-      "src": "masked-mutant-boss/atlas.png",
+      "src": "v2/masked-mutant-boss.png",
       "frameWidth": 192,
       "frameHeight": 128,
       "columns": 8,
@@ -3396,7 +3344,7 @@
             "masked-mutant-boss/idle/02.png",
             "masked-mutant-boss/idle/03.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             64,
@@ -3881,7 +3829,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from masked-mutant-boss/atlas.png.",
       "width": 1536,
       "height": 896,
       "frameCount": 49,

@@ -8,8 +8,8 @@ import {LevelSimulation} from '../simulation.mjs';
 import {updateEnemy} from '../enemies.mjs';
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
 const world=json('../assets/world/manifest.json'),ui=json('../assets/ui/manifest.json'),audio=json('../assets/audio/manifest.json');
-test('production environment inventory: 66 unique IDs including 13 verified native modules',()=>{
- const records=[...environmentEntries(world),...environmentEntries(ui)];assert.equal(records.length,66);assert.equal(new Set(records.map(([id])=>id)).size,66);
+test('production environment inventory: 69 unique IDs including 13 verified native modules',()=>{
+ const records=[...environmentEntries(world),...environmentEntries(ui)];assert.equal(records.length,69);assert.equal(new Set(records.map(([id])=>id)).size,69);
  const modules=json('../assets/world/terrain/polish-pilot/modules.json').assets;
  assert.equal(modules.length,13);
  for(const source of modules){

@@ -17,7 +17,7 @@ function sequence({spend=true,queued=true}={}) {
   g.update({finishPressed:true});return g;
 }
 function rig(){
-  const calls=[],rects=[],ctx={save(){},restore(){},fillRect(...args){rects.push(args);},strokeRect(...args){rects.push(args);}};
+  const calls=[],rects=[],ctx={save(){},restore(){},fillRect(){},strokeRect(...args){rects.push(args);}};
   const assets=new AssetLibrary();assets.groups.set('characters',new Map(Object.entries(hero.assets)));
   assets.draw=(c,group,id,pose,x,y,o)=>{const a=assets.get(group,id,pose),anim=a.animations[pose];calls.push({pose,...o,frame:anim.frames[Math.min(anim.frames.length-1,Math.floor(o.time*anim.fps))]});};
   return {r:new Renderer({getContext:()=>ctx},assets),calls,rects,ctx};
@@ -76,7 +76,7 @@ test('gain glow is steady independent of invulnerability blink; only gained HUD 
     assert.equal(ctx.shadowColor,spend?'#79ffb2':undefined);
     if(spend)assert.equal(calls.at(-1).alpha,1);
     rects.length=0;r.image=()=>{};r.text=()=>{};r.hud(g);
-    assert.deepEqual(rects,spend?[[78,50,18,18]]:[]);
+    assert.deepEqual(rects,spend?[[109,29,18,11]]:[]);
   }
 });
 test('only surviving drifting upper clouds are drawn at every stage camera height',()=>{

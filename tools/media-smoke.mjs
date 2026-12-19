@@ -36,7 +36,7 @@ try {
  await cdp('Runtime.enable');await cdp('Page.enable');await cdp('Network.enable');
  await cdp('Emulation.setDeviceMetricsOverride',{width:1100,height:850,deviceScaleFactor:1,mobile:false});
  await cdp('Page.navigate',{url:base+'/tests/media.html'});await waitFor('!!window.media');
- assert.equal(await evaluate('[...media.assets.groups.values()].reduce((n,g)=>n+g.size,0)'),66);
+ assert.equal(await evaluate('[...media.assets.groups.values()].reduce((n,g)=>n+g.size,0)'),69);
  for(const scene of ['title','home','map','map-complete','rooftop','arena','world2']){
   const calls=await evaluate(`media.render(${JSON.stringify(scene)},2.2)`);trace.push({scene,drawIDs:[...new Set(calls.map(c=>`${c.group}/${c.id}`))]});await screenshot(`${scene}.png`);
  }
@@ -96,6 +96,6 @@ try {
  await writeFile(join(output,'audio-lifecycle.webm'),Buffer.from(capture,'base64'),{mode:0o600});
  const proof=await evaluate('({maxMusic:audioProbe.max,played:[...new Set(audioProbe.played)],state:media.state()})');assert.equal(proof.maxMusic,1);assert.equal(proof.played.length,29);assert(!proof.state.error);trace.push({check:'native audio lifecycle + all 29 delivered PCM sources',...proof});
  await evaluate('media.stop()');assert.deepEqual(exceptions,[]);assert.deepEqual(networkMisses,[]);
- await writeFile(join(output,'evidence.json'),JSON.stringify({passed:true,trace,exceptions,networkMisses},null,2),{mode:0o600});console.log(`PASS: 66 real PNGs, scene composites, parallax, no-scroll mobile touch, 29 real PCM decodes/sources, gesture, loop/one-shot, transitions, mute/pause/visibility, no duplicate music. ${output}`);
+ await writeFile(join(output,'evidence.json'),JSON.stringify({passed:true,trace,exceptions,networkMisses},null,2),{mode:0o600});console.log(`PASS: 69 real PNGs, scene composites, parallax, no-scroll mobile touch, 29 real PCM decodes/sources, gesture, loop/one-shot, transitions, mute/pause/visibility, no duplicate music. ${output}`);
 }catch(error){await writeFile(join(output,'evidence.json'),JSON.stringify({passed:false,error:error.message,trace,exceptions,networkMisses},null,2),{mode:0o600});throw error;}
 finally{ws?.close();chrome.kill('SIGTERM');await new Promise(r=>chrome.exitCode!==null?r():chrome.once('exit',r));await new Promise(r=>server.close(r));await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});await writeFile(join(output,'cleanup.json'),JSON.stringify({pid:chrome.pid,exitCode:chrome.exitCode,serverClosed:!server.listening,removedProfile:profile}),{mode:0o600});}

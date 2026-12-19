@@ -2,7 +2,7 @@ import {VIEW, MAP_NODES, introBlocking} from './scenes.mjs';
 import {clamp} from './geometry.mjs';
 import {canFinish,COMBO,ACTION_CUE,CHARGE_CUE} from './simulation.mjs';
 import {isWeak,ENEMY_TYPES} from './enemies.mjs';
-import {BODY} from './player-controller.mjs';
+import {BODY,FEEL} from './player-controller.mjs';
 import {enemyVisual} from './enemy-animation.mjs';
 export function layerOffset(layer,camera,time,width) {
   let x=layer.x-camera.x*layer.factorX+time*layer.driftX;
@@ -13,7 +13,17 @@ export function layerOffset(layer,camera,time,width) {
 }
 export class Renderer {
   constructor(canvas,assets){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.assets=assets;this.clocks=new Map();}
-  text(message,x,y,size=12,color='#cce5e3') {const c=this.ctx;c.fillStyle=color;c.font=`${size}px monospace`;c.fillText(message,x,y);}
+  text(message,x,y,size=12,tone=0) {
+    // ASCII atlas, one row per ink. Snap lettering just like the actors.
+    const type=this.assets.get('ui','pixel-type'),scale=Math.max(1,Math.floor(size/9));
+    const line=message.toUpperCase().replaceAll('’',"'").replaceAll('—','-').replaceAll('·','.').replaceAll('…','...');
+    x=Math.round(x);y=Math.round(y)-7*scale;
+    for(const char of line){
+      const sx=(char.charCodeAt(0)-32)*6;
+      this.ctx.drawImage(type.image,sx,8*tone,5,7,x,y,5*scale,7*scale);
+      x+=6*scale;
+    }
+  }
   image(group,id,x,y,time=0,animation='idle',face=1,alpha=1,weak=false,scale) {
     this.assets.draw(this.ctx,group,id,animation,x,y,{time,face,alpha,weak,scale});
   }
@@ -115,7 +125,7 @@ export class Renderer {
   homeScenery(t) {
     this.image('world','home-interior',0,0,t);
     this.image('world','table-candle',318,298,t);
-    if(t>=2){this.panel('help-bubble',330,20,[],t);this.text('HELP!',375,85,38,'#fff1c4');}
+    if(t>=2){this.panel('help-bubble',330,20,[],t);this.text('HELP!',416,104,38,2);}
   }
   home(d) {
     const t=d.time,{hero,drone,butlerTime}=introBlocking(t,this.assets.get('characters','kagebot').anchor,this.assets.get('characters','jetpack-drone').anchor);this.homeScenery(t);
@@ -133,11 +143,12 @@ export class Renderer {
       const a=this.assets.get('ui',key);
       this.image('ui',key,x+a.anchor[0]-a.frameWidth/2,y+a.anchor[1]-a.frameHeight/2,d.time);
       if(index===d.selection)this.image('ui','selection',x-16,y-38,d.time);
-      this.ctx.fillStyle='#080f20dd';this.ctx.fillRect(x-25,y+21,58,15);
-      this.text(node==='home'?'HOME':node==='portal'?'PORTAL':node.toUpperCase(),x-23,y+32,10);
+      this.ctx.fillStyle='#080f20dd';this.ctx.fillRect(x-25,y+19,50,15);
+      this.text(node.toUpperCase(),x-node.length*3,y+30,10,index===d.selection?1:0);
     });
     if(d.completed.has('stage3'))this.image('world','portal-animation',566,65,d.time);
-    this.text('WORLD 1  ·  LEFT / RIGHT SELECT  ·  ENTER / A PLAY',25,330,11);
+    this.ctx.fillStyle='#0b0c21eb';this.ctx.fillRect(13,10,322,22);
+    this.text('WORLD 1  ·  LEFT / RIGHT SELECT  ·  ENTER / A PLAY',25,25,11);
   }
   stageScenery(g,cam) {
     const c=this.ctx;
@@ -202,7 +213,7 @@ export class Renderer {
         }
       }
       this.assets.draw(this.ctx,'characters',e.type,visual.animation,e.x,e.y,{frame:visual.frame,face:e.face,alpha:visual.alpha,weak:isWeak(e),flash:e.alive&&(e.stun>.13||e.state==='windup'&&e.timer<.12)});
-      if(canFinish(p,e,g.level))this.text('F / RB · EXECUTE',e.x-44,e.y-tuning.h-12,10,'#ffabb2');
+      if(canFinish(p,e,g.level))this.text('F / RB · EXECUTE',e.x-44,e.y-tuning.h-12,10,2);
     }
     this.player(g);
     for(const hit of g.impacts)this.sparks(hit,g.time-hit.time);
@@ -252,16 +263,29 @@ export class Renderer {
     if(charge)c.restore();
   }
   hud(g) {
-    const p=g.p;
-    this.text(g.level.title,12,20);for(let n=0;n<p.hp;n++)this.image('ui','health',20+n*20,32,0,'idle',1,1,false,.5);
+    const p=g.p,c=this.ctx;
+    this.image('ui','hud',10,10);
+    for(let n=0;n<p.hp;n++)this.image('ui','health',56+n*18,15);
     for(let n=0;n<p.ammo;n++){
-      this.image('ui','ammo',20+n*20,52,0,'idle',1,1,false,.5);
+      this.image('ui','ammo',56+n*18,30);
       if(g.chargeTime>0&&n===g.chargePip){
-        const c=this.ctx;c.save();c.globalAlpha=g.chargeTime/CHARGE_CUE;c.strokeStyle='#79ffb2';c.lineWidth=2;
-        c.strokeRect(18+n*20,50,18,18);c.restore();
+        c.save();c.globalAlpha=g.chargeTime/CHARGE_CUE;c.strokeStyle='#79ffb2';c.lineWidth=2;
+        c.strokeRect(55+n*18,29,18,11);c.restore();
       }
     }
-    this.text(`RETRIES ${g.retries}`,520,20,10);
-    if(g.bossActive&&g.boss.alive)this.text(g.boss.hp<=g.boss.maxHp/2?'MASKED SHADOW · ENRAGED':'MASKED SHADOW',12,82,12);
+    c.fillStyle=p.dashCD?'#ffbf65':'#52ebe3';
+    c.fillRect(56,43,Math.round(67*(1-(p.dashCD||0)/FEEL.dashCooldown)),3);
+    const number=g.level.id?.match(/^stage([123])$/);
+    if(number){
+      this.image('ui','stage-flag',527,10);
+      this.text('0'+number[1],614,25,10);
+      this.text(g.level.title,570-3*g.level.title.length,25);
+    }else this.text(g.level.title,155,25);
+    if(g.retries)this.text(`RETRIES ${g.retries}`,553,48,10);
+    if(g.bossActive&&g.boss.alive){
+      c.fillStyle='#0b0c21df';c.fillRect(234,11,172,20);
+      const enraged=g.boss.hp<=g.boss.maxHp/2;
+      this.text(enraged?'MASKED SHADOW / ENRAGED':'MASKED SHADOW',enraged?251:281,24,12,enraged?3:2);
+    }
   }
 }

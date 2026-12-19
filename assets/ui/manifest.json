@@ -11,36 +11,24 @@
     "health",
     "ammo",
     "selection",
-    "world2-tease"
+    "world2-tease",
+    "pixel-type",
+    "hud",
+    "stage-flag"
   ],
   "missing_required_ids": [],
   "assets": [
     {
       "id": "map-node-home",
-      "path": "ui/map-node-home.png",
-      "file": "map-node-home.png",
-      "size": [
-        64,
-        32
-      ],
-      "anchor": [
-        32,
-        32
-      ],
-      "frames": 1,
-      "fps": 0,
-      "loop": false,
-      "alpha": "binary",
-      "provenance": "Nearest-neighbor reduction of PixelLab temple facade. Not a separately generated house icon.",
-      "width": 64,
+      "path": "ui/v2/map-node-home.png",
+      "width": 32,
       "height": 32,
-      "sha256": "52630ffbf249117a0be60c14f32201f21eb8f29f0852e40659d8e96f26eb7e23",
-      "opaque_bbox": [
+      "anchor": [
         0,
-        2,
-        64,
-        30
-      ]
+        0
+      ],
+      "sha256": "ba919f58fbd29e1b8c2bcd76661f90b3a8d9ee3b01fbd5ac20ae93f8b1cbb683",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "title-frame",
@@ -97,117 +85,75 @@
     },
     {
       "id": "map-node-stage",
-      "path": "ui/map-node-stage.png",
+      "path": "ui/v2/map-node-stage.png",
       "width": 32,
       "height": 32,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        2,
-        2,
-        30,
-        30
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "sha256": "c9ff65dcc9f523a6a168a5d577da3f594eb0c1cac1d0a6311360868aa1aa8ddc"
+      "sha256": "3a42844d237f6b3cb239128eb6266f00b038d5a5a0a9def29529dbe92bea784e",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "map-node-locked",
-      "path": "ui/map-node-locked.png",
+      "path": "ui/v2/map-node-locked.png",
       "width": 32,
       "height": 32,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        2,
-        2,
-        30,
-        30
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "sha256": "4c38a51002b01ac31675c74ee5353ba011d0c3e720da616c04a4754e131cc99b"
+      "sha256": "fb87501fb87da71819942b98c6a20b9e94d8b4f9dd10e7ae5241c92a05d519a1",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "map-node-complete",
-      "path": "ui/map-node-complete.png",
+      "path": "ui/v2/map-node-complete.png",
       "width": 32,
       "height": 32,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        3,
-        3,
-        29,
-        29
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "sha256": "1deeb846d04bb5c210ceedbe49178ac534e8cfd60f569011ec3defa49b1c8b7a"
+      "sha256": "380bd3d6a8b4e7a2cc61aa94de6199c62181c7e93def4ab6435cac55c11701b1",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "health",
-      "path": "ui/health.png",
-      "width": 32,
-      "height": 32,
+      "path": "ui/v2/health.png",
+      "width": 16,
+      "height": 14,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        3,
-        3,
-        29,
-        29
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "sha256": "ec3785809976db5ab3bfc18379157c1e592ef369e59a8a037006a8ed864cd7c4"
+      "sha256": "f1a91729fbd1e600d5717130a646ee931b6c580f99bfa5e4a687b80ec7cb6f06",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "ammo",
-      "path": "ui/ammo.png",
-      "width": 32,
-      "height": 32,
+      "path": "ui/v2/ammo.png",
+      "width": 16,
+      "height": 9,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        10,
-        2,
-        22,
-        30
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "sha256": "68437d4d9ebef8151eaad694c2a31201fe2529826a9a140610cb9529045dc5a6"
+      "sha256": "c41e8a4d28ec816ae27df582392b58118df0362cb37f39cdbb0423cdfdc44c3d",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "selection",
-      "path": "ui/selection.png",
+      "path": "ui/v2/selection.png",
       "width": 32,
       "height": 32,
       "anchor": [
         0,
         0
       ],
-      "alpha": "binary",
-      "opaque_bbox": [
-        7,
-        6,
-        25,
-        26
-      ],
-      "provenance": "PixelLab generated; non-generative cleanup only",
-      "sha256": "ea2e45b86678d131f14f8557b930b5f5d7094003c1a6442512a32b6537f4c360"
+      "sha256": "722415b383d2ddbf2a0c5b45fa114631bc70b1169fc10eb1887c09ddef672b4b",
+      "provenance": "Original v2 pixel art"
     },
     {
       "id": "world2-tease",
@@ -253,6 +199,42 @@
         29
       ],
       "sha256": "e4831610de9ecc270fa1b96d2bb03206124cebc867e7a4ca19abf79aa3cfa863"
+    },
+    {
+      "id": "pixel-type",
+      "path": "ui/v2/pixel-type.png",
+      "width": 576,
+      "height": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "1622bc47835b9942628e2c6e80f0f27c456f42137310e00e98f3f8643ba1a165",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "hud",
+      "path": "ui/v2/hud.png",
+      "width": 131,
+      "height": 44,
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "1dbf3964fa245d8ae9c5973f6f5635d1c123046a8693a6a4a663f91990e0fbd9",
+      "provenance": "Original v2 pixel art"
+    },
+    {
+      "id": "stage-flag",
+      "path": "ui/v2/stage-flag.png",
+      "width": 103,
+      "height": 23,
+      "anchor": [
+        0,
+        0
+      ],
+      "sha256": "d19593f52972ae02474ee3007f4fb796faf9cb32060a7b6917a811072da126c0",
+      "provenance": "Original v2 pixel art"
     }
   ]
 }

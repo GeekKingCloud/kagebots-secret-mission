@@ -2,7 +2,7 @@
   "version": 1,
   "assets": {
     "zombie": {
-      "src": "zombie/atlas.png",
+      "src": "v2/zombie.png",
       "frameWidth": 96,
       "frameHeight": 64,
       "columns": 8,
@@ -31,7 +31,7 @@
             "zombie/idle/02.png",
             "zombie/idle/03.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             32,
@@ -362,7 +362,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from zombie/atlas.png.",
       "width": 768,
       "height": 320,
       "frameCount": 35,
@@ -427,7 +427,7 @@
       }
     },
     "bear": {
-      "src": "bear/atlas.png",
+      "src": "v2/bear.png",
       "frameWidth": 160,
       "frameHeight": 96,
       "columns": 8,
@@ -458,7 +458,7 @@
             "bear/idle/03.png",
             "bear/idle/04.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             48,
@@ -851,7 +851,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from bear/atlas.png.",
       "width": 1280,
       "height": 576,
       "frameCount": 41,
@@ -924,7 +924,7 @@
       }
     },
     "ghost": {
-      "src": "ghost/atlas.png",
+      "src": "v2/ghost.png",
       "frameWidth": 96,
       "frameHeight": 64,
       "columns": 8,
@@ -1272,7 +1272,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from ghost/atlas.png.",
       "width": 768,
       "height": 320,
       "frameCount": 36,
@@ -1367,7 +1367,7 @@
       }
     },
     "spider": {
-      "src": "spider/atlas.png",
+      "src": "v2/spider.png",
       "frameWidth": 96,
       "frameHeight": 64,
       "columns": 8,
@@ -1396,7 +1396,7 @@
             "spider/wall-idle/02.png",
             "spider/wall-idle/03.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             32,
@@ -1763,7 +1763,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from spider/atlas.png.",
       "width": 768,
       "height": 320,
       "frameCount": 40,
@@ -1879,7 +1879,7 @@
       }
     },
     "masked-mutant-boss": {
-      "src": "masked-mutant-boss/atlas.png",
+      "src": "v2/masked-mutant-boss.png",
       "frameWidth": 192,
       "frameHeight": 128,
       "columns": 8,
@@ -1908,7 +1908,7 @@
             "masked-mutant-boss/idle/02.png",
             "masked-mutant-boss/idle/03.png"
           ],
-          "fps": 5,
+          "fps": 6,
           "loop": true,
           "anchor": [
             64,
@@ -2393,7 +2393,7 @@
           }
         }
       },
-      "provenance": "Original PixelLab source and generated animation, pixel cleanup; no franchise assets.",
+      "provenance": "V2 native palette and rim light pass from masked-mutant-boss/atlas.png.",
       "width": 1536,
       "height": 896,
       "frameCount": 49,
@@ -2898,6 +2898,5 @@
       "provenance": "Original v2 native pixel clusters. Five columns, right facing."
     }
   },
-  "provenance": "Original enemy identities and temporal frames generated with PixelLab; integer-pixel anchor cleanup and lossless atlas assembly. No source sprite scaling.",
-  "integrationStatus": "ALL29 asset actions integrity/timed/visual accepted by enemy owner; parent runtime integration and independent campaign/release acceptance remain pending."
+  "provenance": "Original lancer and bell. V2 palette, outline and lighting pass over the five original World 1 atlases."
 }
