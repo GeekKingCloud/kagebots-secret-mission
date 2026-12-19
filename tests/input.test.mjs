@@ -15,3 +15,8 @@ acc=runSteps(acc+1/240,pending,edges=>assert(edges.has('jump')));
 assert(!pending.has('jump'));
 pending.add('laser');pending.clear();assert.equal(pending.size,0,'pause/blur discards pending actions');
 console.log('high-refresh keyboard and simulated pad queue: PASS');
+buttons[13].pressed=true;
+assert(poll().held.has('slide'));
+buttons[13].pressed=false;
+assert(pad.poll([{mapping:'standard',buttons,axes:[.7,.8]}]).held.has('slide'));
+assert(!pad.poll([{mapping:'standard',buttons,axes:[.7,.3]}]).held.has('slide'));

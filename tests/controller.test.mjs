@@ -49,3 +49,19 @@ test('fixed hurt body is pose independent and ceiling stops rise',()=>{
   const level={...floor,surfaces:[...floor.surfaces,{x:0,y:210,w:300,h:10,kind:'solid'}]};
   tick(p,{jumpPressed:true,jump:true},1,level);tick(p,{jump:true},30,level);assert(p.y>=262);
 });
+test('brake promptly from full speed and retain control after a grounded dash',()=>{
+  const p=player();tick(p);tick(p,{right:true},7);
+  assert.equal(p.vx,FEEL.run);
+  tick(p,{},6);assert.equal(p.vx,0);
+  tick(p,{dashPressed:true});tick(p,{},23);
+  const end=p.x;
+  tick(p,{left:true},8);
+  assert(p.vx<0 && p.x-end<8,'no long skid past a rear target');
+});
+test('down slides, releasing brakes, and a wall kick still preserves the flip',()=>{
+  const p=player(),room={surfaces:[],walls:[{x:109,y:0,w:20,h:600,climbable:true}]};
+  tick(p,{slide:true},24,room);assert.equal(p.y,315);
+  tick(p,{},12,room);assert.equal(p.y,315);
+  tick(p,{slide:true,jump:true,jumpPressed:true},1,room);
+  assert(p.vx<0&&p.vy<0&&p.kick);assert.equal(p.airJumps,1);
+});

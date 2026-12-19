@@ -27,7 +27,7 @@ button.primary{background:#10202c url(assets/ui/menu-button-frame.png) center/10
 @media(pointer:coarse),(max-width:720px){
   main #touch{gap:8px;align-items:end}
   #touch .touch-group{max-width:none}
-  #touch .touch-group:first-child{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));flex:0 0 140px}
+  #touch .touch-group:first-child{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));flex:0 0 108px}
   #touch .touch-group:last-child{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));flex:1}
   #touch .touch-group button{min-width:44px;min-height:48px;margin:0}
 }

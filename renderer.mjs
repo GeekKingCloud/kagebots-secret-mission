@@ -170,8 +170,26 @@ export class Renderer {
       if(canFinish(p,e,g.level))this.text('F / RB · EXECUTE',e.x-44,e.y-tuning.h-12,10,'#ffabb2');
     }
     this.player(g);
+    for(const hit of g.impacts)this.sparks(hit,g.time-hit.time);
     c.restore();
     this.hud(g);
+  }
+  sparks(hit,age) {
+    const c=this.ctx,x=Math.round(hit.x),y=Math.round(hit.y);
+    c.save();
+    c.globalAlpha=1-age/.22;
+    for(let n=0;n<(hit.heavy?13:8);n++){
+      const angle=n*2.4,dist=3+age*(85+n*12);
+      const dx=Math.cos(angle)+hit.face*.5,dy=Math.sin(angle);
+      c.fillStyle=n%2?'#fff2bd':'#ff9457';
+      for(let i=0;i<4;i++)c.fillRect(x+Math.round(dx*(dist-i)),y+Math.round(dy*(dist-i)+age*age*300),2,2);
+    }
+    if(age<.06){
+      c.fillStyle='#fff9db';
+      c.fillRect(x-11,y-1,23,3);c.fillRect(x-1,y-15,3,31);
+      c.fillRect(x-3,y-4,7,9);
+    }
+    c.restore();
   }
   player(g) {
     const p=g.p,c=this.ctx;

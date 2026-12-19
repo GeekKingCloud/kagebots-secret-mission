@@ -74,3 +74,14 @@ test('zombie notices, approaches, commits windup and recovery facing before dela
   for(let n=0;n<Math.ceil((ENEMY_TYPES.zombie.recover+.5)*120);n++)g.update({});
   assert.equal(e.face,1,'turn eventually follows player after recovery + .45s turn window');
 });
+test('slash freezes the impact and pushes the target within its patrol',()=>{
+  const g=new LevelSimulation(combatFixture(base)),e=g.enemies[0];
+  g.update({right:true,attackPressed:true});
+  for(let n=0;n<10&&!g.hitstop;n++)g.update({});
+  assert(g.hitstop>0);assert.equal(g.impacts.length,1);
+  const x=e.x;
+  g.update({});assert.equal(e.x,x);
+  for(let n=0;n<40;n++)g.update({});
+  assert(e.x>x&&e.x<=e.patrol.max);
+  assert.equal(g.impacts.length,0);
+});

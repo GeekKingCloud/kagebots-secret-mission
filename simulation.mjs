@@ -31,7 +31,7 @@ export class LevelSimulation {
     this.enemies=this.level.enemies.map(spec=>createEnemy(spec,this.level));
     this.boss=this.level.boss?createEnemy(this.level.boss):null;
     if(this.boss)this.enemies.push(this.boss);
-    this.projectiles=[];this.checkpoint=this.level.spawn;this.checkpointId=null;
+    this.impacts=[];this.projectiles=[];this.checkpoint=this.level.spawn;this.checkpointId=null;
     this.won=false;this.time=0;this.events=[];this.hitstop=0;this.pending=new Set();
     this.combo=0;this.comboWindow=0;this.attackTime=0;this.swing=0;this.attackQueue=0;
     this.laserCD=0;this.actionPose=null;this.actionTime=0;this.bossActive=false;
@@ -53,8 +53,12 @@ export class LevelSimulation {
     }
     return true;
   }
-  hitEnemy(e,damage) {
+  hitEnemy(e,damage,slash=false) {
     e.hp=Math.max(0,e.hp-damage);e.weak=isWeak(e);
+    const face=Math.sign(e.x-this.p.x)||this.p.face;
+    const {w,h}=ENEMY_TYPES[e.type];
+    this.impacts.push({x:e.x-face*w*.35,y:e.y-h*.55,face,time:this.time,heavy:damage>1});
+    if(slash && e.hp && ['bear','zombie','lancer'].includes(e.type))e.recoil=face*(damage>1?140:70);
     // Hurt interrupts the strike, leaving a real committed-facing rear window.
     // One boss stagger per committed pattern: damage always lands, but repeated
     // buffered hits cannot erase every telegraph and active attack indefinitely.
@@ -99,7 +103,7 @@ export class LevelSimulation {
       const a=COMBO[this.combo-1];
       if(this.attackTime>=a.windup&&this.attackTime<=a.windup+a.active) {
         for(const e of this.enemies)if(e.alive&&e.active&&e.hitSwing!==this.swing&&overlap(slashBox(p,this.combo),enemyBox(e))) {
-          e.hitSwing=this.swing;this.hitEnemy(e,a.damage);
+          e.hitSwing=this.swing;this.hitEnemy(e,a.damage,true);
         }
       }
       if(this.attackTime>=a.windup+a.active+a.recovery){this.attackTime=0;if(this.attackQueue)this.startAttack();}
@@ -114,6 +118,7 @@ export class LevelSimulation {
     if(this.hitstop>0){this.hitstop=Math.max(0,this.hitstop-dt);return;}
     const i={...input};for(const action of this.pending)i[`${action}Pressed`]=true;this.pending.clear();
     this.time+=dt;
+    this.impacts=this.impacts.filter(hit=>this.time-hit.time<.22);
     const p=this.p;p.update(i,this.level,dt);this.events.push(...p.events);
     this.combat(i,dt);
     // Authored one-shot cues own the short visual window, not the combat clock.

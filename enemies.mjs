@@ -61,7 +61,15 @@ export function updateEnemy(e,g,dt) {
   if(!e.active)return;
   e.weak=isWeak(e);
   e.phase=(e.phase||0)+dt*2;e.timer=Math.max(0,e.timer-dt);e.stun=Math.max(0,e.stun-dt);
-  if(e.stun){e.pose='hurt';return;}
+  if(e.stun){
+    if(e.recoil){
+      const x=clamp(e.x+e.recoil*dt,e.patrol.min,e.patrol.max);
+      moveBody(e,ENEMY_TYPES[e.type],g.level,x-e.x,0);
+      e.recoil*=Math.exp(-12*dt);
+    }
+    e.pose='hurt';return;
+  }
+  e.recoil=0;
   const p=g.p,t=ENEMY_TYPES[e.type],distance=Math.hypot(p.x-e.x,p.y-e.y);
   const boss=e.type==='masked-mutant-boss';
   if(e.state==='patrol'||e.state==='approach') {

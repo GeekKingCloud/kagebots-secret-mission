@@ -13,7 +13,7 @@ export function runSteps(acc, pending, update, quantum=1/120){
  return acc;
 }
 
-const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'climb',KeyW:'climb',Space:'jump',KeyJ:'attack',KeyK:'dash',KeyL:'laser',KeyF:'finish',Escape:'pause',KeyP:'pause',Enter:'confirm'};
+const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'climb',KeyW:'climb',ArrowDown:'slide',KeyS:'slide',Space:'jump',KeyJ:'attack',KeyK:'dash',KeyL:'laser',KeyF:'finish',Escape:'pause',KeyP:'pause',Enter:'confirm'};
 export class BrowserInput {
  constructor(target=window,root=document){
   this.sources=new Map();this.pending=new Set();this.pad=new Pad();this.lastPad=new Set();this.target=target;
@@ -31,7 +31,7 @@ export class BrowserInput {
   for(const key of ['left','right','climb'])if(state.held.has(key)&&!this.lastPad.has(key))this.pending.add(key);
   this.lastPad=state.held;return new Set([...this.sources.values(),...state.held]);}
  clear(){this.sources.clear();this.pending.clear();this.lastPad.clear();this.pad.clear();}
- snapshot(held,edges){const i={};for(const key of ['left','right','climb','jump'])i[key]=held.has(key);
+ snapshot(held,edges){const i={};for(const key of ['left','right','climb','slide','jump'])i[key]=held.has(key);
   for(const key of ['jump','attack','dash','laser','finish','pause','confirm','left','right'])i[`${key}Pressed`]=edges.has(key);return i;}
  destroy(){this.clear();this.target.removeEventListener('keydown',this.down);this.target.removeEventListener('keyup',this.up);this.target.removeEventListener('blur',this.blur);}
 }

@@ -5,8 +5,8 @@ export const MAP_NODES = Object.freeze(['home','stage1','stage2','stage3','porta
 export class Camera {
   constructor(){this.x=0;this.y=0;this.initialized=false;}
   follow(p,bounds,dt,snap=false) {
-    const x=clamp(p.x-VIEW.w*.5+p.face*70+p.vx*.10,bounds.x,bounds.x+bounds.w-VIEW.w);
-    const y=clamp(p.y-VIEW.h*.62+clamp(p.vy*.12,-40,40),bounds.y,bounds.y+bounds.h-VIEW.h);
+    const x=clamp(p.x-VIEW.w*.5+(p.wall || p.kick ? 0 : p.face*54+clamp(p.vx*.12,-30,30)),bounds.x,bounds.x+bounds.w-VIEW.w);
+    const y=clamp(p.y-VIEW.h*.68+clamp(p.vy*.07,-28,36),bounds.y,bounds.y+bounds.h-VIEW.h);
     const blend=snap||!this.initialized?1:1-Math.exp(-8*dt);
     this.x+=(x-this.x)*blend;this.y+=(y-this.y)*blend;this.initialized=true;
   }

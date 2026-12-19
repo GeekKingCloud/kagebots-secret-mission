@@ -2,11 +2,11 @@ import {approach, bodyBox, moveBody, wallContact} from './geometry.mjs';
 
 export const BODY = Object.freeze({w:18, h:42});
 export const FEEL = Object.freeze({
-  run:240, groundAccel:2600, brake:3300, airAccel:1800,
+  run:240, groundAccel:4200, brake:4800, airAccel:2600,
   jump:430, doubleJump:390, jumpCut:175, riseGravity:1350, fallGravity:1900,
-  apexGravity:900, apexBand:45, terminal:720, coyote:.10, buffer:.12,
-  wallClimb:110, wallSlide:75, wallKick:280, wallJump:410, kickLock:.14, wallCoyote:.10,
-  dashSpeed:760, dashTime:.20, dashCooldown:.65, dashIframes:.20,
+  apexGravity:900, apexBand:45, terminal:720, coyote:.10, buffer:.14,
+  wallClimb:140, wallSlide:75, wallKick:280, wallJump:410, kickLock:.14, wallCoyote:.10,
+  dashSpeed:760, dashTime:.20, dashCooldown:.50, dashIframes:.20,
 });
 export class PlayerController {
   constructor(spawn) {
@@ -54,7 +54,7 @@ export class PlayerController {
     if (!this.dash) {
       // Neutral contact grips; climb still moves, steering away and hurt still release.
       if (this.wall && !this.hurt && (i.climb || direction !== -this.wall)) {
-        this.vy = i.climb ? -FEEL.wallClimb : 0;
+        this.vy = i.climb ? -FEEL.wallClimb : i.slide ? FEEL.wallSlide : 0;
       } else {
         const gravity = this.vy < 0 ? FEEL.riseGravity : FEEL.fallGravity;
         const apex = i.jump && Math.abs(this.vy) < FEEL.apexBand;
@@ -62,13 +62,18 @@ export class PlayerController {
         if (this.wall) this.vy = Math.min(this.vy, FEEL.wallSlide);
       }
     }
-    const dashDt = this.dash ? Math.min(this.dash, dt) : dt;
+    const burst = this.dash > 0;
+    const dashDt = burst ? Math.min(this.dash, dt) : dt;
     const collision = moveBody(this, BODY, level, this.vx*dashDt, this.vy*dt);
     this.on = collision.hitY === 1;
     if (collision.hitY) this.vy = 0;
-    if (collision.hitX) { this.vx = 0; this.dash = 0; }
+    if (collision.hitX) { this.vx = 0; this.dash = 0; this.dashInv = 0; }
     else this.dash = Math.max(0, this.dash-dt);
-    if (this.dash < 1e-9) this.dash = 0;
+    if (this.dash < 1e-9) {
+      // End the burst at running speed so the next direction can brake or turn.
+      if (burst && !collision.hitX) this.vx = this.face*FEEL.run;
+      this.dash = 0;
+    }
     this.wall = this.on || this.kick ? 0 : wallContact(this, BODY, level);
     // Remember only real, usable airborne contact. Grace never grips or recharges
     // itself, and a deliberate kick cannot seed another jump during separation.
@@ -76,6 +81,11 @@ export class PlayerController {
       this.wallCoyote = 0; this.wallSide = 0;
     } else if (this.wall) {
       this.wallCoyote = FEEL.wallCoyote; this.wallSide = this.wall;
+    }
+    if (this.wall && this.vx*this.wall > 0 && !this.hurt) {
+      // Finish the last fraction of a pixel inside wallContact's approach margin.
+      moveBody(this, BODY, level, this.wall*1.1, 0);
+      this.vx = 0;
     }
     if (this.wall && !wasWall) this.events.push('wall-contact');
     if (this.on) {
@@ -99,6 +109,7 @@ export class PlayerController {
     }
     this.buffer = 0; this.coyote = 0; this.on = false; this.wall = 0;
     this.wallCoyote = 0; this.wallSide = 0;
+    if (this.dash && !wall) this.vx = this.face*FEEL.run;
     this.dash = 0; this.dashInv = 0;
     this.events.push(double ? 'doublejump' : 'jump');
   }
