@@ -166,36 +166,36 @@
             104.99999999999999
           ],
           "physicalBladeColumns": 40,
-          "reachDepiction": "Constant 40-column physical blade plus visibly separate baked generated cyan air-cut swipe during active poses only",
+          "reachDepiction": "40px katana and hilt with a separate cyan air cut in the active poses.",
           "swipeBakedIntoFrames": true,
           "gripCenters": [
             [
-              79.38,
-              69.11
+              67,
+              70
             ],
             [
-              84.06,
-              74.75
+              80,
+              82
             ],
             [
-              85.13,
-              78.52
+              80,
+              82
             ],
             [
-              85.4,
-              80.32
+              80,
+              82
             ],
             [
-              85.24,
-              83.15
+              80,
+              82
             ],
             [
-              85.44,
-              83.31
+              80,
+              82
             ],
             [
-              85.15,
-              80.45
+              80,
+              82
             ]
           ]
         },
@@ -261,36 +261,36 @@
             110
           ],
           "physicalBladeColumns": 40,
-          "reachDepiction": "Constant 40-column physical blade plus visibly separate baked generated cyan air-cut swipe during active poses only",
+          "reachDepiction": "40px katana and hilt with a separate cyan air cut in the active poses.",
           "swipeBakedIntoFrames": true,
           "gripCenters": [
             [
-              82.27,
-              85.08
+              67,
+              70
             ],
             [
-              84.62,
-              81.5
+              80,
+              82
             ],
             [
-              85.28,
-              78.14
+              80,
+              82
             ],
             [
-              85.05,
-              75.35
+              80,
+              82
             ],
             [
-              83.99,
-              72.61
+              80,
+              82
             ],
             [
-              82.21,
-              70.27
+              80,
+              82
             ],
             [
-              81.69,
-              69.96
+              80,
+              82
             ]
           ]
         },
@@ -356,36 +356,36 @@
             180
           ],
           "physicalBladeColumns": 40,
-          "reachDepiction": "Constant 40-column physical blade plus visibly separate baked generated cyan air-cut swipe during active poses only",
+          "reachDepiction": "40px katana and hilt with a separate cyan air cut in the active poses.",
           "swipeBakedIntoFrames": true,
           "gripCenters": [
             [
-              78.22,
-              68.64
+              67,
+              70
             ],
             [
-              85.54,
-              72.44
+              80,
+              82
             ],
             [
-              88.46,
-              77.4
+              80,
+              82
             ],
             [
-              89.13,
-              80.91
+              80,
+              82
             ],
             [
-              88.94,
-              83.59
+              80,
+              82
             ],
             [
-              88.41,
-              85.77
+              80,
+              82
             ],
             [
-              87.81,
-              83.76
+              80,
+              82
             ]
           ]
         },
@@ -783,8 +783,8 @@
             140,
             105
           ],
-          "opaquePixels": 2463,
-          "sha256": "0bf1344d3133dc967c9744cd36229a1f66e13a450fbd6662098c478293071d14"
+          "opaquePixels": 2168,
+          "sha256": "236ceca4478fee30971e749d349351c3b8aad8accd96303f5348470e336fef26"
         },
         {
           "frame": 30,
@@ -794,8 +794,8 @@
             140,
             105
           ],
-          "opaquePixels": 2477,
-          "sha256": "486958ddf7f775460a6c8e53f079b574af51f0586d042d1d076a917f4abc6ec4"
+          "opaquePixels": 2153,
+          "sha256": "713514cfb1852dc53ff47fd87c56d7333743ff560ff78e6acd241b72c170883a"
         },
         {
           "frame": 31,
@@ -805,8 +805,8 @@
             140,
             105
           ],
-          "opaquePixels": 2488,
-          "sha256": "c8ab693cfbe7e1d4afb63f05834ce5a878addf28d489c4d8dce3a139ebc87c28"
+          "opaquePixels": 2088,
+          "sha256": "7a2bb1b810612eb2ecade5c9fdeef647fca30b6fb87726b2d4a13e068b99e03a"
         },
         {
           "frame": 32,
@@ -816,8 +816,8 @@
             140,
             105
           ],
-          "opaquePixels": 2498,
-          "sha256": "26ff7809cae11f77329857327c82eb852d2207a77079ce22412e5f7382cd7206"
+          "opaquePixels": 2188,
+          "sha256": "b48e2974ef61d11aa2f49ebf2d321e8cbaf9b5caf1b3430f691fe0ca2f3945fc"
         },
         {
           "frame": 33,
@@ -827,8 +827,8 @@
             140,
             105
           ],
-          "opaquePixels": 2463,
-          "sha256": "cd9ffc17e1b10111722370c7fc8f39c972df569f0b854b9889f6760693abfa3c"
+          "opaquePixels": 2172,
+          "sha256": "1bec58d1ffebb3c2ae7ed81044b95b9181894801b56da63142b4ac813c7baae5"
         },
         {
           "frame": 34,
@@ -860,8 +860,8 @@
             148,
             105
           ],
-          "opaquePixels": 2643,
-          "sha256": "743f9dc86ff5d9fd49373bedc0b1781289a767b4a9c90b1c987b97d8f5907c17"
+          "opaquePixels": 2227,
+          "sha256": "9ea59445154def2e28165b251b0785e47a89f7c0427f156f24b306a58135549f"
         },
         {
           "frame": 37,
@@ -871,8 +871,8 @@
             148,
             105
           ],
-          "opaquePixels": 2674,
-          "sha256": "864d334e274ec95c0f7a4648e44c58cb6e789304b89af425aa034cccda84cb32"
+          "opaquePixels": 2233,
+          "sha256": "56e187899b9261138329f901f64db5538a64c6c67467b45d91527d03fe2cfb0d"
         },
         {
           "frame": 38,
@@ -882,8 +882,8 @@
             148,
             105
           ],
-          "opaquePixels": 2613,
-          "sha256": "7e546306be78389aaae980385e9cbc3582d4629b8a9215555a01b59b68374bd2"
+          "opaquePixels": 2146,
+          "sha256": "ed5a3dfc0781b10812b48336d4a5c6e264b677c08a555a604a1f1a80f7fccab1"
         },
         {
           "frame": 39,
@@ -893,8 +893,8 @@
             148,
             105
           ],
-          "opaquePixels": 2645,
-          "sha256": "4e051803c292d43e1a60476d04ad7aa55a17240a02c6de1143671df727b1a5fa"
+          "opaquePixels": 2221,
+          "sha256": "f241e66365254c02687d2a16f35cb7327dcb530ea11b42b8cf4fe96ef7e456a0"
         },
         {
           "frame": 40,
@@ -904,8 +904,8 @@
             148,
             105
           ],
-          "opaquePixels": 2619,
-          "sha256": "d3b318c3fe1012b92bc369f1eb8761aff2003872b52459e2b51a07d33f252eab"
+          "opaquePixels": 2201,
+          "sha256": "b9041086ca3824fa721385fe3330e313fed4a1586c298e790f7114c158e2989d"
         },
         {
           "frame": 41,
@@ -937,8 +937,8 @@
             160,
             105
           ],
-          "opaquePixels": 2874,
-          "sha256": "37c4e58b25e0fddd940297d919d23979fa44fa74c359d045c0d95e4e11256e19"
+          "opaquePixels": 2368,
+          "sha256": "5af4565a9b39e672d19ac6e8ec4c5527ac7217dc8eff94c1a2eca0616fab0617"
         },
         {
           "frame": 44,
@@ -948,8 +948,8 @@
             160,
             105
           ],
-          "opaquePixels": 2943,
-          "sha256": "e6b7bd92bf36eec1b0be582e913b49b96438dcd10658bdb3f23ee2acf749fb9e"
+          "opaquePixels": 2414,
+          "sha256": "5142bea2968ecb314a7c2b6acc4e71bc5e35a382664b66f61460ed5fa2d467ba"
         },
         {
           "frame": 45,
@@ -959,8 +959,8 @@
             160,
             105
           ],
-          "opaquePixels": 2903,
-          "sha256": "6362de750a140b4e2a31c45f13c12399e1ccd15b500cf209354086a1c2937257"
+          "opaquePixels": 2347,
+          "sha256": "f07bb627cf67803be81d432bd4310e44c61e97a11b5e06d18d4fa9e8f9ad166f"
         },
         {
           "frame": 46,
@@ -970,8 +970,8 @@
             160,
             105
           ],
-          "opaquePixels": 2912,
-          "sha256": "d1a9429bfa9159de499ef696d5fa3678c080e6f2af1c4cb64b3edbfbcb0f3e7d"
+          "opaquePixels": 2388,
+          "sha256": "906a5010883a10d733d819e11406a8c2da955cdb61571e6bc42b0e244439e5d1"
         },
         {
           "frame": 47,
@@ -981,8 +981,8 @@
             160,
             105
           ],
-          "opaquePixels": 2913,
-          "sha256": "8ec99dbcdcfb75aa50b38201cf4ec53a30857dd789ebffda1c475d4f51edea50"
+          "opaquePixels": 2421,
+          "sha256": "332b5e69b0f0f080c5e7ef9347f641498addf03fecb627d066a9c5d7cc668220"
         },
         {
           "frame": 48,
@@ -1080,8 +1080,8 @@
             160,
             105
           ],
-          "opaquePixels": 2946,
-          "sha256": "3ba646ea295f357bc3e3863d7189f04f991cd8ff853214238985202290c5a9d0"
+          "opaquePixels": 2304,
+          "sha256": "30fadee58ede0c12f48a7db597f7a671b3124d225c0173500324f8556883c65a"
         },
         {
           "frame": 57,
@@ -1091,8 +1091,8 @@
             160,
             105
           ],
-          "opaquePixels": 2965,
-          "sha256": "c8c33cb2ecbe69c7ef45aa8e19915bc6e52947df429a70cec4167c501e2f02f3"
+          "opaquePixels": 2323,
+          "sha256": "e5c15222ead7b57bcb70d98a16a9066d5ef0173f336b5a10d411b900c464843f"
         },
         {
           "frame": 58,
@@ -1102,8 +1102,8 @@
             160,
             105
           ],
-          "opaquePixels": 2965,
-          "sha256": "fb9c931791810f3def2fb426dddf61ac263647f772739ade6224533b4527a1ff"
+          "opaquePixels": 2323,
+          "sha256": "d0b38b083932784629fd74311fe0874822e4ac71788460fd901fc9dd115e41c9"
         },
         {
           "frame": 59,
@@ -1113,8 +1113,8 @@
             160,
             105
           ],
-          "opaquePixels": 2943,
-          "sha256": "bd7409f79e4d3292d0e02f590d16ed719bcc47f042dba8e1fbe1f98bbe7dca08"
+          "opaquePixels": 2301,
+          "sha256": "9649158e6cf8a4f6c02e29742aea36343ccddc65f9b99ae0c3250211fcdd606d"
         },
         {
           "frame": 60,
@@ -1131,56 +1131,56 @@
           "frame": 61,
           "bounds": [
             35,
-            62,
+            61,
             80,
-            106
+            105
           ],
-          "opaquePixels": 1036,
-          "sha256": "dfaa47b8e7b5d68c4c13df613d4c93d4f4ca43e06ace37e16db52115476da68c"
+          "opaquePixels": 1042,
+          "sha256": "9638ef4393979461127e15d2d039b984417aff346819ac5533d48b430bd15727"
         },
         {
           "frame": 62,
           "bounds": [
             35,
-            60,
+            59,
             80,
             105
           ],
-          "opaquePixels": 1064,
-          "sha256": "14fa9fb76280c312d0602f917b26d14ef0da745ed1e16f4062c782c61498d852"
+          "opaquePixels": 1081,
+          "sha256": "ffe3d76ca70d4b81289726333dbe191abee97bc70ef4c54fb391cec5b76b615c"
         },
         {
           "frame": 63,
           "bounds": [
             35,
-            58,
+            57,
             80,
             105
           ],
-          "opaquePixels": 1107,
-          "sha256": "b4440f47d3532471848cd4a88ae9051dac589f9f482eb6230b787891b00cbfc3"
+          "opaquePixels": 1125,
+          "sha256": "2b037986f0ef0250290a6c94093cf8a326eb34f5894a2cadb62e0e84818d7f83"
         },
         {
           "frame": 64,
           "bounds": [
             35,
-            56,
+            55,
             80,
             105
           ],
-          "opaquePixels": 1149,
-          "sha256": "da8fc1eb897a70cc597563139c7437eab544e4c27d3c96b49fe775a5632a93de"
+          "opaquePixels": 1165,
+          "sha256": "1f3b1740a96b33576290336cc71c0de9029d5fcddf5b3e682b03d4413bfe08bb"
         },
         {
           "frame": 65,
           "bounds": [
             35,
-            54,
+            53,
             80,
             105
           ],
-          "opaquePixels": 1181,
-          "sha256": "8b549af11e43cf92ee6defe682433ed0fa76331497187e4f48f45c2e65f44359"
+          "opaquePixels": 1195,
+          "sha256": "88a6ee549f6025a0ce5185fef35b084b6539134c19e5effc1c616361454ef259"
         },
         {
           "frame": 66,

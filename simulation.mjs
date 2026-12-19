@@ -1,7 +1,7 @@
 import {PlayerController} from './player-controller.mjs';
-import {overlap, rect, solids} from './geometry.mjs';
+import {overlap, rect, solids, stepProjectile} from './geometry.mjs';
 import {validateLevel} from './level-schema.mjs';
-import {createEnemy, updateEnemy, enemyBox, isWeak, ENEMY_TYPES} from './enemies.mjs';
+import {attackTrack, createEnemy, updateEnemy, enemyBox, isWeak, ENEMY_TYPES} from './enemies.mjs';
 
 export const STEP = 1/120, AMMO = 4;
 export const ACTION_CUE = Object.freeze({laser:.16,finisher:.25});
@@ -64,7 +64,7 @@ export class LevelSimulation {
     // buffered hits cannot erase every telegraph and active attack indefinitely.
     if(e.type!=='masked-mutant-boss'||!e.interrupted){
       e.stun=.17;e.state='recover';e.timer=.55;e.stateDuration=.55;e.recoveryVisualStart=.17;e.turnWait=.45;
-      e.attackTrack??=ENEMY_TYPES[e.type].track??(e.type==='masked-mutant-boss'?'slash':e.type==='ghost'?'dive':e.type==='spider'?'venom':'melee');
+      e.attackTrack??=attackTrack(e);
       if(e.type==='masked-mutant-boss')e.interrupted=true;
     }
     this.events.push('combo_impact');this.hitstop=Math.max(this.hitstop,.035);
@@ -135,8 +135,8 @@ export class LevelSimulation {
     }
     for(const e of this.enemies){updateEnemy(e,this,dt);if(this.p!==p)return;}
     for(const b of this.projectiles) {
-      const oldX=b.x,oldY=b.y;b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;b.age=(b.age||0)+dt;
-      const swept=rect(Math.min(oldX,b.x)-3,Math.min(oldY,b.y)-3,Math.abs(b.x-oldX)+6,Math.abs(b.y-oldY)+6);
+      const swept=stepProjectile(b,dt);
+      b.life-=dt;b.age=(b.age||0)+dt;
       if(solids(this.level).some(s=>overlap(swept,s))){b.life=0;if(b.kind==='venom')this.events.push('venom-impact');continue;}
       if(b.owner==='player') {
         for(const e of this.enemies)if(b.life>0&&e.alive&&e.active&&overlap(swept,enemyBox(e))){this.hitEnemy(e,2);b.life=0;}

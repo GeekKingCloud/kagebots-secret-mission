@@ -50,3 +50,15 @@ test('opening native shared grip remains attached; pause/skip preserve ordered s
  const d=new SceneDirector();d.update({confirmPressed:true},1/120);d.update({pausePressed:true},1/120);const t=d.time;d.update({},1/120);assert.equal(d.time,t);
  d.update({confirmPressed:true},1/120);d.update({confirmPressed:true},1/120);assert.equal(d.state,'map');assert.equal(d.selection,1);
 });
+test('native active cuts touch the combo boundary and grounded strike frames clear the roof',()=>{
+  for(const [n,combo] of COMBO.entries()){
+    const action=hero.animations['sword-'+(n+1)];
+    assert.equal(action.visibleReach,combo.reach);
+    for(const frame of action.frames){
+      const [, ,right,bottom]=hero.frameMetadata[frame].bounds;
+      assert(bottom<=hero.anchor[1]+1);
+      // The last column is the one-pixel outline around the cyan cut.
+      if(action.activeFrames.includes(frame-action.frames[0]))assert.equal(right-2-hero.anchor[0],combo.reach);
+    }
+  }
+});

@@ -1,6 +1,6 @@
-import {bodyBox, overlap, clamp, moveBody, solids} from './geometry.mjs';
+import {bodyBox, overlap, clamp, moveBody, solids, stepProjectile} from './geometry.mjs';
 export const ENEMY_TYPES = Object.freeze({
-  bell:{hp:2,weakAt:1,w:30,h:32,speed:46,notice:190,reach:280,windup:.72,active:.24,recover:.9,track:'chime'},
+  bell:{hp:2,weakAt:1,w:30,h:32,speed:46,notice:156,reach:280,windup:.72,active:.24,recover:.9,track:'chime'},
   lancer:{hp:4,weakAt:1,w:24,h:48,speed:54,notice:220,reach:148,windup:.56,active:.18,recover:.78,track:'thrust'},
   zombie:{hp:3,weakAt:1,w:24,h:40,speed:30,notice:140,reach:33,windup:.48,active:.18,recover:.7},
   bear:{hp:6,weakAt:2,w:46,h:55,speed:42,notice:200,reach:82,windup:.65,active:.25,recover:.9},
@@ -47,11 +47,10 @@ function patrol(e,level,dt) {
   }
   const min=e.arena?e.arena.x+t.w/2:e.patrol.min, max=e.arena?e.arena.x+e.arena.w-t.w/2:e.patrol.max;
   if(e.x<=min||e.x>=max)e.face=e.x<=min?1:-1;
-  if(e.type==='bell') {
-    e.x=clamp(e.x+e.face*t.speed*dt,min,max);e.y=e.homeY+Math.sin(e.phase)*5;e.pose='walk';return;
-  }
-  if(e.type==='ghost') {
-    e.x=clamp(e.x+e.face*t.speed*dt,min,max);e.y=e.homeY+Math.sin(e.phase)*9;e.pose='hover';return;
+  if(e.type==='bell'||e.type==='ghost') {
+    const bell=e.type==='bell';
+    e.x=clamp(e.x+e.face*t.speed*dt,min,max);e.y=e.homeY+Math.sin(e.phase)*(bell?5:9);
+    e.pose=bell?'walk':'hover';return;
   }
   // Turn at ledges or physical walls, not only author patrol limits.
   const ahead=e.x+e.face*(t.w/2+4);
@@ -78,25 +77,26 @@ export function updateEnemy(e,g,dt) {
   }
   e.recoil=0;
   const p=g.p,t=ENEMY_TYPES[e.type],distance=Math.hypot(p.x-e.x,p.y-e.y);
-  const boss=e.type==='masked-mutant-boss';
+  const boss=e.type==='masked-mutant-boss',bell=e.type==='bell';
+  const freeAim=bell||e.type==='ghost'||e.type==='spider';
   if(e.state==='patrol'||e.state==='approach') {
-    const verticalOK=e.type==='bell'?p.y>=e.y-30&&p.y<=e.y+t.reach:e.type==='ghost'||e.type==='spider'||Math.abs(p.y-e.y)<60;
-    const trigger=e.type==='bell'?85:e.type==='zombie'||e.type==='bear'||e.type==='lancer'?t.reach+18:t.notice;
-    const noticed=distance<t.notice&&verticalOK;
+    const verticalOK=bell ? p.y>=e.y-30&&p.y<=e.y+t.reach : freeAim||Math.abs(p.y-e.y)<60;
+    const range=bell?Math.abs(p.x-e.x):distance;
+    const trigger=freeAim||boss?t.notice:t.reach+18;
+    const noticed=range<t.notice&&verticalOK;
     const facing=Math.sign(p.x-e.x)===e.face;
     if(noticed&&!facing&&e.type!=='spider'){e.turnWait-=dt;if(e.turnWait<=0){facePlayer(e,p);e.turnWait=.45;}}
     else e.turnWait=.45;
     e.state=noticed?'approach':'patrol';
-    if((e.type==='bell'?Math.abs(p.x-e.x):distance)<trigger&&verticalOK&&(facing||e.type==='bell'||e.type==='ghost'||e.type==='spider')) {
+    if(range<trigger&&verticalOK&&(facing||freeAim)) {
       if(e.type==='ghost')facePlayer(e,p);
-      e.attackTrack=t.track??(boss?(e.pattern%2?'burst':'slash')+(e.hp<=e.maxHp/2?'-enraged':''):e.type==='ghost'?'dive':e.type==='spider'?'venom':'melee');
+      e.attackTrack=attackTrack(e);
       commitAttack(e,g.level,p,dt);enter(e,'windup',boss&&e.hp<=e.maxHp/2?.58:t.windup);
       if(boss||e.type==='spider')g.events.push(boss?'boss-windup':'spider-windup');
       e.pose=t.track?'windup':boss?'windup':e.type==='bear'?'slash-windup':e.type==='ghost'?'dive-windup':e.type==='spider'?'venom-windup':'attack';
     }else if(!noticed||facing)patrol(e,g.level,dt);
     else e.pose=e.type==='ghost'?'hover':e.type==='spider'?'wall-idle':'idle';
   } else if(e.state==='windup') {
-    e.pose=t.track?'windup':boss?'windup':e.type==='bear'?'slash-windup':e.type==='ghost'?'dive-windup':e.type==='spider'?'venom-windup':'attack';
     if(!e.timer) {
       enter(e,'attack',boss&&e.pattern%2===1?.42:t.active);
       if(e.type!=='spider')g.events.push(e.type==='ghost'?'ghost-dive':e.type==='bear'?'bear-slash':'sword');
@@ -104,7 +104,9 @@ export function updateEnemy(e,g,dt) {
   } else if(e.state==='attack') {
     if(e.type==='spider') {
       e.pose='spit';
-      if(!e.fired){e.fired=true;const x=e.x+e.face*16,y=e.y-23;g.projectiles.push({owner:'enemy',kind:'venom',x,y,origin:{x,y},age:0,vx:e.vx*.55,vy:e.vy*.55,life:2.5});g.events.push('venom');}
+      if(!e.fired){
+        e.fired=true;g.projectiles.push({...e.shot});g.events.push('venom');
+      }
     } else if(e.type==='ghost') {
       e.pose='dive';const hit=fly(e,g.level,e.vx*dt,e.vy*dt);
       if(overlap(enemyBox(e),p.box))g.damagePlayer(1,e.x);
@@ -122,6 +124,13 @@ export function updateEnemy(e,g,dt) {
     if(e.type==='ghost')fly(e,g.level,(e.homeX-e.x)*Math.min(1,dt*3),(e.homeY-e.y)*Math.min(1,dt*3));
     if(!e.timer){enter(e,'patrol',0);e.turnWait=.45;}
   }
+}
+
+export function attackTrack(e){
+  if(e.type==='masked-mutant-boss')return (e.pattern%2?'burst':'slash')+(e.hp<=e.maxHp/2?'-enraged':'');
+  if(e.type==='ghost')return 'dive';
+  if(e.type==='spider')return 'venom';
+  return ENEMY_TYPES[e.type].track??'melee';
 }
 
 function rush(e,level,dt) {
@@ -143,16 +152,20 @@ function commitAttack(e,level,p,dt) {
   }
   if(!spit&&!dive&&!burst){e.warning=[enemyAttackBox(e)];return;}
   const b={...e};
-  if(spit){b.x+=e.face*16;b.y-=23;}
-  const dx=p.x-b.x,dy=p.y-(spit?21:0)-b.y,len=Math.hypot(dx,dy)||1;
-  e.vx=dx/len*380;e.vy=dy/len*380;
-  const path=[],duration=burst?.42:spit?2.5:t.active;
+  if(spit){
+    const x=e.x+e.face*16,y=e.y-23;
+    const dx=p.x-x,dy=p.y-21-y,len=Math.hypot(dx,dy)||1;
+    e.shot={owner:'enemy',kind:'venom',x,y,origin:{x,y},age:0,vx:dx/len*209,vy:dy/len*209,life:2.5};
+    Object.assign(b,e.shot);
+  }else if(dive){
+    const dx=p.x-e.x,dy=p.y-e.y,len=Math.hypot(dx,dy)||1;
+    e.vx=dx/len*380;e.vy=dy/len*380;
+  }
+  const path=[],duration=burst?.42:spit?e.shot.life:t.active;
   const blocks=spit?solids(level):null;
   for(let left=duration;left>0;left-=dt){
     if(spit){
-      const x=b.x,y=b.y;
-      b.x+=e.vx*.55*dt;b.y+=e.vy*.55*dt;
-      const sweep={x:Math.min(x,b.x)-3,y:Math.min(y,b.y)-3,w:Math.abs(b.x-x)+6,h:Math.abs(b.y-y)+6};
+      const sweep=stepProjectile(b,dt);
       if(blocks.some(s=>overlap(sweep,s)))break;
       path.push(sweep);
     }else if(dive){

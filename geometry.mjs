@@ -5,6 +5,13 @@ export const bodyBox = (p, size) => rect(p.x - size.w / 2, p.y - size.h, size.w,
 export const overlap = (a, b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
 export const solids = level => [...level.surfaces.filter(s => s.kind === 'solid'), ...level.walls];
 
+// Venom previews and live projectiles use the same swept six-pixel square.
+export function stepProjectile(b,dt) {
+  const x=b.x,y=b.y;
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  return rect(Math.min(x,b.x)-3,Math.min(y,b.y)-3,Math.abs(b.x-x)+6,Math.abs(b.y-y)+6);
+}
+
 // Axis sweeps prevent a fast dash tunnelling through even a one-pixel wall.
 export function moveBody(p, size, level, dx, dy) {
   let hitX = 0, hitY = 0;

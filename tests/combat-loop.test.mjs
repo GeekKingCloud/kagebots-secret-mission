@@ -114,3 +114,15 @@ test('ghost warning samples match the actual committed body sweep',()=>{
   for(const box of path){updateEnemy(e,g,STEP);assert.deepEqual(enemyBox(e),box);}
   assert.equal(e.state,'recover');
 });
+test('a bell catches a straight sprint but a timed dash clears its marked column',()=>{
+  const level=combatFixture(base,'bell');
+  Object.assign(level.enemies[0],{x:250,y:200});
+  for(const evade of [false,true]){
+    const g=new LevelSimulation(level);
+    for(let frame=0;frame<130;frame++){
+      g.update({right:true,dashPressed:evade&&frame===75});
+      if(frame===0)assert.equal(g.enemies[0].state,'windup');
+    }
+    assert.equal(g.p.hp,evade?4:3);
+  }
+});

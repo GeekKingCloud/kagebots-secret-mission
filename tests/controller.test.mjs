@@ -72,3 +72,12 @@ test('climbing continues over a flush roof course and stops at its lip',()=>{
   tick(p,{right:true,climb:true},80,level);
   assert(p.on&&p.y===80&&p.x>210);
 });
+test('dash across a level 120px trench tolerates a range of takeoffs',()=>{
+  const level={walls:[],surfaces:[{x:0,y:300,w:300,h:20,kind:'solid'},
+    {x:420,y:300,w:300,h:20,kind:'solid'}]};
+  for(let offset=0;offset<=38;offset+=2){
+    const p=new PlayerController({x:300-offset,y:300,face:1});
+    tick(p,{},1,level);tick(p,{dashPressed:true},1,level);tick(p,{},23,level);
+    assert(p.on&&p.y===300&&p.x>410);
+  }
+});

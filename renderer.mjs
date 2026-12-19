@@ -37,7 +37,15 @@ export class Renderer {
   tile(asset,rect,time=0) {
     const c=this.ctx,a=this.assets.get('world',asset);
     c.save();c.beginPath();c.rect(rect.x,rect.y,rect.w,rect.h);c.clip();
-    for(let y=rect.y;y<rect.y+rect.h;y+=a.frameHeight)for(let x=rect.x;x<rect.x+rect.w;x+=a.frameWidth)
+    // A tall shaft can extend thousands of pixels beyond the viewport.
+    // Keep the pattern aligned to the building even when only its middle shows.
+    const cam=this.viewport;
+    const start=(edge,view,step)=>edge+Math.max(0,Math.floor((view-edge)/step))*step;
+    const x0=cam?start(rect.x,cam.x,a.frameWidth):rect.x;
+    const y0=cam?start(rect.y,cam.y,a.frameHeight):rect.y;
+    const right=Math.min(rect.x+rect.w,cam?cam.x+VIEW.w:Infinity);
+    const bottom=Math.min(rect.y+rect.h,cam?cam.y+VIEW.h:Infinity);
+    for(let y=y0;y<bottom;y+=a.frameHeight)for(let x=x0;x<right;x+=a.frameWidth)
       this.image('world',asset,x+a.anchor[0],y+a.anchor[1],time);
     c.restore();
   }
@@ -159,15 +167,31 @@ export class Renderer {
       if(layer.repeatX)for(let x=pos.x;x<VIEW.w;x+=width)this.image('world',layer.asset,x,pos.y,g.time,'idle',1,alpha);
       else this.image('world',layer.asset,pos.x,pos.y,g.time);
     }
-    // One scene backdrop, not a second giant prop on top of the gameplay floor.
-    // Its perspective ground begins at source row 135 (270 logical pixels).
+    // Petals, mist and embers drift at a separate depth from the skyline.
+    if(g.level.background.length){
+      const ash=g.level.id==='stage3',mist=g.level.id==='stage2';
+      c.fillStyle=ash?'#ff995cbb':mist?'#aff4ef88':'#ff98aabd';
+      for(let n=0;n<26;n++){
+        const x=Math.floor(((n*137-cam.x*.36-g.time*(17+n%5*5))%650+650)%650)-5;
+        const y=Math.floor(((n*43-cam.y*.07+g.time*(ash?-19:13)+Math.sin(g.time*2+n)*6)%350+350)%350);
+        c.fillRect(x,y,mist?5:2,1);
+        if(!mist&&n%3)c.fillRect(x+1,y-1,2,1);
+      }
+    }
+    // The arena's pillars meet the roof at native row 270.
     if(g.bossActive)this.image('world','boss-arena',0,Math.round(g.level.boss.y-cam.y-270),g.time);
     c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
     for(const prop of g.level.decor)if(prop.asset!=='boss-arena'&&prop.asset!=='lantern')
       this.image('world',prop.asset,prop.x,prop.y,g.time,prop.animation||'idle');
+    this.viewport=cam;
     for(const s of [...g.level.surfaces,...g.level.walls])
       if(s.x+s.w>=cam.x&&s.x<=cam.x+VIEW.w&&s.y+s.h>=cam.y&&s.y<=cam.y+VIEW.h)this.terrain(s,g.time,g.level.surfaces);
-    for(const h of g.level.hazards)this.hazard(h,g.level);
+    this.viewport=null;
+    for(const mark of g.level.decor)if(mark.asset==='dash-mark'){
+      c.fillStyle='#5affec';
+      for(let n=0;n<4;n++)c.fillRect(mark.x+5+n*6,mark.y,4,2);
+    }
+    for(const h of g.level.hazards)if(h.x+h.w>=cam.x&&h.x<=cam.x+VIEW.w&&h.y+h.h>=cam.y&&h.y<=cam.y+VIEW.h)this.hazard(h,g.level);
     for(const prop of g.level.decor)if(prop.asset==='lantern')this.image('world',prop.asset,prop.x,prop.y,g.time,prop.animation||'idle');
     if(!g.level.exit.requiresBoss||!g.boss?.alive)this.image('world','portal-animation',g.level.exit.x+g.level.exit.w/2,g.level.exit.y+g.level.exit.h,g.time);
     c.restore();
@@ -177,7 +201,6 @@ export class Renderer {
     if(!first)return;
     c.save();
     const bright=hot||Math.floor(e.timer*6)%2===0;
-    c.fillStyle=bright?'#ff405771':'#ff405740';
     // Straight moving lanes form a single span on each scanline. Painting
     // each row once keeps overlaps from turning the warning opaque.
     const top=Math.round(Math.min(first.y,last.y)),bottom=Math.round(Math.max(first.y+first.h,last.y+last.h));
@@ -193,8 +216,9 @@ export class Renderer {
       if(y===top||y===bottom-1)c.fillRect(l,y,r-l,1);
       if(y<top+6||y>=bottom-6||y%5===0){c.fillRect(l,y,2,1);c.fillRect(r-2,y,2,1);}
     }
-    const x=Math.round(e.x),y=Math.round(e.y-ENEMY_TYPES[e.type].h-14);
-    c.fillStyle='#35132c';c.fillRect(x-3,y-2,7,13);
+    const x=Math.round(e.x),y=Math.round(e.y-ENEMY_TYPES[e.type].h-24);
+    c.fillStyle='#35132c';c.fillRect(x-5,y-3,11,16);
+    c.fillStyle='#df3954';c.fillRect(x-4,y-2,9,14);
     c.fillStyle=bright?'#fff4d1':'#ff795e';
     c.fillRect(x-1,y,3,6);c.fillRect(x-1,y+8,3,2);
     c.restore();
@@ -202,6 +226,13 @@ export class Renderer {
   stage(d) {
     const g=d.game,c=this.ctx,cam=d.camera,p=g.p;this.stageScenery(g,cam);
     c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
+    const sign=g.level.decor.find(a=>a.asset.endsWith('-mark') && Math.abs(a.x-p.x)<125 && Math.abs(a.y-p.y)<32);
+    if(sign&&p.on&&!p.dash){
+      const hint=sign.asset==='dash-mark'?'K / B  DASH':'UP  CLIMB  /  JUMP OFF';
+      const y=sign.y-68;
+      c.fillStyle='#0b0c21ed';c.fillRect(sign.x-3*hint.length-5,y-11,6*hint.length+10,16);
+      this.text(hint,sign.x-3*hint.length,y,10,1);
+    }
     for(const e of g.enemies){
       const tuning=ENEMY_TYPES[e.type],asset=this.assets.get('characters',e.type,e.pose),visual=enemyVisual(e,asset);
       if(!visual.visible)continue;
@@ -213,7 +244,15 @@ export class Renderer {
         }
       }
       this.assets.draw(this.ctx,'characters',e.type,visual.animation,e.x,e.y,{frame:visual.frame,face:e.face,alpha:visual.alpha,weak:isWeak(e),flash:e.alive&&(e.stun>.13||e.state==='windup'&&e.timer<.12)});
-      if(canFinish(p,e,g.level))this.text('F / RB · EXECUTE',e.x-44,e.y-tuning.h-12,10,2);
+      if(canFinish(p,e,g.level)){
+        const x=Math.round(e.x),y=Math.round(e.y-tuning.h-20);
+        c.fillStyle='#0b0c21ee';c.fillRect(x-52,y-10,104,14);
+        this.text('F / RB · EXECUTE',x-48,y,10,2);
+      }
+    }
+    if(p.on){
+      c.fillStyle='#0b0c21a6';
+      c.fillRect(Math.round(p.x)-13,Math.round(p.y),26,2);
     }
     this.player(g);
     for(const hit of g.impacts)this.sparks(hit,g.time-hit.time);
@@ -243,7 +282,14 @@ export class Renderer {
       if(b.kind==='venom')this.assets.drawProjectile(c,'spider',b.x,b.y,b.age);
       else {c.fillStyle='#c8fff5';c.fillRect(Math.round(b.x)-3,Math.round(b.y)-2,12,4);}
     }
-    if(p.dash)for(let n=3;n>0;n--)this.image('characters','kagebot',p.x-p.face*n*16,p.y,g.time,'dash',p.face,.1*(4-n));
+    if(p.dash){
+      for(let n=3;n>0;n--)this.image('characters','kagebot',p.x-p.face*n*16,p.y,g.time,'dash',p.face,.1*(4-n));
+      for(let n=0;n<6;n++){
+        c.fillStyle=n%2?'#c1edf1':'#29dcd7';
+        const width=14+(Math.floor(g.time*40)+n*13)%27;
+        c.fillRect(Math.round(p.x)-p.face*(40+n*5)-(p.face>0?width:0),Math.round(p.y)-26+n*5,width,1);
+      }
+    }
     const swing=g.attackTime&&p.pose===`sword-${g.combo}`?COMBO[g.combo-1]:null;
     const progress=g.actionTime&&p.pose===g.actionPose?1-g.actionTime/ACTION_CUE[p.pose]:swing?(g.attackTime<swing.windup?.15*g.attackTime/swing.windup:g.attackTime<swing.windup+swing.active?.15+.7*(g.attackTime-swing.windup)/swing.active:.85+.15*(g.attackTime-swing.windup-swing.active)/swing.recovery):null;
     let x=p.x,face=p.face;
