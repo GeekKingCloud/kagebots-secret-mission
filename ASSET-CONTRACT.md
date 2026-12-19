@@ -1,170 +1,99 @@
-# Runtime asset contracts
+# V2 runtime asset contract
 
-Manifest locations: `assets/characters/manifest.json`, `assets/world/manifest.json`,
-`assets/ui/manifest.json`, `assets/audio/manifest.json`. Actor workers own their
-named atlas directories and source manifests; the integrator assembles the single
-canonical character manifest. Runtime never synthesizes missing character/world art.
-Missing manifest, sprite or animation is a visible development error.
+The shipping entry loads `assets/characters/manifest.json`,
+`assets/world/manifest.json`, `assets/ui/manifest.json` and
+`assets/audio/manifest.json`. Missing assets, mismatched dimensions or missing
+required actions fail explicitly. The original source directories remain for
+provenance. The manifests select the runtime PNGs.
 
-## Canonical character assembly
+## Art direction
 
-Run `node tools/assemble-characters.mjs assets/characters/hero-manifest.json assets/characters/enemies-manifest.json`
-with each explicitly accepted source manifest as a separate argument. This is
-the only assembly mechanism. It preserves schema-v1 actor metadata and rejects
-duplicate actors; every source and PNG path is relative to `assets/characters`.
-Runtime reads only `assets/characters/manifest.json`, never a second reader or
-action alias.
+- The logical grid is 640×360. Draw frames at integer destinations with
+  smoothing off. Actor art, 16 px terrain courses, danger effects and bitmap
+  type share this grid. Keep hard one-pixel outlines on native actors.
+- Use midnight ink `#0b0c21`, navy `#191832`, slate `#303055`, steel
+  `#565883` and pale blue `#c1edf1`. Light the upper edges. The hero has a
+  cyan visor, gunmetal plates and split vermilion scarf. Cool air cuts and
+  dash streaks stand apart from coral warnings and warm lantern light.
+- Use small ramps of the same colors for the enemies. Weak tint affects
+  opaque actor pixels. The final wind-up flash takes priority. Show attack
+  lanes below actors, using the committed sweep, with the cue above the head.
+  The hit spark, charge pulse, sky motes and lane marks are effects. Actor
+  and terrain silhouettes always come from PNGs.
+- The three skies progress from plum dusk to jade to a red eclipse. The
+  silhouette layers are drawn at reduced opacity. Use authored parallax
+  offsets from level JSON. Keep collidable caps crisp against distant roofs.
+- Keep idle and walk sequences restrained, generally 6–12 fps. Kagebot runs
+  at 20 fps and climbs at 14. The eight-frame flip lasts 420 ms. Combat
+  phase clocks override ordinary playback so strike timing follows gameplay.
 
-The corrected Kagebot source is `95d996031ef92ccddbbf1ebab64ce876fbf44aa2`:
-only its entry from `hero-manifest.json` is imported into the canonical manifest,
-preserving every other actor. It selects `kagebot/polish-pilot/atlas.png` without
-a resource override. Kagebot has 18 actions / 72 native frames; the unchanged
-butler has 2 / 5 and drone 2 / 5. Hero cells are
-192×128 at feet [64,104], not rescaled. Enemy source
-`e431a6eb875f55c70f64895de59820d3a1676a27` adds 29 actions / 201 native actor frames.
-The complete assembly has eight actors / 51 required actions; runtime requires
-all of them. Missing data still fails explicitly, never substitutes an idle pose.
-The older isolated hero-layer diagnostic deliberately excludes enemy drawing;
-it is not the full-actor shipping campaign proof.
+## Characters
 
-Sword timelines retain 20 slots / seven physical poses. Production renderer maps
-startup/active/recovery to their corresponding slots without changing the
-.240/.260/.375-second combat durations. Wall grip uses native frame bounds to
-place the furthest hand pixel on the existing body contact; collision is unchanged.
-Opening departure uses a shared native hand/rail point, not independently moving
-hero/drone tracks. Source cutout frontflip frames are played without redesign.
-Revised hero gauntlet [73,61] and drone rail [34,54] are stable native contact
-points; runtime subtracts the actual manifest anchors. One 40-column physical
-blade/hilt is carried through all strikes, with darker cyan air-cuts showing the
-74/82/94-pixel gameplay reach. No limb, blade or collision rescaling.
+Reassemble the canonical manifest after editing either source.
 
-Enemy `combatPhases` contain eight explicit windup/active/recovery tracks.
-`enemy-animation.mjs` selects each subrange from state elapsed time, including
-interrupted recovery, rather than restarting a whole action sheet. Defeat plays
-after simulation death without damage or repeat rewards. Spider `projectileVisual`
-loads the real three-frame venom sheet; attachment root[32,48]/wall x10 fixes
-claw position, while emission is enemy+(face×16,-23). Ghost damage remains moving
-30×35 contact, and boss burst is 330px/s melee. No enemy health bars.
-
-## Actor atlas contract (unchanged v1)
-
-PNG manifest format for `characters` only:
-
-```json
-{
-  "version": 1,
-  "assets": {
-    "kagebot": {
-      "src": "kagebot.png",
-      "width": 1024,
-      "height": 256,
-      "frameWidth": 128,
-      "frameHeight": 64,
-      "columns": 8,
-      "anchor": [48, 58],
-      "animations": {
-        "idle": {"frames": [0, 1], "fps": 6, "loop": true},
-        "sword-1": {"frames": [8, 9, 10], "fps": 16, "loop": false, "anchor": [48,58]}
-      },
-      "provenance": "Original character; generated pixel-art source, artist cleanup"
-    }
-  }
-}
+```sh
+node tools/assemble-characters.mjs assets/characters/hero-manifest.json assets/characters/enemies-manifest.json
 ```
 
-Example metadata only, not an asset claim. `src` is relative to its manifest,
-PNG only, no absolute URLs/paths or `..`. Width/height are actual PNG dimensions;
-all frames uniform within an asset; row-major zero-based index. Frame and atlas
-dimensions integral; columns equals width/frameWidth. Anchor is feet/body origin
-in pixels, can be overridden per animation. Frame sizes generally64×64; bear96,
-boss128; use wider frames for blade reach (never invisible long attacks).
-No renderer downscaling to force artwork into64. Native logical pixels,
-nearest-neighbor, integer destination alignment; mirroring around anchor.
-World/UI now use the accepted environment schema below, not this actor format.
+The assembler accepts explicit files in the character directory and rejects
+duplicate keys. `character-contract.mjs` defines all 65 required actions for ten
+actors. The runtime reads the assembled file only. Character manifests have
+`version: 1` and an `assets` object keyed by actor. Each entry requires a relative
+PNG `src`, actual `width` and `height`, uniform `frameWidth` and `frameHeight`,
+`columns`, `anchor` and an `animations` map. Frames are zero-based, row-major.
+Each animation specifies `frames`, positive `fps`, boolean `loop` and optionally
+its own anchor. Mirror around the anchor. Reject absolute URLs and traversal.
 
-Character keys/animations:
-- kagebot: idle, run-low, jump-rise, fall, frontflip, wall-hold, wall-climb,
-  wall-jump, dash, sword-1, sword-2, sword-3, laser, hurt, finisher, meditate,
-  startled, drone-depart.
-- zombie: idle, walk, attack, hurt, defeat.
-- bear: idle, walk, slash-windup, slash, hurt, defeat.
-- ghost: hover, dive-windup, dive, hurt, defeat.
-- spider: wall-idle, climb, venom-windup, spit, hurt, defeat.
-- masked-mutant-boss: idle, move, windup, slash, burst, hurt, defeat.
-- robot-butler: idle, eyes-widen. jetpack-drone: idle, boost.
+Kagebot has 18 actions and 72 frames in 192×128 cells anchored at [64,104].
+The hero and both supporting actors use `assets/characters/v2/`. Frame metadata
+records half-open ink bounds, alpha counts and SHA-256 over each RGBA cell.
+The wall renderer aligns the extreme hand pixel to the contact plane. In
+the opening, gauntlet [73,61] and rail [34,54] share a world point.
 
-World keys: sky, moon, far-mountains, distant-temples, far-clouds, near-clouds;
-roof-left, roof-center, roof-right, roof-ridge, wall, wood-beam, eave, stone,
-spikes-top, spikes-side, lantern; home-interior, table-candle, overworld,
-boss-arena, portal-animation.
-UI keys: title-frame, map-node-home, map-node-stage, map-node-locked,
-map-node-complete, help-bubble, health, ammo, selection, world2-tease.
-Text rendered by canvas/HTML is allowed; actor/terrain vector fallback is not.
+The 18×42 player body and sword hitboxes are independent of frame transparency.
+The strikes run for 240, 260 and 375 ms, each with seven poses in 20 slots.
+A 40 px katana and hilt carry a separate cyan cut to 74, 82 or 94 px forward.
+The strike band begins 6 px behind the feet and covers y−43 through y−5.
+The upper and lower margins of the cut taper. Air cuts only appear during
+active sword poses and the finisher.
 
-The production world manifest explicitly requires the thirteen native terrain
-modules preserved under `world/terrain/polish-pilot/`: `pilot-roof-{left,center,right}`,
-`pilot-beam-{left,center,right}`, `pilot-facade-{fill,left,right,band}` and
-`pilot-stone-{fill,top,corner}`. All are 16×16 except the 16×8 beams; scale is 1.
-The source directory name records provenance, not an alternate runtime layer.
-Renderer material selection uses the existing level art/kind fields, clips to
-mechanical rectangles, and caps contiguous roofs only at exterior ends. Native
-shoji-window art is sparse recessed decoration on broad walls. A translucent
-shadow tint keeps facade detail behind actors; it never supplies missing art.
-World and UI together have 57 assets. Inventory tests check module metadata,
-PNG dimensions, preserved source hashes, unique IDs, and missing-module errors.
+The five returning enemies use v2 palette atlases. Lancer and bell have their
+own native sheets, 208×80 and 80×80 cells respectively, with [40,72] anchors.
+`combatPhases` maps tracks to wind-up, active and recovery frame ranges.
+Spider venom uses the three-frame `projectileVisual`. See
+[enemy timings](ENEMIES-HANDOFF.md) for hit geometry and interruption rules.
 
-Combat depiction: player body18×42 with feet origin. Sword1 reaches74px forward,
-sword2 82px, sword3 94px, starts 6px behind feet, vertical band y-43..y-5.
-Blade/effect frames must visibly cover these ranges and keep feet stable.
-Wider atlas frame with anchor near one side supports this, flipped at runtime.
-Gameplay collision remains fixed regardless of sprite transparency.
+## World and UI
 
-## Accepted world/UI production contract (schema 2)
+Both manifests use `schema_version: 2`, `path_base: "assets/"` and an `assets`
+array. The 69 entries across both groups have unique IDs. Each entry gives
+`id`, relative `path`, `width`, `height`, `anchor` and optionally
+`display_scale`, `opaque_bbox` or `text_safe_rect`. Decode checks actual
+dimensions. Animated sheets use `frame_width`, `frame_height`, `frame_count`,
+`fps` and `loop`. The portal has eight frames. Sky color bands use 4× sampling
+and the original table and candle use half scale. The title poster is a
+separate HTML image at `assets/ui/v2/entry.png`.
 
-The immutable environment import is `30e3a3c6ee6b9a632bd2362918d0e34c3b8dcb28`.
-Its manifests are preserved byte-for-byte, with `schema_version: 2`,
-`path_base: "assets/"` and an `assets` array. Each entry uses `id`, `path`,
-`width`, `height`, `anchor`, optional `display_scale`, `opaque_bbox` and
-`text_safe_rect`. `width`/`height` are authoritative; the older descriptive
-`size` fields are ignored, not accepted as an alternate format. URLs resolve
-from the assets root. No legacy object-map or `file` aliases are supported.
+The 13 terrain IDs keep their `pilot-` prefix for schema compatibility.
+`assets/world/terrain/polish-pilot/modules.json` records the new PNG paths
+and hashes. Each tile is 16×16 except the 16×8 one-way beams. Exterior roof
+caps appear only at the ends of contiguous courses. Facades use edge posts,
+sparse bands and recessed windows. Spikes fit their authored hazard bounds.
+The renderer crops tiles to the visible area while preserving their phase.
 
-Animated `portal-animation` uses `frame_width`, `frame_height`, `frame_count`,
-`fps`, `loop`; it normalizes to the renderer's `idle` animation. Static PNGs
-are single frames. Nearest-neighbor scale is explicit, including 2x scene
-backdrops, 4x sky and half-size table/candle. Actor sprites keep native scale.
-PNG dimensions are checked on decode. Missing assets never become vector art.
+`pixel-type` contains four rows of uppercase 5×7 glyphs in 6×8 ASCII slots
+starting at space. The HUD holds four hearts, four laser cells and a dash
+strip. Its refill outline is specific to the gained cell. The right flag shows
+stage and number. The boss uses a name and enrage cue without a health bar.
 
-Level background factors/drift remain designer-owned schema v1. Renderer uses
-the delivered display scale and puts near-clouds high at at most y=-35 with
-alpha .22. Dense distant mountains/temples use .4/.5 opacity so their texture
-does not compete with small native actors or imply foreground collision planes.
-Rooftops are anchored single rows above full walls. Hazard opaque bounds fit
-the authored hazard rectangle; art never changes collision geometry.
+## Audio
 
-## Accepted audio production contract (schema 1)
+The original `assets/audio/manifest.json` uses schema 1, paths relative to
+`assets/audio` and separate music and effect maps. PCM is stereo 44.1 kHz,
+16-bit. Loop markers are frames with an exclusive end. The ten music entries
+include help and jetpack stings. The nineteen effects include the checkpoint
+confirmation and portal sounds. The approved rooftop WAV is hash-tested.
 
-`assets/audio/manifest.json` is authoritative and preserved unchanged:
-`schema_version: 1`, `paths_relative_to: "assets/audio"`, `music` and `sfx`
-object maps, entry `file`, `frames`, `sample_rate`, `channels`, `pcm_bits`.
-Music has explicit `loop` and end-exclusive `loop_start_frame` /
-`loop_end_frame_exclusive`. Markers are converted to seconds at runtime using
-the source sample rate. The earlier `src`/`version`/camelCase example is retired;
-no compatibility reader is provided. Rich provenance and production metrics
-remain in the imported manifest.
-
-Ten music entries: home, overworld, stage1-approved, stage2, stage3, boss,
-victory, world2, help, jetpack. Help/jetpack are non-looping intro stings, not
-SFX filename aliases. Victory music replaces map music until its actual end;
-the shorter SFX victory confirms checkpoint entry, never stacked on completion.
-All nineteen SFX have event routes, including spider/boss windup,
-venom impact, and separate portal reveal/traversal.
-
-Runtime starts at manifest music/SFX gains .65/.8 with master .68 and a dynamics
-compressor. Voices are bounded to eight plus one music source. Music is decoded
-on demand; short cues preload after gesture unlock. Separate mutes use bus gain;
-both-muted, pause and hidden-tab states suspend the actual context. Resume keeps
-the existing source/position. Non-looping music never repeats once per frame.
-The stage1-approved WAV remains byte-identical. Human mix/phone-speaker audition
-is an untested limitation, not a new release gate. Shipping proof exercises real
-scene music, gesture start and pause/resume; see HANDOFF for current evidence.
+The Web Audio engine starts on player input. Music and effects use separate
+gain buses, a master and compressor. One music source and at most eight voices
+play at once. Pause, hiding the page or muting both buses suspends the context.

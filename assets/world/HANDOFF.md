@@ -1,5 +1,7 @@
 # Kagebot’s Secret Mission — environment/UI handoff
 
+> Historical notes on the previous artwork. See [the v2 asset contract](../../ASSET-CONTRACT.md) for the current game.
+
 Status: INVENTORY PRODUCED; NOT RUNTIME-INTEGRATED. This supersedes the earlier partial handoff. Parent accepted the architectural source, and the resumed lane supplied the missing PNG inventory using priced PixelLab operations.
 
 ## Candidate and commits

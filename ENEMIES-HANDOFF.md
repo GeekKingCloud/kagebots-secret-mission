@@ -1,45 +1,34 @@
-# Enemy animation integration source
+# World 1 enemies · v2
 
-Imported from immutable tree `e431a6eb875f55c70f64895de59820d3a1676a27`.
-Parent accepted this inventory for runtime integration, not final release.
-Only five actor directories and `assets/characters/enemies-manifest.json`
-were imported. Source atlases and metadata are preserved unchanged.
+`enemies.mjs` owns AI, aim and attack geometry. `simulation.mjs` applies player
+strikes and moves projectiles. `enemy-animation.mjs` reads the matching
+`combatPhases` frame ranges. The renderer pulses the lane, adds a warning mark
+and flashes the actor in the last 120 ms. Interruption removes the warning.
 
-| Actor | Actions | Native frames | Cell | Root |
-| --- | ---: | ---: | --- | --- |
-| zombie | 5 | 35 | 96×64 | 32,60 |
-| bear | 6 | 41 | 160×96 | 48,92 |
-| ghost | 5 | 36 | 96×64 | 32,50 |
-| spider | 6 | 40 | 96×64 | 32,48 |
-| masked-mutant-boss | 7 | 49 | 192×128 | 64,120 |
+| Enemy | HP | Wind-up / active / recovery (ms) | What to watch |
+| --- | ---: | --- | --- |
+| Zombie | 3 | 480 / 180 / 700 | Short 33 px claw |
+| Bear | 6 | 650 / 250 / 900 | Wide 82 px swipe |
+| Fox lancer | 4 | 560 / 180 / 780 | Low 148 × 22 thrust. Jump, interrupt or dash through |
+| Bell | 2 | 720 / 240 / 900 | Hovers, then holds over a 46 px column. Leave it or jump slash |
+| Ghost | 3 | 700 / 480 / 1100 | Moving 30 × 35 body on a committed dive |
+| Spider | 3 | 600 / 150 / 1200 | Venom from the mouth along a fixed line |
+| Masked shadow | 24 | 800 / 300 or 420 / 850 | Alternates 110 px slash and 330 px/s rush |
 
-29 actions / 201 native actor frames, plus three ancillary 12×12 venom frames.
-Cells include transparent attack padding; they do not authorize body scaling.
+Boss wind-up drops to 580 ms when starting a pattern at or below 12 HP.
+Its rush is moving melee. Only one stagger can interrupt a committed boss
+pattern. The portal stays locked until defeat. Other enemies can be interrupted
+repeatedly. A hit leaves 170 ms of stun inside 550 ms of recovery. Facing stays
+committed through recovery, allowing a rear finisher.
 
-`combatPhases` defines eight exact tracks. Select the stated frame subranges by
-simulation state elapsed time, retaining committed facing through recovery.
+The bell senses a runner 156 px away and stops its column at solid terrain or
+280 px. Spider attachment uses root [32,48], wall [10,32] and mouth [48,25].
+Aim locks at the start of wind-up. Preview and live venom share the 6 px swept
+square and solid collision check. The ghost and boss preview the same motion
+steps as their active bodies. Collision uses only the current active shape.
 
-| Track | Windup ms | Active ms | Recovery ms |
-| --- | ---: | ---: | ---: |
-| zombie melee | 480 | 180 | 700 |
-| bear melee | 650 | 250 | 900 |
-| ghost dive | 700 | 480 | 1100 |
-| spider venom | 600 | 150 | 1200 |
-| boss slash | 800 | 300 | 850 |
-| boss burst | 800 | 420 | 850 |
-| boss slash-enraged | 580 | 300 | 850 |
-| boss burst-enraged | 580 | 420 | 850 |
-
-Melee forward reaches are 33 zombie / 82 bear / 110 boss pixels. Decorative
-upper arcs do not change the damage band. Boss burst is a 330px/s melee rush,
-not a projectile. Ghost damage is its moving 30×35 body, never a 200px hitbox.
-
-Spider root[32,48], wallContact[10,32], mouth[48,25], and projectile offset[16,-23]
-are authoritative. Mirror the attachment and emission together. Its nested
-`projectileVisual` is the real three-frame native venom atlas.
-
-Per-actor artifact proofs and frame metadata preserve public asset provenance.
-Operational receipts and independent integration evidence remain private.
-The current provisional hero is awaiting costume/scarf/proportion/physical-sword
-consistency correction; enemy integration does not restore hero visual acceptance.
-See root HANDOFF.md for actual runtime proof and remaining release boundaries.
+The five legacy actors originate from `e431a6eb875f55c70f64895de59820d3a1676a27`.
+Their original source sheets remain available. V2 uses the new palette atlases
+and two original 20-frame enemies. The seven enemy actors have 43 actions,
+241 frames and ten attack tracks including the enraged variants. Reassemble
+with the command in [ASSET-CONTRACT.md](ASSET-CONTRACT.md).

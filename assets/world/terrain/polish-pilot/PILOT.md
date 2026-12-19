@@ -1,10 +1,9 @@
-# Architectural module pilot
+# V2 architecture modules
 
-13 native modules in the existing schema-2 format (`modules.json`). This is a
-separate pilot inventory, linked by `architectural_pilot` in the world manifest.
-The existing production world inventory and level geometry are unchanged.
-
-Exact IDs / PNG basenames (all anchors [0,0], no display scaling):
+The 13 original module IDs now select the production tiles under
+[world/v2](../../v2/). [modules.json](modules.json) records the PNGs and
+hashes. The older pilot crops here remain as source references.
+All tiles use a top-left anchor and draw at native scale.
 
 | Key | Cell | Usage |
 | --- | --- | --- |
@@ -22,24 +21,8 @@ Exact IDs / PNG basenames (all anchors [0,0], no display scaling):
 | pilot-stone-top | 16×16 | exposed stone cap |
 | pilot-stone-corner | 16×16 | exposed top/left masonry edge |
 
-Files are named without the `pilot-` prefix. Muted material samples come from
-the preserved `assets/world/source/temple-facade.png`: roof (235,78)-(251,94),
-wood (221,281)-(237,289), plaster (156,177)-(172,193), stone (289,348)-(305,364).
-These native crops are recolored into short material ramps and redrawn with
-barrel-tile courses, end grain, mortises, plaster blemishes and masonry joints.
-No whole-facade resizing, new tileset framework, dependency or generation job.
-
-Repeat roof-center only along the walk-plane row; use caps at actual ends.
-Under that row, fill building height with facade-fill, edge posts and deliberate
-band rows. Roof tiles must never tile vertically down a climbing shaft. Beams
-provide the 8-pixel thin-ledge material; stone provides grounding. The left stone
-corner can be mirrored by the integrator if a right corner is needed; no new
-renderer capability is claimed here.
-
-The private audition temporarily maps existing roof/wall/wood/stone resource IDs
-to representative pilot modules in the unchanged real renderer. Its existing
-renderer repeats a shape's supplied roof ID, so terminal-cap selection and facade
-edge/band placement are NOT proven as production integration. The native assembly
-preview demonstrates all material roles without changing actual level geometry.
-The runtime/level owner must choose cap placement, facade bands and varied ledge
-thickness under the existing contract. Parent acceptance is still required.
+Repeat the roof course only along the walking surface. Place caps at the
+ends of a continuous run. Below that, use plaster, edge posts and sparse
+horizontal ties. Thin beams indicate one-way ledges. The renderer clips
+partial tiles and preserves the roof line at the collision boundary.
+See [the v2 asset contract](../../../../ASSET-CONTRACT.md).

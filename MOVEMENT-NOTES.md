@@ -20,62 +20,50 @@ Primary research read:
 Ninja Gaiden / Mega Man / Symphony of the Night are qualitative references only;
 no source-verified numeric reproduction is claimed.
 
-Units: logical pixels, seconds; simulation fixed at 120Hz. See FEEL in
-player-controller.mjs for authoritative constants. Native viewport 640×360.
-Nominal run 240px/s, dash760px/s for .20s (152px unobstructed), cooldown .65s.
-Dash starts only grounded, may carry off a ledge, has .20s enemy iframes. Spikes
-still hurt; jump cancels dash and its iframes. Walls interrupt movement; enemies
-never become physical dash blockers. Hurt cancels attacks/dash. Ground dash
-cancels sword, including recovery; no unsolicited air-start dash buffer.
+## V2 measurements
 
-Jump rise430px/s; double390; wall kick280px/s away /410px/s up, .14s separation.
-Coyote .10s; buffer .12s; released rise capped175px/s. Apex band ±45px/s uses
-900px/s² gravity; normal rise1350, fall1900. Wall climb110px/s; neutral wall
-contact arrests both rise and fall, without holding toward the wall or a time limit.
-Releasing climb stops vertical motion immediately, including during sword attacks.
-Steering away, wall kicks and hurt retain their existing movement/separation;
-the 75px/s contact fall cap applies only while disengaging or hurt, not to a grip.
-Grip is checked against current climbable geometry each step, never latched in air.
-After leaving contact, a separate .10s wall-jump grace remembers the last side:
-an away-then-jump press still kicks and preserves the subsequent air jump.
-This memory never holds the body, expires without contact, and is consumed by
-jumping or cleared by landing, hurt, checkpoint return and reset. Kick lock
-cannot refresh it; another wall jump requires fresh usable contact.
-These are authored constants, not a claim that continuous equations equal the
-integrated trajectory. `node tools/measure-movement.mjs` exercises the actual
-fixed-step controller on diagnostic geometry, without rewriting any constants.
+The simulation runs at 120 Hz in logical pixels. `FEEL` in
+`player-controller.mjs` owns tuning. Use `node tools/measure-movement.mjs`
+to reproduce the measurements on diagnostic geometry.
 
-Measured at 1/120s per step (positive height means rise above starting feet):
-
-| Motion | Height/distance | Timing |
+| Motion | Distance or height | Time |
 | --- | --- | --- |
-| Full held jump | 66.9375px apex | apex .325s / 39 steps; airtime .625s / 75 steps |
-| Short hop, held 3 steps then released | 20.8125px apex | apex .150s / 18 steps; airtime .300s / 36 steps |
-| Unobstructed active dash | 152px | .200s / 24 steps |
-| Neutral braking after dash | total start-to-rest 236.375px | additional .233333s / 28 steps |
-| Wall kick, first integrated step | vx −280px/s, vy −398.75px/s | after 1/120s (gravity already applied) |
-| Wall kick, hold toward departure wall | 37.333333px away, 41.916667px rise | .133333s / 16 steps |
-| Steer to opposite wall after those 16 steps | 61.958333px away, 57.604167px rise | regrab at .233333s / 28 steps |
+| Full held jump | 66.9375 px | 325 ms to apex, 625 ms airborne |
+| Release after three steps | 20.8125 px | 150 ms to apex, 300 ms airborne |
+| Ground dash | 152 px | 200 ms |
+| Neutral dash to rest | 157 px total | 250 ms total |
+| Wall kick after 16 steps | 37.33 px away, 41.92 px up | 133.33 ms |
+| Opposite grip in the 80 px test shaft | 62 px away, 57.60 px up | 233.33 ms |
 
-The dash's 152px is its active segment, NOT the final neutral stopping distance:
-existing post-dash velocity brakes afterward. The rear-execute proof turns and
-executes promptly inside the committed-facing window. No tuning was changed.
-Full precision and measurement assumptions are emitted as JSON by the tool.
+Run speed stays at 240 px/s. Acceleration is 4,200 px/s² on ground and
+2,600 in air. Braking at 4,800 px/s² stops a full run in six ticks. At the
+end of a dash velocity returns to run speed. This removes the old 84 px skid
+and lets the player turn for a rear execution. Cooldown is 500 ms from launch.
+Dash speed is 760 px/s. A wall interrupts it. Starting in air is disabled.
+A grounded dash cancels sword recovery and may cross an edge. Jumping stops
+the dash and its protection. Spikes ignore dash protection.
 
-Sword phases (startup/active/recovery seconds): .035/.10/.105,
-.04/.11/.11, .065/.13/.18. Damage1/1/2, reach74/82/94px. Hitstop .035s preserves
-press edges. Buffered sword input .18s; combo continuity .55s. Renderer maps
-animation frames into these timing phases rather than slowing combat for art.
-Final blade-frame coverage must be audited against imported PNGs. Fresh tests
-prove both early follow-up presses buffer while the prior strike is still running,
-queued strikes start without an idle gap, and recovery cancels immediately to
-dash at 120/144/240Hz. Chromium repeats the input-only sequence with actual
-keyboard events and 240Hz render updates; the first no-step frame retains each
-sword edge. Touch is independently tested through real CDP touch events.
+Ground and wall grace last 100 ms each. A jump press stays buffered for
+140 ms. Jump, flip and wall kick start at 430, 390 and 410 px/s upward.
+Release caps rise at 175 px/s. Gravity is 1,350 up and 1,900 down, reduced
+to 900 within 45 px/s of the apex while holding jump.
 
-Weak thresholds: zombie/ghost/spider1HP, bear2HP, boss6HP (boss not executable).
-Only actual PNG pixels receive red tint; no enemy/boss health bars. Execute cue
-requires rear position, facing target, vertical proximity, useful range and no
-solid obstruction. Hurt interrupts enemy attack and leaves .55s recovery, then
-.45s pursuit turning delay; attack phases commit facing. A complete input-only
-bear three-hit/dash-through/turn/execute/refund test passed locally.
+A grip stops vertical motion until up climbs at 140 px/s, down slides at
+75 px/s or steering away releases. A flush roof cap extends the grip to the
+lip. A wall kick sets 280 px/s away and enforces 140 ms separation. Grace
+remembers the last usable side without suspending the player or granting
+extra flips. Landing, hurt, pit return or a kick clears that memory.
+
+## Sword
+
+| Strike | Startup / active / recovery (ms) | Reach | Damage |
+| --- | --- | ---: | ---: |
+| 1 | 35 / 100 / 105 | 74 px | 1 |
+| 2 | 40 / 110 / 110 | 82 px | 1 |
+| 3 | 65 / 130 / 180 | 94 px | 2 |
+
+Hit-stop is set to 35 ms and resolves on fixed ticks. Queued edges survive
+the freeze. Sword buffering lasts 180 ms and combo continuity lasts 550 ms.
+Slash recoil on zombies, bears and lancers decays during stun and respects
+solid geometry and patrol limits. The actor flashes and sparks originate at
+the struck side. Laser and finisher cues have their own short visual clocks.

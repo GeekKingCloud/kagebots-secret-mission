@@ -1,5 +1,7 @@
 # Environment/UI candidate integration
 
+> Historical notes on the previous artwork. See [the v2 asset contract](../../ASSET-CONTRACT.md) for the current game.
+
 All manifest paths now use `assets/` as their base. Schema v2 has `assets` arrays with `id`, `path`, `width`, `height` and anchors. Load actual PNGs; use nearest-neighbor sampling only. No runtime integration has been performed in this lane.
 
 ## Independent gameplay layers

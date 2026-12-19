@@ -1,5 +1,7 @@
 # Kagebot hero consistency correction
 
+> Historical notes on the previous artwork. See [the v2 asset contract](../../ASSET-CONTRACT.md) for the current game.
+
 Status: revised asset candidate preserved for parent visual review and integration. NOT accepted in-game consistency. The bounded stage ended before a final exhaustive visual review of the revised timed-playback film; do not treat mechanical passes as visual acceptance.
 
 ## Changes and invariants

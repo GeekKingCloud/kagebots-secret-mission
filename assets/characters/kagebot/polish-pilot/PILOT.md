@@ -1,5 +1,7 @@
 # Kagebot native hero — complete corrected source set
 
+> Historical notes on the previous artwork. See [the v2 asset contract](../../../../ASSET-CONTRACT.md) for the current game.
+
 All 18 actions / 72 physical cells now use the shared lean model. This is a
 complete source-art candidate, not an assembled or published release. Historical
 `polish-pilot` filenames remain to avoid unrelated path migration. The canonical

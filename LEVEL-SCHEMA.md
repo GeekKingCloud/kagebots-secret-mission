@@ -1,12 +1,12 @@
 # World 1 level contract — version 1
 
-Ready for independent level authors. Runtime coordinates are logical pixels in a
+Runtime coordinates are logical pixels in a
 640×360 viewport; +x right, +y down. Time seconds; velocities px/s. Player x/y is
 feet center; fixed body 18×42. Rectangles use x/y/w/h (top-left), not end/right.
 Fractional simulation positions are allowed; render positions snap to integers.
 
-Each designer owns only `levels/stage1.json`, `levels/stage2.json`, or
-`levels/stage3.json`, respectively. Controller fixtures under `tests/fixtures/`
+The World 1 campaign loads `levels/stage1.json`, `levels/stage2.json` and
+`levels/stage3.json`. Controller fixtures under `tests/fixtures/`
 are NOT campaign levels. Do not duplicate the fixture into three shipping files.
 The runtime requests those exact three level paths; absent files are explicit
 integration errors, never substituted with a fixture.
@@ -28,8 +28,8 @@ integration errors, never substituted with a fixture.
   Modules tile/crop at native scale within the authored collision rectangle;
   no collision is inferred from art and no new terrain layer is required.
 - `walls: [{id,x,y,w,h,climbable,art}]`: solid blocks; climbable boolean. Use full
-  physical height, not a line. Surfaces are not climbable: explicit walls own
-  wall holding/climbing. Align wall and rooftop faces; avoid overlapping solids.
+  physical height, not a line. A flush solid roof cap matching a climbable wall in
+  x and width extends its grip to the lip. Other surfaces have no grip. Align wall and rooftop faces; avoid overlapping solids.
 - `hazards: [{id,x,y,w,h,type,damage,art}]`: type `spikes` or `pit`.
   `damage` positive integer (normally 1); `art` required on spikes, optional for
   invisible pit volumes. Spikes respect hurt invulnerability, not dash immunity;
@@ -37,8 +37,8 @@ integration errors, never substituted with a fixture.
   behaves as a one-damage pit. Lethal damage resets THIS level from original
   spawn, enemies/boss/checkpoints/ammo reset; campaign unlocks survive.
 - `enemies: [{id,type,x,y,face,patrol,wallId?}]`: types `zombie`, `bear`, `ghost`,
-  `spider`; x/y feet center. `patrol: {min,max}` is x range for ground/flying
-  enemies, y range for spider. Ground enemies require supporting geometry all
+  `spider`, `lancer`, `bell`. Use feet center for x/y. `patrol: {min,max}` is x range for ground/flying
+  enemies including bells, y range for spider. Ground enemies require supporting geometry all
   along patrol. Spiders require `wallId` referencing a climbable wall. Ghosts
   hover and dive through open space; allow safe telegraph and recovery room.
 - `checkpoints: [{id,x,y,w,h,spawn:{x,y,face}}]`: trigger rectangle and safe return
@@ -49,9 +49,10 @@ integration errors, never substituted with a fixture.
   not merely leaving arena. Place exit within reachable bounds after defeat.
 - `exit: {x,y,w,h,requiresBoss:boolean}`: true for stage3, false for stages1/2.
 - `background: [{asset,factorX,factorY,driftX,x,y,repeatX}]`: independent render
-  layers, ordered back-to-front, world manifest keys. Use sky, moon,
-  far-mountains, distant-temples, far-clouds, near-clouds. Clouds need different
-  factors AND nonzero driftX (px/s). `x/y` are screen-relative layer origins.
+  layers, ordered back-to-front, world manifest keys. The campaign uses a sky (`sky`,
+  `jade-sky` or `ash-sky`), `moon` or `ash-moon`, `far-mountains`,
+  `distant-temples` and a drifting `near-clouds` band. The separate media
+  fixture also exercises `far-clouds`. Layer x/y are screen-relative origins.
 - `decor: [{asset,x,y,animation?}]`: world PNG sprites anchored by manifest;
   purely visual, no collision. Use terrain art on collision shapes rather than
   covering critical edges with decorative overhangs.
@@ -62,22 +63,20 @@ IDs unique within level across surfaces/walls/hazards/enemies/checkpoints/boss.
 `node tools/validate-levels.mjs levels/stageN.json` validates authored data.
 Art availability is checked separately after asset imports.
 
-## Traversal design envelope (initial tuning; measured evidence in HANDOFF)
+## V2 design envelope
 
-Run 240 px/s; grounded dash 760 px/s for 0.20s (152px unobstructed), 0.65s
-cooldown; dash may leave a ledge but cannot start in air. Full jump initial
--430 px/s, rising gravity 1350, falling 1900; released jump cuts rise to -175.
-Double jump -390, once until grounded/wall contact. Wall climb 110 px/s;
-neutral wall grip is stationary without held direction or a time limit, including
-during sword attacks. Steering away releases; wall kick away 280 and upward -410
-has 0.14s forced separation. Grip ends when climbable wall contact ends.
-Coyote 0.10s and jump buffer 0.12s. Allow clearance around 42px body and forgiving
-landings. Teach wall regrab before spikes; use meaningful vertical elevations.
-Do not design maximum-range mandatory jumps from equations alone: use the
-controller fixture/measurement test and later input-only route proof.
+The wire format stays at version 1. Use the native modules and IDs in
+[ASSET-CONTRACT.md](ASSET-CONTRACT.md). The new decor keys are `torii`,
+`blossom`, `bamboo`, `maple`, `kick-mark` and `dash-mark`. The last two
+display a short move hint on approach. Anchor a dash sign about 36 px before
+a level takeoff so its cyan strip remains on the roof.
 
-## Asset contract
+Run speed is 240 px/s. A grounded dash lasts 200 ms and covers 152 px, with
+500 ms cooldown from launch. Author equal-height 120 px trenches with a safe
+approach and landing. Full jump rises about 67 px. A second jump is available
+until spent and refreshes on landing or usable wall contact. Check wide kicks
+with real input, including delayed presses. See [measurements](MOVEMENT-NOTES.md).
 
-See `ASSET-CONTRACT.md`. Never put host paths, private generation/job IDs,
-credentials or request logs into level JSON. Example shape lives in
-`tests/fixtures/controller.json` and is clearly labelled as a diagnostic route.
+Level files contain public game data only. Keep host paths, credentials and
+operational logs outside them. The separate `tests/fixtures/controller.json`
+exercises the same shape for diagnostic routes.
