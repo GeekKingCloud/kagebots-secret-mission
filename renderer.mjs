@@ -1,9 +1,11 @@
 import {VIEW, MAP_NODES, introBlocking} from './scenes.mjs';
 import {clamp} from './geometry.mjs';
 import {canFinish,COMBO,ACTION_CUE,CHARGE_CUE} from './simulation.mjs';
-import {isWeak,ENEMY_TYPES} from './enemies.mjs';
+import {isWeak} from './enemies.mjs';
 import {BODY,FEEL} from './player-controller.mjs';
 import {enemyVisual} from './enemy-animation.mjs';
+// Highest ink above the feet across each sheet. Keep prompts clear of tall poses.
+const SPRITE_HEIGHT={zombie:59,bear:89,ghost:47,spider:43,lancer:56,bell:42,'masked-mutant-boss':120};
 export function layerOffset(layer,camera,time,width) {
   let x=layer.x-camera.x*layer.factorX+time*layer.driftX;
   if(layer.repeatX)x=((x%width)+width)%width-width;
@@ -216,7 +218,7 @@ export class Renderer {
       if(y===top||y===bottom-1)c.fillRect(l,y,r-l,1);
       if(y<top+6||y>=bottom-6||y%5===0){c.fillRect(l,y,2,1);c.fillRect(r-2,y,2,1);}
     }
-    const x=Math.round(e.x),y=Math.round(e.y-ENEMY_TYPES[e.type].h-24);
+    const x=Math.round(e.x),y=Math.round(e.y-SPRITE_HEIGHT[e.type]-18);
     c.fillStyle='#35132c';c.fillRect(x-5,y-3,11,16);
     c.fillStyle='#df3954';c.fillRect(x-4,y-2,9,14);
     c.fillStyle=bright?'#fff4d1':'#ff795e';
@@ -234,7 +236,7 @@ export class Renderer {
       this.text(hint,sign.x-3*hint.length,y,10,1);
     }
     for(const e of g.enemies){
-      const tuning=ENEMY_TYPES[e.type],asset=this.assets.get('characters',e.type,e.pose),visual=enemyVisual(e,asset);
+      const asset=this.assets.get('characters',e.type,e.pose),visual=enemyVisual(e,asset);
       if(!visual.visible)continue;
       if(e.state==='windup'&&e.alive&&e.active)this.telegraph(e);
       if(e.type==='bell'&&e.state==='attack'&&e.alive){
@@ -245,7 +247,7 @@ export class Renderer {
       }
       this.assets.draw(this.ctx,'characters',e.type,visual.animation,e.x,e.y,{frame:visual.frame,face:e.face,alpha:visual.alpha,weak:isWeak(e),flash:e.alive&&(e.stun>.13||e.state==='windup'&&e.timer<.12)});
       if(canFinish(p,e,g.level)){
-        const x=Math.round(e.x),y=Math.round(e.y-tuning.h-20);
+        const x=Math.round(e.x),y=Math.round(e.y-SPRITE_HEIGHT[e.type]-(e.state==='windup'?26:10));
         c.fillStyle='#0b0c21ee';c.fillRect(x-52,y-10,104,14);
         this.text('F / RB · EXECUTE',x-48,y,10,2);
       }

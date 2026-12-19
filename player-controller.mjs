@@ -17,9 +17,10 @@ export class PlayerController {
   get box() { return bodyBox(this, BODY); }
   update(i, level, dt) {
     this.events = [];
+    // Fractional residue must not grant an extra tick of protection or grace.
     for (const key of ['coyote','wallCoyote','buffer','dashCD','dashInv','inv','kick','flip','hurt'])
-      this[key] = Math.max(0, this[key]-dt);
-    if (this.on || this.hurt || this.kick || this.wallCoyote < 1e-9) {
+      this[key] = this[key]-dt < 1e-9 ? 0 : this[key]-dt;
+    if (this.on || this.hurt || this.kick || !this.wallCoyote) {
       this.wallCoyote = 0; this.wallSide = 0;
     }
     if (this.on) this.coyote = FEEL.coyote;

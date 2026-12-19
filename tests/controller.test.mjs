@@ -81,3 +81,13 @@ test('dash across a level 120px trench tolerates a range of takeoffs',()=>{
     assert(p.on&&p.y===300&&p.x>410);
   }
 });
+test('dash protection covers each moving tick and ends before braking or a jump',()=>{
+  const p=player();tick(p);
+  for(let step=0;step<24;step++){
+    tick(p,{dashPressed:step===0});
+    assert(p.dashInv>0);
+  }
+  tick(p);assert.equal(p.dashInv,0);
+  const q=player();tick(q);tick(q,{dashPressed:true});
+  tick(q,{jump:true,jumpPressed:true});assert.equal(q.dashInv,0);
+});
