@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {LevelSimulation,canFinish,COMBO,STEP} from '../simulation.mjs';
 import {runSteps} from '../input.mjs';
-import {enemyBox,isWeak,ENEMY_TYPES} from '../enemies.mjs';
+import {enemyBox,isWeak,ENEMY_TYPES,enemyAttackBox,updateEnemy} from '../enemies.mjs';
 import {combatFixture,bearSequence} from './fixtures/labs.mjs';
 const base=JSON.parse(readFileSync(new URL('./fixtures/controller.json',import.meta.url)));
 test('early buffered sword chain and recovery dash-cancel survive 120/144/240Hz',()=>{
@@ -84,4 +84,33 @@ test('slash freezes the impact and pushes the target within its patrol',()=>{
   for(let n=0;n<40;n++)g.update({});
   assert(e.x>x&&e.x<=e.patrol.max);
   assert.equal(g.impacts.length,0);
+});
+for(const type of ['lancer','bell']){
+  test(type+' locks the displayed lane, damages inside, and can be dashed through',()=>{
+    const level=combatFixture(base,type);
+    const spec=level.enemies[0];
+    if(type==='bell'){spec.x=120;spec.y=180;spec.patrol.min=90;}
+    for(const dodge of [false,true]){
+      const g=new LevelSimulation(level),e=g.enemies[0];
+      g.update({});assert.equal(e.state,'windup');
+      const [lane]=e.warning;
+      if(type==='bell')assert.equal(lane.y+lane.h,300);
+      assert(g.p.x>=lane.x && g.p.x<lane.x+lane.w);
+      for(let n=0;n<120&&e.state==='windup';n++)g.update({});
+      assert.equal(e.state,'attack');
+      assert.deepEqual(enemyAttackBox(e),lane);
+      g.update({right:dodge,dashPressed:dodge});
+      for(let n=0;n<35;n++)g.update({});
+      assert.equal(e.state,'recover');assert.equal(g.p.hp,dodge?4:3);
+    }
+  });
+}
+test('ghost warning samples match the actual committed body sweep',()=>{
+  const g=new LevelSimulation(base),e=g.enemies.find(e=>e.type==='ghost');
+  g.p.x=e.x-100;g.p.y=e.y+180;
+  updateEnemy(e,g,STEP);assert.equal(e.state,'windup');
+  const path=structuredClone(e.warning);g.p.x+=300;
+  while(e.state==='windup')updateEnemy(e,g,STEP);
+  for(const box of path){updateEnemy(e,g,STEP);assert.deepEqual(enemyBox(e),box);}
+  assert.equal(e.state,'recover');
 });

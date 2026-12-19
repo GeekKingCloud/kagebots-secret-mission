@@ -83,7 +83,7 @@ export class AssetLibrary {
   }
   draw(ctx,group,id,animation,x,y,options={}) {this.drawAsset(ctx,this.get(group,id,animation),animation,x,y,options);}
   drawProjectile(ctx,id,x,y,time){this.drawAsset(ctx,this.get('characters',id,'spit').projectileVisual,'fly',x,y,{time});}
-  drawAsset(ctx,asset,animation,x,y,{time=0,face=1,alpha=1,weak=false,scale,frame:selectedFrame}={}) {
+  drawAsset(ctx,asset,animation,x,y,{time=0,face=1,alpha=1,weak=false,flash=false,scale,frame:selectedFrame}={}) {
     const a=asset.animations[animation];
     scale??=asset.scale??1;
     const index=Math.max(0,Math.floor(time*a.fps));
@@ -92,12 +92,13 @@ export class AssetLibrary {
     const anchor=a.anchor||asset.anchor;
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalAlpha*=alpha;
     ctx.translate(Math.round(x),Math.round(y));ctx.scale(face,1);
-    if(weak&&!asset.redImage){
+    const tint=flash?'flashImage':weak?'redImage':null;
+    if(tint&&!asset[tint]){
       const layer=new OffscreenCanvas(asset.width,asset.height),red=layer.getContext('2d');
       red.drawImage(asset.image,0,0);red.globalCompositeOperation='source-atop';
-      red.fillStyle='rgba(255,40,48,.6)';red.fillRect(0,0,asset.width,asset.height);asset.redImage=layer;
+      red.fillStyle=flash?'#fff1bda6':'#ff283099';red.fillRect(0,0,asset.width,asset.height);asset[tint]=layer;
     }
-    ctx.drawImage(weak?asset.redImage:asset.image,(frame%asset.columns)*asset.frameWidth,Math.floor(frame/asset.columns)*asset.frameHeight,
+    ctx.drawImage(tint?asset[tint]:asset.image,(frame%asset.columns)*asset.frameWidth,Math.floor(frame/asset.columns)*asset.frameHeight,
       asset.frameWidth,asset.frameHeight,-Math.round(anchor[0]*scale),-Math.round(anchor[1]*scale),Math.round(asset.frameWidth*scale),Math.round(asset.frameHeight*scale));
     ctx.restore();
   }

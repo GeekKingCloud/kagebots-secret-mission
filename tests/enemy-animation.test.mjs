@@ -9,13 +9,13 @@ import {LevelSimulation,STEP,canFinish} from '../simulation.mjs';
 const m=JSON.parse(await readFile(new URL('../assets/characters/manifest.json',import.meta.url)));
 const level=JSON.parse(await readFile(new URL('./fixtures/controller.json',import.meta.url)));
 test('canonical inventory has every required actor/action and native venom, without aliases',()=>{
- validateAtlasManifest(m);assert.deepEqual(missingCharacterActions(m.assets),[]);assert.equal(Object.keys(m.assets).length,8);
- const enemies=Object.entries(m.assets).filter(([,a])=>a.combatPhases);assert.equal(enemies.length,5);
- assert.equal(enemies.reduce((n,[,a])=>n+Object.keys(a.animations).length,0),29);
- assert.equal(enemies.reduce((n,[,a])=>n+a.frameCount,0),201);
+ validateAtlasManifest(m);assert.deepEqual(missingCharacterActions(m.assets),[]);assert.equal(Object.keys(m.assets).length,10);
+ const enemies=Object.entries(m.assets).filter(([,a])=>a.combatPhases);assert.equal(enemies.length,7);
+ assert.equal(enemies.reduce((n,[,a])=>n+Object.keys(a.animations).length,0),43);
+ assert.equal(enemies.reduce((n,[,a])=>n+a.frameCount,0),241);
  const v=m.assets.spider.projectileVisual;assert.deepEqual(v.anchor,[6,6]);assert.equal(v.frameWidth,12);assert.deepEqual(v.animations.fly.frames,[0,1,2]);
 });
-test('all eight phase tracks select exact native ranges by state elapsed, including recovery and enrage',()=>{
+test('all ten phase tracks select exact native ranges by state elapsed, including recovery and enrage',()=>{
  let tracks=0;for(const [type,a] of Object.entries(m.assets))for(const [track,phases] of Object.entries(a.combatPhases||{})){
   tracks++;for(const [state,phase] of [['windup','windup'],['attack','active'],['recover','recovery']]){
    const s=phases[phase],e={alive:true,stun:0,state,attackTrack:track,stateDuration:s.durationMs/1000,timer:s.durationMs/1000,pose:Object.keys(a.animations)[0]};
@@ -24,7 +24,7 @@ test('all eight phase tracks select exact native ranges by state elapsed, includ
    assert.deepEqual([...seen],[...new Set(s.frames)]);e.timer=0;assert.equal(enemyVisual(e,a).frame,s.frames.at(-1));
   }
  }
- assert.equal(tracks,8);
+ assert.equal(tracks,10);
 });
 test('spider contact and emitted mouth agree on both wall sides; patrol direction never flips mouth into wall',()=>{
  const a=m.assets.spider;

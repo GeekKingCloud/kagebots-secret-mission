@@ -7,6 +7,10 @@ export async function inspect(game,{paced=false,only=null}={}){
  for(const type of only?[only]:['bear','spider']){
   const wall={id:'qa-wall',x:400,y:0,w:20,h:300,climbable:true,art:'wall'};
   const level={...base,id:'focused-qa',title:`FOCUSED ${type.toUpperCase()} QA — NOT CAMPAIGN`,spawn:{x:300,y:300,face:1},boss:null,checkpoints:[],hazards:[],surfaces:[{id:'qa-floor',x:0,y:300,w:900,h:120,kind:'solid',art:'roof-center'}],walls:type==='spider'?[wall]:[],enemies:[{id:'qa-enemy',type,x:380,y:type==='bear'?300:180,face:-1,patrol:{min:type==='bear'?340:140,max:type==='bear'?500:220},...(type==='spider'?{wallId:'qa-wall'}:{})}],exit:{x:2200,y:210,w:40,h:90,requiresBoss:false}};
+  if(type==='lancer'||type==='bell'){
+   const e=level.enemies[0];
+   e.patrol={min:340,max:500};e.y=type==='bell'?195:300;
+  }
   if(type==='ghost'){level.enemies[0].y=180;level.enemies[0].patrol={min:340,max:500};}
   if(type==='zombie'){level.enemies[0].y=300;level.enemies[0].patrol={min:340,max:500};}
   if(type==='masked-mutant-boss'){

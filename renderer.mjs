@@ -160,13 +160,47 @@ export class Renderer {
     if(!g.level.exit.requiresBoss||!g.boss?.alive)this.image('world','portal-animation',g.level.exit.x+g.level.exit.w/2,g.level.exit.y+g.level.exit.h,g.time);
     c.restore();
   }
+  telegraph(e) {
+    const c=this.ctx,hot=e.timer<.15,first=e.warning[0],last=e.warning.at(-1);
+    if(!first)return;
+    c.save();
+    const bright=hot||Math.floor(e.timer*6)%2===0;
+    c.fillStyle=bright?'#ff405771':'#ff405740';
+    // Straight moving lanes form a single span on each scanline. Painting
+    // each row once keeps overlaps from turning the warning opaque.
+    const top=Math.round(Math.min(first.y,last.y)),bottom=Math.round(Math.max(first.y+first.h,last.y+last.h));
+    for(let y=top;y<bottom;y++){
+      let l=Infinity,r=-Infinity;
+      for(const b of e.warning)if(y>=Math.round(b.y)&&y<Math.round(b.y+b.h)){
+        l=Math.min(l,Math.round(b.x));r=Math.max(r,Math.round(b.x+b.w));
+      }
+      if(r<=l)continue;
+      c.fillStyle=bright?'#ff40576b':'#ff40573d';
+      c.fillRect(l,y,r-l,1);
+      c.fillStyle=bright?'#ffdda1':'#ff795e';
+      if(y===top||y===bottom-1)c.fillRect(l,y,r-l,1);
+      if(y<top+6||y>=bottom-6||y%5===0){c.fillRect(l,y,2,1);c.fillRect(r-2,y,2,1);}
+    }
+    const x=Math.round(e.x),y=Math.round(e.y-ENEMY_TYPES[e.type].h-14);
+    c.fillStyle='#35132c';c.fillRect(x-3,y-2,7,13);
+    c.fillStyle=bright?'#fff4d1':'#ff795e';
+    c.fillRect(x-1,y,3,6);c.fillRect(x-1,y+8,3,2);
+    c.restore();
+  }
   stage(d) {
     const g=d.game,c=this.ctx,cam=d.camera,p=g.p;this.stageScenery(g,cam);
     c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
     for(const e of g.enemies){
       const tuning=ENEMY_TYPES[e.type],asset=this.assets.get('characters',e.type,e.pose),visual=enemyVisual(e,asset);
       if(!visual.visible)continue;
-      this.assets.draw(this.ctx,'characters',e.type,visual.animation,e.x,e.y,{frame:visual.frame,face:e.face,alpha:visual.alpha,weak:isWeak(e)});
+      if(e.state==='windup'&&e.alive&&e.active)this.telegraph(e);
+      if(e.type==='bell'&&e.state==='attack'&&e.alive){
+        const {x,y,w,h}=e.column;
+        for(const [inset,color] of [[0,'#ff375f9e'],[5,'#ff9658'],[14,'#fff4d1']]){
+          c.fillStyle=color;c.fillRect(Math.round(x)+inset,Math.round(y),w-inset*2,Math.round(h));
+        }
+      }
+      this.assets.draw(this.ctx,'characters',e.type,visual.animation,e.x,e.y,{frame:visual.frame,face:e.face,alpha:visual.alpha,weak:isWeak(e),flash:e.alive&&(e.stun>.13||e.state==='windup'&&e.timer<.12)});
       if(canFinish(p,e,g.level))this.text('F / RB · EXECUTE',e.x-44,e.y-tuning.h-12,10,'#ffabb2');
     }
     this.player(g);

@@ -894,7 +894,7 @@
               "bear/slash/07.png"
             ],
             "durationMs": 250,
-            "fps": 16.0,
+            "fps": 16,
             "loop": false,
             "holdLast": true
           },
@@ -1822,7 +1822,7 @@
               "spider/spit/03.png"
             ],
             "durationMs": 150,
-            "fps": 20.0,
+            "fps": 20,
             "loop": false,
             "holdLast": true
           },
@@ -2401,7 +2401,7 @@
       "combatPhases": {
         "slash": {
           "facing": "lock from windup start through recovery end",
-          "notes": "Original side-facing pale masked mutant; raised claw \u2192110px pale-violet cutting crescent\u2192arm withdrawal.800/300/850ms per current engine. Damage band is enemyAttackBox, not decorative upper arc. Facing locked throughout.",
+          "notes": "Original side-facing pale masked mutant; raised claw →110px pale-violet cutting crescent→arm withdrawal.800/300/850ms per current engine. Damage band is enemyAttackBox, not decorative upper arc. Facing locked throughout.",
           "windup": {
             "frames": [
               12,
@@ -2436,7 +2436,7 @@
               "masked-mutant-boss/slash/04.png"
             ],
             "durationMs": 300,
-            "fps": 10.0,
+            "fps": 10,
             "loop": false,
             "holdLast": true
           },
@@ -2539,7 +2539,7 @@
         },
         "slash-enraged": {
           "facing": "lock from windup start through recovery end",
-          "notes": "Original side-facing pale masked mutant; raised claw \u2192110px pale-violet cutting crescent\u2192arm withdrawal.800/300/850ms per current engine. Damage band is enemyAttackBox, not decorative upper arc. Facing locked throughout. Enraged at half HP:580ms windup, unchanged active/recovery.",
+          "notes": "Original side-facing pale masked mutant; raised claw →110px pale-violet cutting crescent→arm withdrawal.800/300/850ms per current engine. Damage band is enemyAttackBox, not decorative upper arc. Facing locked throughout. Enraged at half HP:580ms windup, unchanged active/recovery.",
           "windup": {
             "frames": [
               12,
@@ -2574,7 +2574,7 @@
               "masked-mutant-boss/slash/04.png"
             ],
             "durationMs": 300,
-            "fps": 10.0,
+            "fps": 10,
             "loop": false,
             "holdLast": true
           },
@@ -2676,6 +2676,226 @@
           "reachKind": "visible distal claw, matching enemyAttackBox forward extent; padding does not change geometry"
         }
       }
+    },
+    "bell": {
+      "src": "bell/atlas.png",
+      "width": 400,
+      "height": 320,
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "frameCount": 20,
+      "columns": 5,
+      "anchor": [
+        40,
+        72
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "fps": 6,
+          "loop": true
+        },
+        "walk": {
+          "frames": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 12,
+          "loop": true
+        },
+        "windup": {
+          "frames": [
+            7,
+            8,
+            9
+          ],
+          "fps": 4.166666666666667,
+          "loop": false
+        },
+        "active": {
+          "frames": [
+            10,
+            11
+          ],
+          "fps": 8.333333333333334,
+          "loop": false
+        },
+        "recovery": {
+          "frames": [
+            12,
+            13
+          ],
+          "fps": 2.2222222222222223,
+          "loop": false
+        },
+        "hurt": {
+          "frames": [
+            14,
+            15
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "defeat": {
+          "frames": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "fps": 12,
+          "loop": false
+        }
+      },
+      "combatPhases": {
+        "chime": {
+          "windup": {
+            "frames": [
+              7,
+              8,
+              9
+            ],
+            "durationMs": 720,
+            "fps": 4.166666666666667,
+            "loop": false
+          },
+          "active": {
+            "frames": [
+              10,
+              11
+            ],
+            "durationMs": 240,
+            "fps": 8.333333333333334,
+            "loop": false
+          },
+          "recovery": {
+            "frames": [
+              12,
+              13
+            ],
+            "durationMs": 900,
+            "fps": 2.2222222222222223,
+            "loop": false
+          }
+        }
+      },
+      "provenance": "Original v2 native pixel clusters. Five columns, right facing."
+    },
+    "lancer": {
+      "src": "lancer/atlas.png",
+      "width": 1040,
+      "height": 320,
+      "frameWidth": 208,
+      "frameHeight": 80,
+      "frameCount": 20,
+      "columns": 5,
+      "anchor": [
+        40,
+        72
+      ],
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2
+          ],
+          "fps": 6,
+          "loop": true
+        },
+        "walk": {
+          "frames": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "fps": 12,
+          "loop": true
+        },
+        "windup": {
+          "frames": [
+            7,
+            8,
+            9
+          ],
+          "fps": 5.357142857142857,
+          "loop": false
+        },
+        "active": {
+          "frames": [
+            10,
+            11
+          ],
+          "fps": 11.11111111111111,
+          "loop": false
+        },
+        "recovery": {
+          "frames": [
+            12,
+            13
+          ],
+          "fps": 2.5641025641025643,
+          "loop": false
+        },
+        "hurt": {
+          "frames": [
+            14,
+            15
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "defeat": {
+          "frames": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "fps": 12,
+          "loop": false
+        }
+      },
+      "combatPhases": {
+        "thrust": {
+          "windup": {
+            "frames": [
+              7,
+              8,
+              9
+            ],
+            "durationMs": 560,
+            "fps": 5.357142857142857,
+            "loop": false
+          },
+          "active": {
+            "frames": [
+              10,
+              11
+            ],
+            "durationMs": 180,
+            "fps": 11.11111111111111,
+            "loop": false
+          },
+          "recovery": {
+            "frames": [
+              12,
+              13
+            ],
+            "durationMs": 780,
+            "fps": 2.5641025641025643,
+            "loop": false
+          }
+        }
+      },
+      "provenance": "Original v2 native pixel clusters. Five columns, right facing."
     }
   },
   "provenance": "Original enemy identities and temporal frames generated with PixelLab; integer-pixel anchor cleanup and lossless atlas assembly. No source sprite scaling.",

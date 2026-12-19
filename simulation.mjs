@@ -64,7 +64,7 @@ export class LevelSimulation {
     // buffered hits cannot erase every telegraph and active attack indefinitely.
     if(e.type!=='masked-mutant-boss'||!e.interrupted){
       e.stun=.17;e.state='recover';e.timer=.55;e.stateDuration=.55;e.recoveryVisualStart=.17;e.turnWait=.45;
-      e.attackTrack??=e.type==='masked-mutant-boss'?'slash':e.type==='ghost'?'dive':e.type==='spider'?'venom':'melee';
+      e.attackTrack??=ENEMY_TYPES[e.type].track??(e.type==='masked-mutant-boss'?'slash':e.type==='ghost'?'dive':e.type==='spider'?'venom':'melee');
       if(e.type==='masked-mutant-boss')e.interrupted=true;
     }
     this.events.push('combo_impact');this.hitstop=Math.max(this.hitstop,.035);

@@ -18,7 +18,7 @@ export function validateLevel(l) {
   for(const w of l.walls){identify(w);rectangle(w,w.id);flag(w.climbable,`${w.id}.climbable`);text(w.art,`${w.id}.art`);}
   for(const h of l.hazards){identify(h);rectangle(h,h.id);if(!['spikes','pit'].includes(h.type))fail(`${h.id}.type`);if(!Number.isInteger(h.damage)||h.damage<1)fail(`${h.id}.damage`);if(h.type==='spikes')text(h.art,`${h.id}.art`);}
   for(const e of l.enemies){
-    identify(e);spawn(e,e.id);if(!['zombie','bear','ghost','spider'].includes(e.type))fail(`${e.id}.type`);
+    identify(e);spawn(e,e.id);if(!['zombie','bear','ghost','spider','lancer','bell'].includes(e.type))fail(`${e.id}.type`);
     finite(e.patrol?.min,`${e.id}.patrol.min`);finite(e.patrol?.max,`${e.id}.patrol.max`);
     if(e.patrol.min>=e.patrol.max)fail(`${e.id}.patrol order`);
     if(e.type==='spider'&&!l.walls.some(w=>w.id===e.wallId&&w.climbable))fail(`${e.id}.wallId`);
